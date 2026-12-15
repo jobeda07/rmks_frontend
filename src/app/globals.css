@@ -2,25 +2,146 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #191b24;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand & Institutional Palette */
+  --color-primary-brand: #0362fc;
+  --color-deep-brand: #002a77;
+  --color-accent-gold: #d5a52e;
+  --color-light-gold: #f5e9c8;
+  --color-light-background: #f6f8fc;
+  --color-heading-text: #191b24;
+  --color-body-text: #5c5e68;
+  --color-primary-container: #eef0ff;
+  --color-on-primary-container: #002a77;
+  --color-on-accent-gold: #191b24;
+  --color-on-light-gold: #191b24;
+  --color-outline: #737687;
+  --color-outline-variant: #dfe1f5;
+  --color-surface-subtle: #eef0ff;
+  --color-error: #ba1a1a;
+
+  /* Typography */
+  --font-display: var(--font-manrope), var(--font-noto-bengali), sans-serif;
+  --font-headline: var(--font-manrope), var(--font-noto-bengali), sans-serif;
+  --font-body: var(--font-inter), var(--font-noto-bengali), sans-serif;
+  --font-label: var(--font-inter), var(--font-noto-bengali), sans-serif;
+  --font-bengali: var(--font-noto-bengali), var(--font-inter), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+
+  /* Spacing & Layout */
+  --spacing-section-sm: 3rem;
+  --spacing-section-lg: 5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+/* Horizontal Row Drift keyframes (GPU-composited, subpixel-exact) */
+@keyframes row-drift-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes row-drift-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.row-drift-track {
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.row-drift-left {
+  animation-name: row-drift-left;
+}
+
+.row-drift-right {
+  animation-name: row-drift-right;
+}
+
+.row-drift-viewport:hover .row-drift-track,
+.row-drift-viewport:focus-within .row-drift-track {
+  animation-play-state: paused;
+}
+
+/* Global Network signal & marker animations */
+@keyframes network-signal-travel {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes network-marker-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.network-signal {
+  stroke-dasharray: 16 184;
+  stroke-dashoffset: 100;
+  animation: network-signal-travel var(--signal-duration, 3.6s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--signal-delay, 0s);
+}
+
+.network-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: network-marker-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-drift-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .network-signal,
+  .network-pulse {
+    animation: none !important;
+  }
+
+  .network-signal {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+
+  .network-pulse {
+    opacity: 0.25;
+  }
 }
