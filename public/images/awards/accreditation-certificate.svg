@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="deskBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6f8fc"/>
+      <stop offset="100%" stop-color="#e8ecf7"/>
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5d77f"/>
+      <stop offset="50%" stop-color="#d5a52e"/>
+      <stop offset="100%" stop-color="#a87c14"/>
+    </linearGradient>
+    <filter id="frameShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#002a77" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#deskBg)"/>
+  <circle cx="680" cy="110" r="140" fill="#0362fc" opacity="0.05"/>
+  <circle cx="120" cy="510" r="120" fill="#d5a52e" opacity="0.07"/>
+
+  <!-- Outer Frame -->
+  <g filter="url(#frameShadow)">
+    <rect x="115" y="72" width="570" height="456" rx="14" fill="#002a77"/>
+    <rect x="133" y="90" width="534" height="420" rx="8" fill="#ffffff"/>
+    <rect x="147" y="104" width="506" height="392" rx="4" stroke="url(#goldFoil)" stroke-width="2.5"/>
+    <rect x="155" y="112" width="490" height="376" rx="2" stroke="#dfe1f5" stroke-width="1"/>
+  </g>
+
+  <!-- Corner Ornaments -->
+  <path d="M155 136 L179 112 M155 124 L167 112" stroke="#d5a52e" stroke-width="2"/>
+  <path d="M645 136 L621 112 M645 124 L633 112" stroke="#d5a52e" stroke-width="2"/>
+  <path d="M155 464 L179 488 M155 476 L167 488" stroke="#d5a52e" stroke-width="2"/>
+  <path d="M645 464 L621 488 M645 476 L633 488" stroke="#d5a52e" stroke-width="2"/>
+
+  <!-- Header Crest -->
+  <circle cx="400" cy="162" r="22" fill="#eef0ff" stroke="#0362fc" stroke-width="2"/>
+  <path d="M391 162 L397 168 L410 155" stroke="#0362fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Certificate Typography Bars -->
+  <rect x="295" y="198" width="210" height="10" rx="5" fill="#0362fc" opacity="0.85"/>
+  <rect x="230" y="224" width="340" height="16" rx="8" fill="#191b24"/>
+  <rect x="260" y="262" width="280" height="8" rx="4" fill="#5c5e68" opacity="0.45"/>
+  <rect x="215" y="284" width="370" height="8" rx="4" fill="#5c5e68" opacity="0.35"/>
+  <rect x="245" y="306" width="310" height="8" rx="4" fill="#5c5e68" opacity="0.35"/>
+
+  <!-- Gold Seal & Ribbons -->
+  <path d="M382 372 L370 434 L388 422 L400 438 Z" fill="#002a77"/>
+  <path d="M418 372 L430 434 L412 422 L400 438 Z" fill="#0362fc"/>
+  <circle cx="400" cy="370" r="34" fill="url(#goldFoil)"/>
+  <circle cx="400" cy="370" r="26" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M400 353 L405 364 L417 366 L408 374 L410 386 L400 380 L390 386 L392 374 L383 366 L395 364 Z" fill="#ffffff"/>
+
+  <!-- Signature Lines -->
+  <line x1="205" y1="426" x2="325" y2="426" stroke="#737687" stroke-width="1.5"/>
+  <rect x="225" y="436" width="85" height="6" rx="3" fill="#737687" opacity="0.5"/>
+  <line x1="475" y1="426" x2="595" y2="426" stroke="#737687" stroke-width="1.5"/>
+  <rect x="495" y="436" width="85" height="6" rx="3" fill="#737687" opacity="0.5"/>
+</svg>

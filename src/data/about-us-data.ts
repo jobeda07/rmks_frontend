@@ -16,6 +16,19 @@ export interface AboutUsDirectorate {
   description: string;
 }
 
+export interface AboutUsAwardItem {
+  id: string;
+  kind: "Award" | "Certificate";
+  year: string;
+  title: string;
+  issuer: string;
+  description: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+}
+
 export interface AboutUsPageContent {
   hero: {
     eyebrow: string;
@@ -80,6 +93,13 @@ export interface AboutUsPageContent {
       units: string;
     };
   };
+  awards: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    badge: string;
+    items: AboutUsAwardItem[];
+  };
   cta: {
     title: string;
     description: string;
@@ -105,6 +125,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
       { label: "Core Objectives", href: "#objectives" },
       { label: "History (2007–Present)", href: "#history" },
       { label: "Organization Structure", href: "#structure" },
+      { label: "Awards & Certificates", href: "#awards" },
     ],
     image: {
       src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
@@ -260,6 +281,54 @@ export const aboutUsContentEn: AboutUsPageContent = {
         "Regional Branch Offices · Academic Campuses · Hospital Outreach Units · Legal Advisory Desks · Youth Training Centers",
     },
   },
+  awards: {
+    eyebrow: "Recognition & Accreditations",
+    title: "Awards & Certificates",
+    subtitle:
+      "Institutional honors, compliance certifications, and national recognitions earned for transparent community service since 2007.",
+    badge: "Verified Institutional Honors",
+    items: [
+      {
+        id: "social-welfare-award",
+        kind: "Award",
+        year: "2024",
+        title: "National Social Welfare & Community Impact Award",
+        issuer: "Social Development & Welfare Council",
+        description:
+          "Recognized for sustained multi-sector contributions in grassroots microfinance, women's empowerment, and rural healthcare outreach.",
+        image: {
+          src: "/images/awards/social-welfare-award.jpg",
+          alt: "Crystal and gold social welfare award trophy on pedestal",
+        },
+      },
+      {
+        id: "accreditation-certificate",
+        kind: "Certificate",
+        year: "2023",
+        title: "Institutional Governance & Microfinance Compliance Certificate",
+        issuer: "National Regulatory & Audit Authority",
+        description:
+          "Certified for transparent financial reporting, ethical lending practices, and accountable institutional governance across all regional branches.",
+        image: {
+          src: "/images/awards/accreditation-certificate.svg",
+          alt: "Framed official institutional accreditation certificate with gold seal",
+        },
+      },
+      {
+        id: "community-excellence-plaque",
+        kind: "Award",
+        year: "2022",
+        title: "Excellence in Education & Youth Skill Development",
+        issuer: "Bangladesh Civic & Education Forum",
+        description:
+          "Honored for expanding accessible schooling, vocational training workshops, and merit-based youth employment pathways.",
+        image: {
+          src: "/images/awards/community-excellence-plaque.svg",
+          alt: "Polished wood and gold-plated institutional excellence plaque",
+        },
+      },
+    ],
+  },
   cta: {
     title: "Partner With RMKS for Community Impact",
     description:
@@ -287,6 +356,7 @@ export const aboutUsContentBn: AboutUsPageContent = {
       { label: "মূল লক্ষ্যসমূহ", href: "#objectives" },
       { label: "ইতিহাস (২০০৭–বর্তমান)", href: "#history" },
       { label: "সাংগঠনিক কাঠামো", href: "#structure" },
+      { label: "পুরস্কার ও সনদপত্র", href: "#awards" },
     ],
     image: {
       src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
@@ -441,6 +511,54 @@ export const aboutUsContentBn: AboutUsPageContent = {
       units:
         "আঞ্চলিক শাখা অফিস · একাডেমিক ক্যাম্পাস · হাসপাতাল আউটরিচ ইউনিট · আইনি পরামর্শ ডেস্ক · যুব প্রশিক্ষণ কেন্দ্র",
     },
+  },
+  awards: {
+    eyebrow: "স্বীকৃতি ও সনদায়ন",
+    title: "পুরস্কার ও সনদপত্র",
+    subtitle:
+      "২০০৭ সাল থেকে স্বচ্ছ কমিউনিটি সেবার স্বীকৃতি হিসেবে অর্জিত প্রাতিষ্ঠানিক সম্মাননা, কমপ্লায়েন্স সনদ এবং জাতীয় পুরস্কারসমূহ।",
+    badge: "যাচাইকৃত প্রাতিষ্ঠানিক সম্মাননা",
+    items: [
+      {
+        id: "social-welfare-award",
+        kind: "Award",
+        year: "২০২৪",
+        title: "জাতীয় সমাজকল্যাণ ও কমিউনিটি ইমপ্যাক্ট পুরস্কার",
+        issuer: "সামাজিক উন্নয়ন ও কল্যাণ পরিষদ",
+        description:
+          "তৃণমূল ক্ষুদ্রঋণ, নারীর ক্ষমতায়ন এবং গ্রামীণ স্বাস্থ্যসেবায় ধারাবাহিক বহুমুখী অবদানের জন্য সম্মানিত।",
+        image: {
+          src: "/images/awards/social-welfare-award.jpg",
+          alt: "জাতীয় সমাজকল্যাণ ও কমিউনিটি ইমপ্যাক্ট পুরস্কার ট্রফি",
+        },
+      },
+      {
+        id: "accreditation-certificate",
+        kind: "Certificate",
+        year: "২০২৩",
+        title: "প্রাতিষ্ঠানিক সুশাসন ও ক্ষুদ্রঋণ কমপ্লায়েন্স সনদ",
+        issuer: "জাতীয় নিয়ন্ত্রক ও নিরীক্ষা কর্তৃপক্ষ",
+        description:
+          "সকল আঞ্চলিক শাখায় স্বচ্ছ আর্থিক প্রতিবেদন, নৈতিক ঋণ কার্যক্রম এবং জবাবদিহিমূলক প্রাতিষ্ঠানিক সুশাসনের জন্য সনদপ্রাপ্ত।",
+        image: {
+          src: "/images/awards/accreditation-certificate.svg",
+          alt: "সোনালি সিলমোহরযুক্ত প্রাতিষ্ঠানিক স্বীকৃতি ও কমপ্লায়েন্স সনদপত্র",
+        },
+      },
+      {
+        id: "community-excellence-plaque",
+        kind: "Award",
+        year: "২০২২",
+        title: "শিক্ষা ও যুব দক্ষতা উন্নয়নে উৎকর্ষতা সম্মাননা",
+        issuer: "বাংলাদেশ নাগরিক ও শিক্ষা ফোরাম",
+        description:
+          "সহজলভ্য বিদ্যালয় শিক্ষা, কারিগরি প্রশিক্ষণ কর্মশালা এবং মেধাভিত্তিক যুব কর্মসংস্থান সম্প্রসারণের জন্য সম্মানিত।",
+        image: {
+          src: "/images/awards/community-excellence-plaque.svg",
+          alt: "শিক্ষা ও যুব দক্ষতা উন্নয়ন সম্মাননা স্মারক",
+        },
+      },
+    ],
   },
   cta: {
     title: "কমিউনিটি উন্নয়নে RMKS-এর সাথে অংশীদার হোন",

@@ -1,12 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Eye, Flag } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Briefcase,
+  Eye,
+  Flag,
+  X,
+  ZoomIn,
+} from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import { aboutUsContentBn, aboutUsContentEn } from "@/data/about-us-data";
+import {
+  aboutUsContentBn,
+  aboutUsContentEn,
+  type AboutUsAwardItem,
+} from "@/data/about-us-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
 interface AboutUsClientShellProps {
@@ -23,6 +37,9 @@ export function AboutUsClientShell({
   bnNavigation,
 }: AboutUsClientShellProps) {
   const { language } = useLanguage();
+  const [selectedAward, setSelectedAward] = useState<AboutUsAwardItem | null>(
+    null
+  );
   const isBn = language === "BN";
   const settings = isBn ? bnSettings : enSettings;
   const navigation = isBn ? bnNavigation : enNavigation;
@@ -241,22 +258,13 @@ export function AboutUsClientShell({
           className="bg-light-background py-16 lg:py-20 border-b border-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="flex flex-col gap-2 max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                  {content.history.eyebrow}
-                </span>
-                <h2 className="font-headline text-3xl font-bold text-heading-text">
-                  {content.history.title}
-                </h2>
-              </div>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-gold text-on-light-gold border border-accent-gold text-xs font-semibold shrink-0 w-fit">
-                <span
-                  className="w-2 h-2 rounded-full bg-primary-brand"
-                  aria-hidden="true"
-                />
-                <span>{content.history.badge}</span>
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
+                {content.history.eyebrow}
               </span>
+              <h2 className="font-headline text-3xl font-bold text-heading-text">
+                {content.history.title}
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -372,10 +380,99 @@ export function AboutUsClientShell({
           </div>
         </section>
 
-        {/* 6. Partnership & Career CTA Band */}
+        {/* 6. Awards & Certificates */}
+        <section
+          id="awards"
+          className="bg-light-background py-16 lg:py-20 border-b border-outline-variant scroll-mt-24"
+        >
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
+                {content.awards.eyebrow}
+              </span>
+              <h2 className="font-headline text-3xl font-bold text-heading-text">
+                {content.awards.title}
+              </h2>
+              <p className="text-sm sm:text-base text-body-text leading-relaxed">
+                {content.awards.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {content.awards.items.map((item) => {
+                const isCertificate = item.kind === "Certificate";
+                return (
+                  <article
+                    key={item.id}
+                    className="group bg-white border border-outline-variant rounded-2xl overflow-hidden flex flex-col hover:border-primary-brand transition-colors duration-200 shadow-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedAward(item)}
+                      aria-label={`${item.title} — preview image`}
+                      className="relative aspect-[4/3] w-full overflow-hidden bg-light-background text-left focus-visible:outline-2 focus-visible:outline-primary-brand"
+                    >
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-heading-text/40 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide shadow-xs ${
+                          isCertificate
+                            ? "bg-white text-deep-brand"
+                            : "bg-accent-gold text-on-accent-gold"
+                        }`}
+                      >
+                        {isCertificate ? (
+                          <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isBn
+                            ? isCertificate
+                              ? "সনদপত্র"
+                              : "পুরস্কার"
+                            : item.kind}
+                        </span>
+                      </span>
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-deep-brand/90 text-white text-[11px] font-bold tabular-nums">
+                        {item.year}
+                      </span>
+                      <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/95 text-heading-text flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    <div className="p-6 flex flex-col gap-2 flex-1">
+                      <span className="text-xs font-semibold text-primary-brand">
+                        {item.issuer}
+                      </span>
+                      <h3 className="font-headline text-lg font-bold text-heading-text leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-body-text leading-relaxed mt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Partnership & Career CTA Band */}
         <section
           id="career"
-          className="bg-light-background py-16 lg:py-20 scroll-mt-24"
+          className="bg-white py-16 lg:py-20 scroll-mt-24"
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
             <div className="rounded-2xl bg-white border border-outline-variant p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -421,6 +518,58 @@ export function AboutUsClientShell({
         </section>
       </main>
       <Footer settings={settings} />
+
+      {selectedAward && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAward.title}
+          onClick={() => setSelectedAward(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setSelectedAward(null);
+          }}
+          className="fixed inset-0 z-50 bg-heading-text/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl border border-outline-variant max-w-2xl w-full overflow-hidden shadow-2xl"
+          >
+            <div className="relative aspect-[4/3] w-full bg-light-background">
+              <Image
+                src={selectedAward.image.src}
+                alt={selectedAward.image.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedAward(null)}
+                aria-label="Close preview"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-heading-text hover:bg-primary-brand hover:text-white flex items-center justify-center shadow-md transition-colors"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="p-6 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
+                  {selectedAward.issuer}
+                </span>
+                <span className="text-xs font-bold text-muted-text tabular-nums">
+                  {selectedAward.year}
+                </span>
+              </div>
+              <h3 className="font-headline text-xl font-bold text-heading-text">
+                {selectedAward.title}
+              </h3>
+              <p className="text-sm text-body-text leading-relaxed">
+                {selectedAward.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

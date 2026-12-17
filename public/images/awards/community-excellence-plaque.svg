@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6f8fc"/>
+      <stop offset="100%" stop-color="#dfe6f7"/>
+    </linearGradient>
+    <linearGradient id="navyWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b3688"/>
+      <stop offset="100%" stop-color="#001b52"/>
+    </linearGradient>
+    <linearGradient id="brassPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7df94"/>
+      <stop offset="45%" stop-color="#d5a52e"/>
+      <stop offset="100%" stop-color="#b28215"/>
+    </linearGradient>
+    <filter id="plaqueShadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#002a77" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgLight)"/>
+  <ellipse cx="400" cy="520" rx="220" ry="22" fill="#002a77" opacity="0.1"/>
+
+  <!-- Plaque Body -->
+  <g filter="url(#plaqueShadow)">
+    <rect x="200" y="64" width="400" height="464" rx="22" fill="url(#navyWood)"/>
+    <rect x="218" y="82" width="364" height="428" rx="14" stroke="url(#brassPlate)" stroke-width="2"/>
+    <rect x="234" y="98" width="332" height="396" rx="10" fill="#ffffff" fill-opacity="0.04"/>
+  </g>
+
+  <!-- Corner Studs -->
+  <circle cx="238" cy="102" r="5" fill="url(#brassPlate)"/>
+  <circle cx="562" cy="102" r="5" fill="url(#brassPlate)"/>
+  <circle cx="238" cy="490" r="5" fill="url(#brassPlate)"/>
+  <circle cx="562" cy="490" r="5" fill="url(#brassPlate)"/>
+
+  <!-- Gold Emblem -->
+  <circle cx="400" cy="186" r="54" fill="url(#brassPlate)"/>
+  <circle cx="400" cy="186" r="44" fill="#002a77"/>
+  <path d="M400 154 L408 174 L430 176 L413 190 L418 212 L400 200 L382 212 L387 190 L370 176 L392 174 Z" fill="url(#brassPlate)"/>
+
+  <!-- Engraved Brass Plate -->
+  <rect x="266" y="274" width="268" height="172" rx="10" fill="url(#brassPlate)"/>
+  <rect x="276" y="284" width="248" height="152" rx="6" fill="#fffdf6" fill-opacity="0.92"/>
+
+  <!-- Engraved Text Bars -->
+  <rect x="332" y="310" width="136" height="9" rx="4.5" fill="#0362fc"/>
+  <rect x="298" y="336" width="204" height="14" rx="7" fill="#191b24"/>
+  <rect x="316" y="366" width="168" height="8" rx="4" fill="#5c5e68" opacity="0.5"/>
+  <rect x="336" y="384" width="128" height="8" rx="4" fill="#5c5e68" opacity="0.4"/>
+  <rect x="364" y="408" width="72" height="12" rx="6" fill="#002a77"/>
+</svg>
