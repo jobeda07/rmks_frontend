@@ -39,7 +39,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "সিইও প্রোফাইল",
             description: "নির্বাহী নেতৃত্ব ও প্রাতিষ্ঠানিক দিকনির্দেশনা",
-            href: "/about-us#ceo-profile",
+            href: "/ceo-profile",
           },
           {
             label: "পরিচালনা পর্ষদ",
@@ -49,7 +49,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "বিভাগসমূহ",
             description: "মূল ডিরেক্টরেট ও পরিচালন ইউনিটসমূহ",
-            href: "/about-us#departments",
+            href: "/departments",
           },
           {
             label: "ক্যারিয়ার",
@@ -67,9 +67,76 @@ export const rmksFallbackDataBn: HomePageData = {
         },
       },
     },
-    { label: "আমাদের প্রকল্প", href: "/#projects" },
+    {
+      label: "আমাদের প্রকল্প",
+      href: "/our-project-and-service",
+      megaMenu: {
+        title: "আমাদের প্রকল্প ও সেবাসমূহ",
+        description:
+          "ব্যাংক লোন সহায়তা, যুব কর্মসংস্থান, ক্ষুদ্রঋণ, শিক্ষা, স্বাস্থ্যসেবা ও আবাসন খাতে আমাদের মূল উদ্যোগসমূহ দেখুন।",
+        ctaLabel: "আরও জানুন",
+        items: [
+          {
+            label: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
+            description: "প্রাতিষ্ঠানিক ব্যাংক অর্থায়ন ও পরামর্শ",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
+          },
+          {
+            label: "যুব উন্নয়ন প্রশিক্ষণ ও কর্মসংস্থান",
+            description: "কারিগরি দক্ষতা ও ক্যারিয়ার সহায়তা",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "যুব উন্নয়ন প্রশিক্ষণ ও কর্মসংস্থান",
+          },
+          {
+            label: "ক্ষুদ্র ঋণ ও সঞ্চয় কার্যক্রম",
+            description: "কমিউনিটি সঞ্চয় ও ক্ষুদ্র উদ্যোক্তা সহায়তা",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "ক্ষুদ্র ঋণ ও সঞ্চয় কার্যক্রম",
+          },
+          {
+            label: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়",
+            description: "সমন্বিত আধুনিক শিক্ষাপ্রতিষ্ঠান",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়",
+          },
+          {
+            label: "RMKS মেডিকেল কলেজ ও হাসপাতাল",
+            description: "সহজলভ্য ক্লিনিক্যাল ও স্বাস্থ্যসেবা",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "RMKS মেডিকেল কলেজ ও হাসপাতাল",
+          },
+          {
+            label: "অ্যাপার্টমেন্ট, ফ্ল্যাট ও প্লট / রিয়েল এস্টেট",
+            description: "পরিকল্পিত আধুনিক আবাসন প্রকল্প",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "অ্যাপার্টমেন্ট, ফ্ল্যাট ও প্লট / রিয়েল এস্টেট",
+          },
+        ],
+        featured: {
+          badge: "৮টি প্রকল্প",
+          title: "সব প্রকল্প ও সেবাসমূহ দেখুন",
+          href: "/our-project-and-service",
+          imageSrc:
+            "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "RMKS প্রকল্প ও সেবাসমূহ",
+        },
+      },
+    },
     { label: "ফিন্যান্স", href: "/#focus-areas" },
-    { label: "ক্রিয়েটিভ লার্নিং সেন্টার", href: "/#projects" },
+    { label: "ক্রিয়েটিভ লার্নিং সেন্টার", href: "/creative-learning-center" },
     { label: "সংবাদ ও ইভেন্ট", href: "/#news" },
     { label: "যোগাযোগ", href: "/contact-us" },
   ],
@@ -107,7 +174,7 @@ export const rmksFallbackDataBn: HomePageData = {
     eyebrow: "RMKS সম্পর্কে",
     title: "সামাজিক ও অর্থনৈতিক অগ্রগতির সেবায় প্রাতিষ্ঠানিক সততা",
     description:
-      "RMKS (রূপালী মানব কল্যাণ সোসাইটি) একটি বহুমুখী সামাজিক উন্নয়ন ও সেবামূলক সংস্থা, যা আর্থিক অন্তর্ভুক্তি, মানসম্মত শিক্ষা, সহজলভ্য স্বাস্থ্যসেবা, আবাসন এবং আইনি ক্ষমতায়নের মাধ্যমে সমাজের উন্নয়নে কাজ করে যাচ্ছে।",
+      "২০০৭ সাল থেকে RMKS (রূপালী মানব কল্যাণ সোসাইটি) একটি বিশ্বস্ত ও বহুমুখী সামাজিক উন্নয়ন ও আর্থিক সেবামূলক সংস্থা হিসেবে বাংলাদেশের বিভিন্ন প্রান্তে কাজ করে যাচ্ছে—আর্থিক অন্তর্ভুক্তি, মানসম্মত শিক্ষা, সহজলভ্য স্বাস্থ্যসেবা, আবাসন এবং আইনি ক্ষমতায়নের মাধ্যমে পরিবার ও সমাজের টেকসই উন্নয়নে অবদান রাখছে।",
     image: {
       src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
       alt: "RMKS নেতৃত্ব ও সামাজিক উন্নয়ন পরিকল্পনা দল",
@@ -123,7 +190,7 @@ export const rmksFallbackDataBn: HomePageData = {
         "একটি সহনশীল ও ন্যায়সংগত সমাজ, যেখানে প্রতিটি মানুষের জন্য অর্থনৈতিক সুযোগ, স্বাস্থ্যসেবা এবং আজীবন শিক্ষার মর্যাদাপূর্ণ প্রবেশাধিকার নিশ্চিত থাকবে।",
     },
     ctaLabel: "আরও জানুন",
-    ctaHref: "#projects",
+    ctaHref: "/about-us",
   },
   focusAreas: [
     {
@@ -160,17 +227,19 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   ],
   partners: [
-    { id: 1, name: "Meridian Finance PLC", logoUrl: "/images/partners/meridian-finance.svg" },
-    { id: 2, name: "Lankan Alliance Finance Limited", logoUrl: "/images/partners/lankan-alliance.svg" },
-    { id: 3, name: "City Bank", logoUrl: "/images/partners/city-bank.svg" },
-    { id: 4, name: "Standard Chartered", logoUrl: "/images/partners/standard-chartered.svg" },
-    { id: 5, name: "Doha Bank", logoUrl: "/images/partners/doha-bank.svg" },
-    { id: 6, name: "World Food Programme", logoUrl: "/images/partners/world-food-programme.svg" },
-    { id: 7, name: "P&G", logoUrl: "/images/partners/pg.svg" },
-    { id: 8, name: "ERA", logoUrl: "/images/partners/era.svg" },
-    { id: 9, name: "Thia", logoUrl: "/images/partners/thia.svg" },
-    { id: 10, name: "Institutional Partner", logoUrl: "/images/partners/institutional-partner.svg" },
-    { id: 11, name: "Corporate Partner", logoUrl: "/images/partners/corporate-partner.svg" },
+    { id: 1, name: "মেরিডিয়ান ফাইন্যান্স পিএলসি", logoUrl: "/images/partners/clients/client-01.png" },
+    { id: 2, name: "লঙ্কান অ্যালায়েন্স ফাইন্যান্স লিমিটেড", logoUrl: "/images/partners/clients/client-02.jpg" },
+    { id: 3, name: "ক্লায়েন্ট ও অংশীদার ৩", logoUrl: "/images/partners/clients/client-03.png" },
+    { id: 4, name: "ক্লায়েন্ট ও অংশীদার ৪", logoUrl: "/images/partners/clients/client-04.png" },
+    { id: 5, name: "সিটি ব্যাংক", logoUrl: "/images/partners/clients/client-05.png" },
+    { id: 6, name: "ক্লায়েন্ট ও অংশীদার ৬", logoUrl: "/images/partners/clients/client-06.jpeg" },
+    { id: 7, name: "ক্লায়েন্ট ও অংশীদার ৭", logoUrl: "/images/partners/clients/client-07.png" },
+    { id: 8, name: "ক্লায়েন্ট ও অংশীদার ৮", logoUrl: "/images/partners/clients/client-08.png" },
+    { id: 9, name: "ক্লায়েন্ট ও অংশীদার ৯", logoUrl: "/images/partners/clients/client-09.png" },
+    { id: 10, name: "ক্লায়েন্ট ও অংশীদার ১০", logoUrl: "/images/partners/clients/client-10.png" },
+    { id: 11, name: "ক্লায়েন্ট ও অংশীদার ১১", logoUrl: "/images/partners/clients/client-11.png" },
+    { id: 12, name: "ক্লায়েন্ট ও অংশীদার ১২", logoUrl: "/images/partners/clients/client-12.png" },
+    { id: 13, name: "ক্লায়েন্ট ও অংশীদার ১৩", logoUrl: "/images/partners/clients/client-13.png" },
   ],
   projects: [
     {

@@ -28,7 +28,7 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
   return (
     <>
       <Header settings={data.settings} navigation={data.navigation} />
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-7xl mx-auto">
         <HeroSection data={data.hero} />
         <AboutSection data={data.about} />
         <FocusAreasSection items={data.focusAreas} />

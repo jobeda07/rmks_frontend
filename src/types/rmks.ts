@@ -19,11 +19,14 @@ export interface NavSubItem {
   label: string;
   description: string;
   href: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface NavMegaMenu {
   title: string;
   description: string;
+  ctaLabel?: string;
   items: NavSubItem[];
   featured: {
     badge: string;

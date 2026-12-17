@@ -221,7 +221,7 @@ export function ContactUsClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 bg-light-background">
+      <main className="flex-1 w-full max-w-7xl mx-auto bg-light-background">
         <h1 className="visually-hidden">
           {isBn ? "যোগাযোগ — RMKS" : "Contact Us — RMKS"}
         </h1>

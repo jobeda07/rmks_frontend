@@ -39,7 +39,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "CEO Profile",
             description: "Executive leadership and institutional vision",
-            href: "/about-us#ceo-profile",
+            href: "/ceo-profile",
           },
           {
             label: "Board Members",
@@ -49,7 +49,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Departments",
             description: "Core directorates and operational units",
-            href: "/about-us#departments",
+            href: "/departments",
           },
           {
             label: "Career",
@@ -67,9 +67,76 @@ export const rmksFallbackData: HomePageData = {
         },
       },
     },
-    { label: "Our Projects", href: "/#projects" },
+    {
+      label: "Our Projects",
+      href: "/our-project-and-service",
+      megaMenu: {
+        title: "Our Projects & Services",
+        description:
+          "Explore our key initiatives across banking support, youth employment, microfinance, education, healthcare, and housing.",
+        ctaLabel: "Learn More",
+        items: [
+          {
+            label: "Bank Loan Support & Processing",
+            description: "Institutional bank financing & advisory",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "Bank Loan Support & Processing",
+          },
+          {
+            label: "Youth Development Training & Employment",
+            description: "Vocational skills & career placement",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "Youth Development Training & Employment",
+          },
+          {
+            label: "Microfinance & Savings Activities",
+            description: "Community savings & small enterprise credit",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "Microfinance & Savings Activities",
+          },
+          {
+            label: "RMKS School, College & University",
+            description: "Comprehensive academic institutions",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "RMKS School, College & University",
+          },
+          {
+            label: "RMKS Medical College & Hospital",
+            description: "Accessible clinical care & health services",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "RMKS Medical College & Hospital",
+          },
+          {
+            label: "Apartment, Flat & Plot / Real Estate",
+            description: "Planned modern residential housing",
+            href: "/our-project-and-service",
+            imageSrc:
+              "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=600&q=80",
+            imageAlt: "Apartment, Flat & Plot / Real Estate",
+          },
+        ],
+        featured: {
+          badge: "8 Programs",
+          title: "View All RMKS Projects & Services",
+          href: "/our-project-and-service",
+          imageSrc:
+            "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "RMKS Projects and Services",
+        },
+      },
+    },
     { label: "Finance", href: "/#focus-areas" },
-    { label: "Creative Learning Center", href: "/#projects" },
+    { label: "Creative Learning Center", href: "/creative-learning-center" },
     { label: "News & Events", href: "/#news" },
     { label: "Contact", href: "/contact-us" },
   ],
@@ -107,7 +174,7 @@ export const rmksFallbackData: HomePageData = {
     eyebrow: "About RMKS",
     title: "Institutional Integrity Serving Social & Economic Progress",
     description:
-      "RMKS (Rupali Manab Kalyan Society) is a multi-sector social development and service organization dedicated to uplifting communities through financial inclusion, quality education, accessible healthcare, housing, and legal empowerment.",
+      "Since 2007, RMKS (Rupali Manab Kalyan Society) has been serving communities across Bangladesh as a trusted multi-sector social development and financial service organization—uplifting families through financial inclusion, quality education, accessible healthcare, housing, and legal empowerment.",
     image: {
       src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
       alt: "RMKS leadership and social development planning team",
@@ -123,7 +190,7 @@ export const rmksFallbackData: HomePageData = {
         "A resilient, equitable society where every community has dignified access to economic opportunity, healthcare, and lifelong learning.",
     },
     ctaLabel: "Learn More",
-    ctaHref: "#projects",
+    ctaHref: "/about-us",
   },
   focusAreas: [
     {
@@ -160,17 +227,19 @@ export const rmksFallbackData: HomePageData = {
     },
   ],
   partners: [
-    { id: 1, name: "Meridian Finance PLC", logoUrl: "/images/partners/meridian-finance.svg" },
-    { id: 2, name: "Lankan Alliance Finance Limited", logoUrl: "/images/partners/lankan-alliance.svg" },
-    { id: 3, name: "City Bank", logoUrl: "/images/partners/city-bank.svg" },
-    { id: 4, name: "Standard Chartered", logoUrl: "/images/partners/standard-chartered.svg" },
-    { id: 5, name: "Doha Bank", logoUrl: "/images/partners/doha-bank.svg" },
-    { id: 6, name: "World Food Programme", logoUrl: "/images/partners/world-food-programme.svg" },
-    { id: 7, name: "P&G", logoUrl: "/images/partners/pg.svg" },
-    { id: 8, name: "ERA", logoUrl: "/images/partners/era.svg" },
-    { id: 9, name: "Thia", logoUrl: "/images/partners/thia.svg" },
-    { id: 10, name: "Institutional Partner", logoUrl: "/images/partners/institutional-partner.svg" },
-    { id: 11, name: "Corporate Partner", logoUrl: "/images/partners/corporate-partner.svg" },
+    { id: 1, name: "Meridian Finance PLC", logoUrl: "/images/partners/clients/client-01.png" },
+    { id: 2, name: "Lankan Alliance Finance Limited", logoUrl: "/images/partners/clients/client-02.jpg" },
+    { id: 3, name: "Client Partner 3", logoUrl: "/images/partners/clients/client-03.png" },
+    { id: 4, name: "Client Partner 4", logoUrl: "/images/partners/clients/client-04.png" },
+    { id: 5, name: "City Bank", logoUrl: "/images/partners/clients/client-05.png" },
+    { id: 6, name: "Client Partner 6", logoUrl: "/images/partners/clients/client-06.jpeg" },
+    { id: 7, name: "Client Partner 7", logoUrl: "/images/partners/clients/client-07.png" },
+    { id: 8, name: "Client Partner 8", logoUrl: "/images/partners/clients/client-08.png" },
+    { id: 9, name: "Client Partner 9", logoUrl: "/images/partners/clients/client-09.png" },
+    { id: 10, name: "Client Partner 10", logoUrl: "/images/partners/clients/client-10.png" },
+    { id: 11, name: "Client Partner 11", logoUrl: "/images/partners/clients/client-11.png" },
+    { id: 12, name: "Client Partner 12", logoUrl: "/images/partners/clients/client-12.png" },
+    { id: 13, name: "Client Partner 13", logoUrl: "/images/partners/clients/client-13.png" },
   ],
   projects: [
     {

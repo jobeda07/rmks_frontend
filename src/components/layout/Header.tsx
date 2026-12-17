@@ -26,7 +26,9 @@ export function Header({ settings, navigation }: HeaderProps) {
   const pathname = usePathname();
   const { language, setLanguage } = useLanguage();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isMobileCompanyOpen, setIsMobileCompanyOpen] = useState(false);
+  const [openMobileMegaHref, setOpenMobileMegaHref] = useState<string | null>(
+    null
+  );
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [openMegaMenuHref, setOpenMegaMenuHref] = useState<string | null>(null);
@@ -71,7 +73,7 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const closeDrawer = () => {
     setIsDrawerOpen(false);
-    setIsMobileCompanyOpen(false);
+    setOpenMobileMegaHref(null);
   };
 
   const selectLanguage = (next: "EN" | "BN") => {
@@ -105,10 +107,21 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const isNavItemActive = (item: NavItem, index: number) => {
     if (item.href === "/about-us") {
-      return pathname === "/about-us" || pathname === "/career";
+      return (
+        pathname === "/about-us" ||
+        pathname === "/ceo-profile" ||
+        pathname.startsWith("/career") ||
+        pathname === "/departments"
+      );
+    }
+    if (item.href === "/our-project-and-service") {
+      return pathname === "/our-project-and-service";
     }
     if (item.href === "/contact-us") {
       return pathname === "/contact-us";
+    }
+    if (item.href === "/creative-learning-center") {
+      return pathname === "/creative-learning-center";
     }
     return pathname === "/" && index === 0;
   };
@@ -201,98 +214,157 @@ export function Header({ settings, navigation }: HeaderProps) {
 
                     {isMegaOpen && (
                       <div
-                        id="company-mega-menu"
+                        id={`mega-menu-${item.href}`}
                         className="fixed inset-x-0 top-20 z-50 flex justify-center px-6 pt-3 pointer-events-none"
                       >
                         <div className="w-full max-w-5xl rounded-2xl border border-outline-variant bg-white shadow-xl p-5 pointer-events-auto">
-                          <div className="grid grid-cols-12 gap-5 items-stretch">
-                            {/* Left Column: Company Intro */}
-                            <div className="col-span-3 rounded-xl bg-light-background p-5 flex flex-col justify-between border border-outline-variant/60">
-                              <div>
-                                <h2 className="font-headline text-lg font-bold text-heading-text">
-                                  {item.megaMenu.title}
-                                </h2>
-                                <p className="mt-2 text-xs leading-relaxed text-body-text">
-                                  {item.megaMenu.description}
-                                </p>
-                              </div>
-                              <Link
-                                href={item.href}
-                                onClick={() => setOpenMegaMenuHref(null)}
-                                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors"
-                              >
-                                <span>
-                                  {language === "BN"
-                                    ? "বিস্তারিত দেখুন"
-                                    : "Explore overview"}
-                                </span>
-                                <ArrowRight
-                                  className="w-3.5 h-3.5"
-                                  aria-hidden="true"
-                                />
-                              </Link>
-                            </div>
-
-                            {/* Middle Columns: 2-Column Subpage Cards */}
-                            <div className="col-span-6 grid grid-cols-2 gap-2.5 content-start">
-                              {item.megaMenu.items.map((subItem) => (
-                                <Link
-                                  key={subItem.href}
-                                  href={subItem.href}
-                                  onClick={() => setOpenMegaMenuHref(null)}
-                                  className="group rounded-xl border border-outline-variant bg-white px-4 py-3 hover:border-primary-brand hover:bg-light-background/70 transition-all duration-150 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-primary-brand"
-                                >
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
-                                      {subItem.label}
-                                    </span>
-                                    <ArrowRight
-                                      className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                  </div>
-                                  <p className="mt-1 text-xs text-body-text leading-snug line-clamp-2">
-                                    {subItem.description}
+                          {item.megaMenu.items.some((s) => Boolean(s.imageSrc)) ? (
+                            <div className="grid grid-cols-12 gap-5 items-stretch">
+                              {/* Left Intro */}
+                              <div className="col-span-3 rounded-xl bg-light-background p-5 flex flex-col justify-between border border-outline-variant/60">
+                                <div>
+                                  <h2 className="font-headline text-lg font-bold text-heading-text">
+                                    {item.megaMenu.title}
+                                  </h2>
+                                  <p className="mt-2 text-xs leading-relaxed text-body-text">
+                                    {item.megaMenu.description}
                                   </p>
-                                </Link>
-                              ))}
-                            </div>
-
-                            {/* Right Column: Featured Visual Highlight Card */}
-                            <div className="col-span-3 flex flex-col">
-                              <Link
-                                href={item.megaMenu.featured.href}
-                                onClick={() => setOpenMegaMenuHref(null)}
-                                className="group flex flex-col h-full rounded-xl focus-visible:outline-2 focus-visible:outline-primary-brand"
-                              >
-                                <div className="relative h-36 w-full rounded-xl overflow-hidden bg-deep-brand border border-outline-variant">
-                                  <Image
-                                    src={item.megaMenu.featured.imageSrc}
-                                    alt={item.megaMenu.featured.imageAlt}
-                                    fill
-                                    sizes="(max-width: 1280px) 240px, 280px"
-                                    className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
-                                  />
-                                  <div
-                                    className="absolute inset-0 bg-gradient-to-t from-deep-brand/90 via-deep-brand/35 to-transparent"
+                                </div>
+                                <Link
+                                  href={item.href}
+                                  onClick={() => setOpenMegaMenuHref(null)}
+                                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors"
+                                >
+                                  <span>
+                                    {item.megaMenu.ctaLabel ||
+                                      (language === "BN"
+                                        ? "আরও জানুন"
+                                        : "Learn More")}
+                                  </span>
+                                  <ArrowRight
+                                    className="w-3.5 h-3.5"
                                     aria-hidden="true"
                                   />
-                                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-deep-brand text-[11px] font-bold tracking-wide uppercase">
-                                    {item.megaMenu.featured.badge}
+                                </Link>
+                              </div>
+
+                              {/* Right: Clean borderless list of max 6 projects */}
+                              <div className="col-span-9 grid grid-cols-2 gap-x-4 gap-y-1 content-center py-1">
+                                {item.megaMenu.items
+                                  .slice(0, 6)
+                                  .map((subItem) => (
+                                    <Link
+                                      key={`${subItem.href}-${subItem.label}`}
+                                      href={subItem.href}
+                                      onClick={() => setOpenMegaMenuHref(null)}
+                                      className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex flex-col justify-center focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                    >
+                                      <div className="flex items-center justify-between gap-2">
+                                        <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
+                                          {subItem.label}
+                                        </span>
+                                        <ArrowRight
+                                          className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                          aria-hidden="true"
+                                        />
+                                      </div>
+                                      <p className="mt-1 text-xs text-body-text leading-snug line-clamp-1">
+                                        {subItem.description}
+                                      </p>
+                                    </Link>
+                                  ))}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-12 gap-5 items-stretch">
+                              {/* Left Column: Company Intro */}
+                              <div className="col-span-3 rounded-xl bg-light-background p-5 flex flex-col justify-between border border-outline-variant/60">
+                                <div>
+                                  <h2 className="font-headline text-lg font-bold text-heading-text">
+                                    {item.megaMenu.title}
+                                  </h2>
+                                  <p className="mt-2 text-xs leading-relaxed text-body-text">
+                                    {item.megaMenu.description}
+                                  </p>
+                                </div>
+                                <Link
+                                  href={item.href}
+                                  onClick={() => setOpenMegaMenuHref(null)}
+                                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors"
+                                >
+                                  <span>
+                                    {language === "BN"
+                                      ? "বিস্তারিত দেখুন"
+                                      : "Explore overview"}
                                   </span>
-                                  <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-heading-text flex items-center justify-center shadow-sm group-hover:bg-primary-brand group-hover:text-white transition-colors">
-                                    <ArrowUpRight
-                                      className="w-4 h-4"
+                                  <ArrowRight
+                                    className="w-3.5 h-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              </div>
+
+                              {/* Middle Columns: 2-Column Subpage Cards */}
+                              <div className="col-span-6 grid grid-cols-2 gap-2.5 content-start">
+                                {item.megaMenu.items.map((subItem) => (
+                                  <Link
+                                    key={`${subItem.href}-${subItem.label}`}
+                                    href={subItem.href}
+                                    onClick={() => setOpenMegaMenuHref(null)}
+                                    className="group rounded-xl border border-outline-variant bg-white px-4 py-3 hover:border-primary-brand hover:bg-light-background/70 transition-all duration-150 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
+                                        {subItem.label}
+                                      </span>
+                                      <ArrowRight
+                                        className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                    </div>
+                                    <p className="mt-1 text-xs text-body-text leading-snug line-clamp-2">
+                                      {subItem.description}
+                                    </p>
+                                  </Link>
+                                ))}
+                              </div>
+
+                              {/* Right Column: Featured Visual Highlight Card */}
+                              <div className="col-span-3 flex flex-col">
+                                <Link
+                                  href={item.megaMenu.featured.href}
+                                  onClick={() => setOpenMegaMenuHref(null)}
+                                  className="group flex flex-col h-full rounded-xl focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                >
+                                  <div className="relative h-36 w-full rounded-xl overflow-hidden bg-deep-brand border border-outline-variant">
+                                    <Image
+                                      src={item.megaMenu.featured.imageSrc}
+                                      alt={item.megaMenu.featured.imageAlt}
+                                      fill
+                                      sizes="(max-width: 1280px) 240px, 280px"
+                                      className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                                    />
+                                    <div
+                                      className="absolute inset-0 bg-gradient-to-t from-deep-brand/90 via-deep-brand/35 to-transparent"
                                       aria-hidden="true"
                                     />
-                                  </span>
-                                </div>
-                                <p className="mt-2.5 text-xs font-semibold text-heading-text group-hover:text-primary-brand leading-snug transition-colors">
-                                  {item.megaMenu.featured.title}
-                                </p>
-                              </Link>
+                                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-deep-brand text-[11px] font-bold tracking-wide uppercase">
+                                      {item.megaMenu.featured.badge}
+                                    </span>
+                                    <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-heading-text flex items-center justify-center shadow-sm group-hover:bg-primary-brand group-hover:text-white transition-colors">
+                                      <ArrowUpRight
+                                        className="w-4 h-4"
+                                        aria-hidden="true"
+                                      />
+                                    </span>
+                                  </div>
+                                  <p className="mt-2.5 text-xs font-semibold text-heading-text group-hover:text-primary-brand leading-snug transition-colors">
+                                    {item.megaMenu.featured.title}
+                                  </p>
+                                </Link>
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                       </div>
                     )}
@@ -471,6 +543,7 @@ export function Header({ settings, navigation }: HeaderProps) {
             {navigation.map((item, index) => {
               const isActive = isNavItemActive(item, index);
               if (item.megaMenu) {
+                const isMobileMegaOpen = openMobileMegaHref === item.href;
                 return (
                   <div key={item.href} className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
@@ -489,25 +562,27 @@ export function Header({ settings, navigation }: HeaderProps) {
                       <button
                         type="button"
                         onClick={() =>
-                          setIsMobileCompanyOpen((prev) => !prev)
+                          setOpenMobileMegaHref((prev) =>
+                            prev === item.href ? null : item.href
+                          )
                         }
-                        aria-expanded={isMobileCompanyOpen}
+                        aria-expanded={isMobileMegaOpen}
                         aria-label={`Toggle ${item.label} submenu`}
                         className="p-1.5 rounded-md text-heading-text hover:bg-light-background"
                       >
                         <ChevronDown
                           className={`w-4 h-4 transition-transform duration-150 ${
-                            isMobileCompanyOpen ? "rotate-180" : ""
+                            isMobileMegaOpen ? "rotate-180" : ""
                           }`}
                           aria-hidden="true"
                         />
                       </button>
                     </div>
-                    {isMobileCompanyOpen && (
+                    {isMobileMegaOpen && (
                       <div className="pl-4 border-l-2 border-outline-variant flex flex-col gap-2 pb-1">
-                        {item.megaMenu.items.map((subItem) => (
+                        {item.megaMenu.items.slice(0, 6).map((subItem) => (
                           <Link
-                            key={subItem.href}
+                            key={`${subItem.href}-${subItem.label}`}
                             href={subItem.href}
                             onClick={closeDrawer}
                             className="text-sm font-medium text-body-text hover:text-primary-brand py-1"
@@ -515,6 +590,15 @@ export function Header({ settings, navigation }: HeaderProps) {
                             {subItem.label}
                           </Link>
                         ))}
+                        {item.megaMenu.ctaLabel && (
+                          <Link
+                            href={item.href}
+                            onClick={closeDrawer}
+                            className="text-xs font-semibold text-primary-brand py-1"
+                          >
+                            {item.megaMenu.ctaLabel} →
+                          </Link>
+                        )}
                       </div>
                     )}
                   </div>
