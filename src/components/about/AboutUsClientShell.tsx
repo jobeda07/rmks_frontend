@@ -48,7 +48,7 @@ export function AboutUsClientShell({
   return (
     <>
       <Header settings={settings} navigation={navigation} />
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-7xl mx-auto">
         {/* 1. Editorial Split Hero with "Since 2007" Heritage Box */}
         <section
           id="overview"
@@ -252,7 +252,7 @@ export function AboutUsClientShell({
           </div>
         </section>
 
-        {/* 4. History & Journey Since 2007 */}
+        {/* 4. History & Journey Since 2007
         <section
           id="history"
           className="bg-light-background py-16 lg:py-20 border-b border-outline-variant"
@@ -287,6 +287,7 @@ export function AboutUsClientShell({
             </div>
           </div>
         </section>
+        */}
 
         {/* 5. Organization Structure (Clean Hierarchical Organogram) */}
         <section

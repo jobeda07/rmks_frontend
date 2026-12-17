@@ -123,7 +123,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
     anchors: [
       { label: "Vision & Mission", href: "#vision-mission" },
       { label: "Core Objectives", href: "#objectives" },
-      { label: "History (2007–Present)", href: "#history" },
+      // { label: "History (2007–Present)", href: "#history" },
       { label: "Organization Structure", href: "#structure" },
       { label: "Awards & Certificates", href: "#awards" },
     ],
@@ -354,7 +354,7 @@ export const aboutUsContentBn: AboutUsPageContent = {
     anchors: [
       { label: "ভিশন ও মিশন", href: "#vision-mission" },
       { label: "মূল লক্ষ্যসমূহ", href: "#objectives" },
-      { label: "ইতিহাস (২০০৭–বর্তমান)", href: "#history" },
+      // { label: "ইতিহাস (২০০৭–বর্তমান)", href: "#history" },
       { label: "সাংগঠনিক কাঠামো", href: "#structure" },
       { label: "পুরস্কার ও সনদপত্র", href: "#awards" },
     ],
