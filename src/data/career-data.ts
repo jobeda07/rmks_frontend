@@ -71,6 +71,38 @@ export interface CareerContent {
     deadlinePrefix: string;
   };
   jobs: JobPosting[];
+  detailsPage: {
+    backLabel: string;
+    overviewTitle: string;
+    benefitsTitle: string;
+    benefits: string[];
+    summaryCardTitle: string;
+    categoryLabel: string;
+    typeLabel: string;
+    locationLabel: string;
+    experienceLabel: string;
+    deadlineLabel: string;
+    applyFormEyebrow: string;
+    applyFormTitle: string;
+    applyFormSubtitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    nameError: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    emailError: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    cvLinkLabel: string;
+    cvLinkPlaceholder: string;
+    coverNoteLabel: string;
+    coverNotePlaceholder: string;
+    coverNoteError: string;
+    submitLabel: string;
+    submittingLabel: string;
+    relatedTitle: string;
+    relatedViewLabel: string;
+  };
   culture: {
     eyebrow: string;
     title: string;
@@ -268,6 +300,44 @@ export const careerContentEn: CareerContent = {
       ],
     },
   ],
+  detailsPage: {
+    backLabel: "Back to Open Positions",
+    overviewTitle: "Role Overview",
+    benefitsTitle: "Why Join RMKS",
+    benefits: [
+      "Competitive institutional remuneration with festival bonuses and annual increments.",
+      "Structured training, mentorship, and career progression across RMKS directorates.",
+      "Supportive, merit-based work environment serving communities nationwide since 2007.",
+    ],
+    summaryCardTitle: "Position Summary",
+    categoryLabel: "Department",
+    typeLabel: "Employment Type",
+    locationLabel: "Work Location",
+    experienceLabel: "Experience",
+    deadlineLabel: "Application Deadline",
+    applyFormEyebrow: "Direct Application",
+    applyFormTitle: "Apply for This Role",
+    applyFormSubtitle:
+      "Submit your details and CV link below. Our HR coordination desk reviews every application.",
+    nameLabel: "Full Name",
+    namePlaceholder: "Enter your full name",
+    nameError: "Please enter your full name.",
+    emailLabel: "Email Address",
+    emailPlaceholder: "you@example.com",
+    emailError: "Enter an email address in the format you@example.com.",
+    phoneLabel: "Phone Number",
+    phonePlaceholder: "+880 1XXX-XXXXXX",
+    cvLinkLabel: "CV / Resume or LinkedIn URL",
+    cvLinkPlaceholder: "https://drive.google.com/... or LinkedIn profile",
+    coverNoteLabel: "Brief Cover Note",
+    coverNotePlaceholder:
+      "Share why you are a strong fit for this position at RMKS...",
+    coverNoteError: "Please include a brief cover note.",
+    submitLabel: "Submit Application",
+    submittingLabel: "Submitting...",
+    relatedTitle: "Other Open Positions at RMKS",
+    relatedViewLabel: "View Role",
+  },
   culture: {
     eyebrow: "Institutional Culture",
     title: "Why Build Your Career at RMKS",
@@ -484,6 +554,44 @@ export const careerContentBn: CareerContent = {
       ],
     },
   ],
+  detailsPage: {
+    backLabel: "সকল খোলা পদে ফিরে যান",
+    overviewTitle: "পদের সংক্ষিপ্ত বিবরণ",
+    benefitsTitle: "RMKS-এ যোগ দেওয়ার সুবিধা",
+    benefits: [
+      "উৎসব বোনাস ও বার্ষিক বেতন বৃদ্ধিসহ প্রতিযোগিতামূলক প্রাতিষ্ঠানিক বেতন কাঠামো।",
+      "RMKS-এর বিভিন্ন অধিদপ্তরে কাঠামোবদ্ধ প্রশিক্ষণ, মেন্টরশিপ ও ক্যারিয়ার উন্নয়নের সুযোগ।",
+      "২০০৭ সাল থেকে দেশব্যাপী সামাজিক উন্নয়নে নিবেদিত মেধাভিত্তিক ও সহায়ক কর্মপরিবেশ।",
+    ],
+    summaryCardTitle: "পদের সারসংক্ষেপ",
+    categoryLabel: "বিভাগ",
+    typeLabel: "চাকরির ধরন",
+    locationLabel: "কর্মস্থল",
+    experienceLabel: "অভিজ্ঞতা",
+    deadlineLabel: "আবেদনের শেষ তারিখ",
+    applyFormEyebrow: "সরাসরি আবেদন",
+    applyFormTitle: "এই পদের জন্য আবেদন করুন",
+    applyFormSubtitle:
+      "আপনার তথ্য ও সিভি লিংক নিচে জমা দিন। আমাদের এইচআর সমন্বয় ডেস্ক প্রতিটি আবেদন পর্যালোচনা করে।",
+    nameLabel: "পূর্ণ নাম",
+    namePlaceholder: "আপনার পূর্ণ নাম লিখুন",
+    nameError: "অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।",
+    emailLabel: "ইমেইল ঠিকানা",
+    emailPlaceholder: "you@example.com",
+    emailError: "সঠিক ফরম্যাটে ইমেইল ঠিকানা লিখুন (যেমন: you@example.com)।",
+    phoneLabel: "ফোন নম্বর",
+    phonePlaceholder: "+৮৮০ ১XXX-XXXXXX",
+    cvLinkLabel: "সিভি / রিজিউমি বা লিংকডইন লিংক",
+    cvLinkPlaceholder: "https://drive.google.com/... অথবা LinkedIn প্রোফাইল",
+    coverNoteLabel: "সংক্ষিপ্ত কভার নোট",
+    coverNotePlaceholder:
+      "RMKS-এর এই পদের জন্য আপনি কেন উপযুক্ত তা সংক্ষেপে লিখুন...",
+    coverNoteError: "অনুগ্রহ করে একটি সংক্ষিপ্ত কভার নোট লিখুন।",
+    submitLabel: "আবেদন জমা দিন",
+    submittingLabel: "জমা হচ্ছে...",
+    relatedTitle: "RMKS-এর অন্যান্য খোলা পদসমূহ",
+    relatedViewLabel: "বিস্তারিত দেখুন",
+  },
   culture: {
     eyebrow: "প্রাতিষ্ঠানিক সংস্কৃতি",
     title: "কেন RMKS-এ ক্যারিয়ার গড়বেন",

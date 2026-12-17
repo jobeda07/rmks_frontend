@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,11 +8,9 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock,
   MapPin,
   Search,
   SearchX,
-  X,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -22,7 +20,6 @@ import {
   careerContentEn,
   type JobCategoryKey,
   type JobLocationKey,
-  type JobPosting,
 } from "@/data/career-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
@@ -55,9 +52,6 @@ export function CareerClientShell({
     "all" | JobLocationKey
   >("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const [activeJobId, setActiveJobId] = useState<string | null>(null);
-
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const filteredJobs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -92,54 +86,6 @@ export function CareerClientShell({
     selectedCategory !== "all" ||
     selectedLocation !== "all";
 
-  const activeJob: JobPosting | null = useMemo(
-    () => content.jobs.find((j) => j.id === activeJobId) ?? null,
-    [content.jobs, activeJobId]
-  );
-
-  // Light-dismiss fallback for browsers without <dialog closedby="any">
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if ("closedBy" in HTMLDialogElement.prototype) return;
-
-    let pressedOutside = false;
-    const isOutside = (e: PointerEvent) => {
-      const rect = dialog.getBoundingClientRect();
-      return (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      );
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
-        dialog.close();
-      }
-      pressedOutside = false;
-    };
-
-    dialog.addEventListener("pointerdown", onPointerDown);
-    dialog.addEventListener("pointerup", onPointerUp);
-    return () => {
-      dialog.removeEventListener("pointerdown", onPointerDown);
-      dialog.removeEventListener("pointerup", onPointerUp);
-    };
-  }, []);
-
-  const openJobDialog = (jobId: string) => {
-    setActiveJobId(jobId);
-    const dialog = dialogRef.current;
-    if (dialog && !dialog.open) {
-      dialog.showModal();
-    }
-  };
-
   const resetFilters = () => {
     setSearchQuery("");
     setSelectedCategory("all");
@@ -157,7 +103,7 @@ export function CareerClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 bg-light-background">
+      <main className="flex-1 w-full max-w-7xl mx-auto bg-light-background">
         {/* 1. Career Hero */}
         <section className="bg-white border-b border-outline-variant">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
@@ -384,14 +330,13 @@ export function CareerClientShell({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openJobDialog(job.id)}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg bg-primary-brand text-white text-xs font-semibold hover:bg-deep-brand transition-colors cursor-pointer shrink-0"
+                      <Link
+                        href={`/career/${job.id}`}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg bg-primary-brand text-white text-xs font-semibold hover:bg-deep-brand transition-colors shrink-0"
                       >
                         <span>{content.filters.viewDetailsLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
+                      </Link>
                     </div>
                   </article>
                 ))}
@@ -507,116 +452,6 @@ export function CareerClientShell({
           </div>
         </section>
       </main>
-
-      {/* Native Accessible Job Details Modal */}
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="job-dialog-title"
-        onClose={() => {
-          if (dialogRef.current) {
-            dialogRef.current.returnValue = "";
-          }
-          setActiveJobId(null);
-        }}
-        {...({ closedby: "any" } as Record<string, string>)}
-        className="m-auto w-[min(92vw,40rem)] max-h-[85vh] rounded-2xl border border-outline-variant bg-white p-0 shadow-xl text-heading-text"
-      >
-        {activeJob && (
-          <div className="flex flex-col max-h-[85vh]">
-            <div className="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
-              <div className="flex flex-col gap-2">
-                <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold">
-                  {activeJob.categoryLabel}
-                </span>
-                <h1
-                  id="job-dialog-title"
-                  className="font-headline text-xl sm:text-2xl font-bold text-heading-text"
-                >
-                  {activeJob.title}
-                </h1>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-body-text">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin
-                      className="w-3.5 h-3.5 text-primary-brand"
-                      aria-hidden="true"
-                    />
-                    {activeJob.locationLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Briefcase
-                      className="w-3.5 h-3.5 text-primary-brand"
-                      aria-hidden="true"
-                    />
-                    {activeJob.experienceLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock
-                      className="w-3.5 h-3.5 text-primary-brand"
-                      aria-hidden="true"
-                    />
-                    {activeJob.deadline}
-                  </span>
-                </div>
-              </div>
-
-              <form method="dialog">
-                <button
-                  type="submit"
-                  autoFocus
-                  aria-label={content.dialog.closeLabel}
-                  className="w-9 h-9 rounded-lg border border-outline-variant flex items-center justify-center text-body-text hover:text-heading-text hover:border-primary-brand transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </form>
-            </div>
-
-            <div className="p-6 overflow-y-auto flex flex-col gap-5 text-sm text-body-text leading-relaxed">
-              <p>{activeJob.summary}</p>
-
-              <div className="flex flex-col gap-2">
-                <h2 className="font-headline text-base font-bold text-heading-text">
-                  {content.dialog.responsibilitiesTitle}
-                </h2>
-                <ul className="list-disc pl-5 flex flex-col gap-1.5">
-                  {activeJob.responsibilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <h2 className="font-headline text-base font-bold text-heading-text">
-                  {content.dialog.requirementsTitle}
-                </h2>
-                <ul className="list-disc pl-5 flex flex-col gap-1.5">
-                  {activeJob.requirements.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-6 border-t border-outline-variant bg-light-background flex flex-wrap items-center justify-end gap-3">
-              <form method="dialog">
-                <button
-                  type="submit"
-                  className="px-4 py-2.5 min-h-[44px] rounded-lg border border-outline-variant bg-white text-xs font-semibold text-heading-text hover:border-primary-brand transition-colors cursor-pointer"
-                >
-                  {content.dialog.closeLabel}
-                </button>
-              </form>
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-primary-brand text-white text-xs font-semibold hover:bg-deep-brand transition-colors"
-              >
-                <span>{content.dialog.applyCtaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        )}
-      </dialog>
 
       <Footer settings={settings} />
     </>
