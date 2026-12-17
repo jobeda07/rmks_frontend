@@ -37,10 +37,16 @@ export interface NavMegaMenu {
   };
 }
 
+export interface NavDropdownItem {
+  label: string;
+  href: string;
+}
+
 export interface NavItem {
   label: string;
   href: string;
   megaMenu?: NavMegaMenu;
+  dropdownItems?: NavDropdownItem[];
 }
 
 export interface HeroHighlight {

@@ -137,7 +137,16 @@ export const rmksFallbackDataBn: HomePageData = {
     },
     { label: "ফিন্যান্স", href: "/#focus-areas" },
     { label: "ক্রিয়েটিভ লার্নিং সেন্টার", href: "/creative-learning-center" },
-    { label: "সংবাদ ও ইভেন্ট", href: "/#news" },
+    {
+      label: "সংবাদ ও ইভেন্ট",
+      href: "/news",
+      dropdownItems: [
+        { label: "সংবাদ", href: "/news" },
+        { label: "ইভেন্ট", href: "/events" },
+        { label: "নোটিশ", href: "/notices" },
+        { label: "গ্যালারি", href: "/gallery" },
+      ],
+    },
     { label: "যোগাযোগ", href: "/contact-us" },
   ],
   hero: {

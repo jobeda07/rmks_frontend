@@ -123,6 +123,14 @@ export function Header({ settings, navigation }: HeaderProps) {
     if (item.href === "/creative-learning-center") {
       return pathname === "/creative-learning-center";
     }
+    if (item.href === "/news") {
+      return (
+        pathname === "/news" ||
+        pathname === "/events" ||
+        pathname === "/notices" ||
+        pathname === "/gallery"
+      );
+    }
     return pathname === "/" && index === 0;
   };
 
@@ -372,6 +380,82 @@ export function Header({ settings, navigation }: HeaderProps) {
                 );
               }
 
+              if (item.dropdownItems && item.dropdownItems.length > 0) {
+                return (
+                  <li
+                    key={item.href}
+                    className="relative"
+                    onPointerEnter={(e) =>
+                      handleMegaMenuEnter(item.href, e.pointerType)
+                    }
+                    onPointerLeave={(e) => handleMegaMenuLeave(e.pointerType)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setOpenMegaMenuHref(null);
+                      }
+                    }}
+                  >
+                    <div className="inline-flex items-center gap-1">
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => setOpenMegaMenuHref(null)}
+                        className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
+                          isActive || isMegaOpen
+                            ? "text-primary-brand hover:text-deep-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        aria-label={`Toggle ${item.label} submenu`}
+                        aria-expanded={isMegaOpen}
+                        aria-controls={`dropdown-${item.href}`}
+                        onClick={() =>
+                          setOpenMegaMenuHref((prev) =>
+                            prev === item.href ? null : item.href
+                          )
+                        }
+                        className={`p-0.5 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand ${
+                          isActive || isMegaOpen
+                            ? "text-primary-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            isMegaOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    {isMegaOpen && (
+                      <div
+                        id={`dropdown-${item.href}`}
+                        className="absolute left-0 top-full pt-3 z-50"
+                      >
+                        <div className="w-52 rounded-xl bg-white border border-outline-variant border-t-[3px] border-t-primary-brand shadow-xl py-2.5 px-2 flex flex-col gap-0.5">
+                          {item.dropdownItems.map((subItem) => (
+                            <Link
+                              key={`${subItem.href}-${subItem.label}`}
+                              href={subItem.href}
+                              onClick={() => setOpenMegaMenuHref(null)}
+                              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-heading-text hover:text-primary-brand hover:bg-light-background/80 transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand"
+                            >
+                              {subItem.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
               return (
                 <li key={item.href}>
                   <Link
@@ -599,6 +683,60 @@ export function Header({ settings, navigation }: HeaderProps) {
                             {item.megaMenu.ctaLabel} →
                           </Link>
                         )}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (item.dropdownItems && item.dropdownItems.length > 0) {
+                const isMobileDropdownOpen = openMobileMegaHref === item.href;
+                return (
+                  <div key={item.href} className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <Link
+                        href={item.href}
+                        onClick={closeDrawer}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`text-sm font-semibold py-1.5 transition-colors ${
+                          isActive
+                            ? "text-primary-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenMobileMegaHref((prev) =>
+                            prev === item.href ? null : item.href
+                          )
+                        }
+                        aria-expanded={isMobileDropdownOpen}
+                        aria-label={`Toggle ${item.label} submenu`}
+                        className="p-1.5 rounded-md text-heading-text hover:bg-light-background"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-150 ${
+                            isMobileDropdownOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                    {isMobileDropdownOpen && (
+                      <div className="pl-4 border-l-2 border-outline-variant flex flex-col gap-2 pb-1">
+                        {item.dropdownItems.map((subItem) => (
+                          <Link
+                            key={`${subItem.href}-${subItem.label}`}
+                            href={subItem.href}
+                            onClick={closeDrawer}
+                            className="text-sm font-medium text-body-text hover:text-primary-brand py-1"
+                          >
+                            {subItem.label}
+                          </Link>
+                        ))}
                       </div>
                     )}
                   </div>

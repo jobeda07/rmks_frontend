@@ -137,7 +137,16 @@ export const rmksFallbackData: HomePageData = {
     },
     { label: "Finance", href: "/#focus-areas" },
     { label: "Creative Learning Center", href: "/creative-learning-center" },
-    { label: "News & Events", href: "/#news" },
+    {
+      label: "News & Events",
+      href: "/news",
+      dropdownItems: [
+        { label: "News", href: "/news" },
+        { label: "Event", href: "/events" },
+        { label: "Notice", href: "/notices" },
+        { label: "Gallery", href: "/gallery" },
+      ],
+    },
     { label: "Contact", href: "/contact-us" },
   ],
   hero: {

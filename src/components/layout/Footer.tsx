@@ -85,7 +85,7 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/#news" className="hover:text-accent-gold transition-colors">
+                <Link href="/news" className="hover:text-accent-gold transition-colors">
                   {isBn ? "সংবাদ ও ইভেন্ট" : "News & Events"}
                 </Link>
               </li>
