@@ -22,13 +22,56 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   },
   navigation: [
-    { label: "হোম", href: "#home" },
-    { label: "আমাদের সম্পর্কে", href: "#about" },
-    { label: "আমাদের প্রকল্প", href: "#projects" },
-    { label: "আমাদের সেবাসমূহ", href: "#focus-areas" },
-    { label: "কেন RMKS", href: "#why-rmks" },
-    { label: "সংবাদ ও ইভেন্ট", href: "#news" },
-    { label: "যোগাযোগ", href: "#contact" },
+    { label: "হোম", href: "/#home" },
+    {
+      label: "কোম্পানি",
+      href: "/about-us",
+      megaMenu: {
+        title: "কোম্পানি",
+        description:
+          "২০০৭ সাল থেকে সততা, স্বচ্ছতা ও প্রাতিষ্ঠানিক উৎকর্ষতার সাথে কমিউনিটির সেবায় নিয়োজিত।",
+        items: [
+          {
+            label: "আমাদের সম্পর্কে",
+            description: "আমাদের ইতিহাস, লক্ষ্য ও ২০০৭ সাল থেকে পথচলা",
+            href: "/about-us",
+          },
+          {
+            label: "সিইও প্রোফাইল",
+            description: "নির্বাহী নেতৃত্ব ও প্রাতিষ্ঠানিক দিকনির্দেশনা",
+            href: "/about-us#ceo-profile",
+          },
+          {
+            label: "পরিচালনা পর্ষদ",
+            description: "গভর্নিং বডি ও পরিচালনা পর্ষদের সদস্যবৃন্দ",
+            href: "/about-us#board-members",
+          },
+          {
+            label: "বিভাগসমূহ",
+            description: "মূল ডিরেক্টরেট ও পরিচালন ইউনিটসমূহ",
+            href: "/about-us#departments",
+          },
+          {
+            label: "ক্যারিয়ার",
+            description: "আমাদের টিমে যোগ দিন এবং সামাজিক উন্নয়নে ভূমিকা রাখুন",
+            href: "/about-us#career",
+          },
+        ],
+        featured: {
+          badge: "২০০৭ থেকে",
+          title: "৮টি মূল খাতে ১৯+ বছরের প্রাতিষ্ঠানিক সেবা ও অর্জন",
+          href: "/about-us#history",
+          imageSrc:
+            "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "RMKS নেতৃত্ব ও প্রাতিষ্ঠানিক পরিকল্পনা",
+        },
+      },
+    },
+    { label: "আমাদের প্রকল্প", href: "/#projects" },
+    { label: "ফিন্যান্স", href: "/#focus-areas" },
+    { label: "ক্রিয়েটিভ লার্নিং সেন্টার", href: "/#projects" },
+    { label: "সংবাদ ও ইভেন্ট", href: "/#news" },
+    { label: "যোগাযোগ", href: "/contact-us" },
   ],
   hero: {
     badge: "রূপালী মানব কল্যাণ সোসাইটি",

@@ -13,7 +13,7 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GlobalNetwork } from "@/components/sections/GlobalNetwork";
 import { CtaContactSection } from "@/components/sections/CtaContactSection";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/LanguageContext";
 import type { HomePageData } from "@/types/rmks";
 
 interface HomeClientShellProps {
@@ -21,7 +21,7 @@ interface HomeClientShellProps {
   bnData: HomePageData;
 }
 
-function HomeContentView({ enData, bnData }: HomeClientShellProps) {
+export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
   const { language } = useLanguage();
   const data = language === "BN" ? bnData : enData;
 
@@ -43,13 +43,5 @@ function HomeContentView({ enData, bnData }: HomeClientShellProps) {
       </main>
       <Footer settings={data.settings} />
     </>
-  );
-}
-
-export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
-  return (
-    <LanguageProvider>
-      <HomeContentView enData={enData} bnData={bnData} />
-    </LanguageProvider>
   );
 }

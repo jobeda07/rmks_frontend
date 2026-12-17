@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Manrope, Noto_Sans_Bengali, Source_Code_Pro } from "next/font/google";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const inter = Inter({
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${manrope.variable} ${notoSansBengali.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-white text-heading-text font-body">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

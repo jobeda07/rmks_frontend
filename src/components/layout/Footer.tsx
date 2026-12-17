@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Globe, Mail, Share2 } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { useLanguage } from "@/context/LanguageContext";
@@ -64,29 +65,29 @@ export function Footer({ settings }: FooterProps) {
             </h3>
             <ul className="flex flex-col gap-1.5 text-sm text-white">
               <li>
-                <a href="#home" className="hover:text-accent-gold transition-colors">
+                <Link href="/#home" className="hover:text-accent-gold transition-colors">
                   {isBn ? "হোম" : "Home"}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "আমাদের সম্পর্কে" : "About Us"}
-                </a>
+                <Link href="/about-us" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "কোম্পানি" : "Company"}
+                </Link>
               </li>
               <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
+                <Link href="/#projects" className="hover:text-accent-gold transition-colors">
                   {isBn ? "আমাদের প্রকল্প" : "Our Projects"}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#focus-areas" className="hover:text-accent-gold transition-colors">
+                <Link href="/#focus-areas" className="hover:text-accent-gold transition-colors">
                   {isBn ? "আমাদের সেবাসমূহ" : "Our Services"}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#news" className="hover:text-accent-gold transition-colors">
+                <Link href="/#news" className="hover:text-accent-gold transition-colors">
                   {isBn ? "সংবাদ ও ইভেন্ট" : "News & Events"}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

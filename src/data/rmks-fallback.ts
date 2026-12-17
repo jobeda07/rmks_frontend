@@ -22,13 +22,56 @@ export const rmksFallbackData: HomePageData = {
     },
   },
   navigation: [
-    { label: "Home", href: "#home" },
-    { label: "About Us", href: "#about" },
-    { label: "Our Projects", href: "#projects" },
-    { label: "Our Services", href: "#focus-areas" },
-    { label: "Why RMKS", href: "#why-rmks" },
-    { label: "News & Events", href: "#news" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/#home" },
+    {
+      label: "Company",
+      href: "/about-us",
+      megaMenu: {
+        title: "Company",
+        description:
+          "Serving communities with integrity, transparency, and institutional excellence since 2007.",
+        items: [
+          {
+            label: "About Us",
+            description: "Our story, mission, and heritage since 2007",
+            href: "/about-us",
+          },
+          {
+            label: "CEO Profile",
+            description: "Executive leadership and institutional vision",
+            href: "/about-us#ceo-profile",
+          },
+          {
+            label: "Board Members",
+            description: "Governing body and board of directors",
+            href: "/about-us#board-members",
+          },
+          {
+            label: "Departments",
+            description: "Core directorates and operational units",
+            href: "/about-us#departments",
+          },
+          {
+            label: "Career",
+            description: "Join our team and create community impact",
+            href: "/about-us#career",
+          },
+        ],
+        featured: {
+          badge: "Since 2007",
+          title: "19+ Years of Institutional Service Across 8 Core Sectors",
+          href: "/about-us#history",
+          imageSrc:
+            "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "RMKS leadership and institutional planning",
+        },
+      },
+    },
+    { label: "Our Projects", href: "/#projects" },
+    { label: "Finance", href: "/#focus-areas" },
+    { label: "Creative Learning Center", href: "/#projects" },
+    { label: "News & Events", href: "/#news" },
+    { label: "Contact", href: "/contact-us" },
   ],
   hero: {
     badge: "Rupali Manab Kalyan Society",

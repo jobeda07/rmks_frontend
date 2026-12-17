@@ -2,7 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Check, ChevronDown, Globe, Menu, Search, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Globe,
+  Menu,
+  Search,
+  X,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
@@ -12,13 +23,17 @@ interface HeaderProps {
 }
 
 export function Header({ settings, navigation }: HeaderProps) {
+  const pathname = usePathname();
   const { language, setLanguage } = useLanguage();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isMobileCompanyOpen, setIsMobileCompanyOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [openMegaMenuHref, setOpenMegaMenuHref] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const langMenuRef = useRef<HTMLDivElement>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -26,6 +41,7 @@ export function Header({ settings, navigation }: HeaderProps) {
         setIsDrawerOpen(false);
         setIsSearchOpen(false);
         setIsLangOpen(false);
+        setOpenMegaMenuHref(null);
       }
     };
     const handleClickOutside = (event: MouseEvent) => {
@@ -41,6 +57,9 @@ export function Header({ settings, navigation }: HeaderProps) {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
     };
   }, []);
 
@@ -50,11 +69,48 @@ export function Header({ settings, navigation }: HeaderProps) {
     }
   }, [isSearchOpen]);
 
-  const closeDrawer = () => setIsDrawerOpen(false);
+  const closeDrawer = () => {
+    setIsDrawerOpen(false);
+    setIsMobileCompanyOpen(false);
+  };
 
   const selectLanguage = (next: "EN" | "BN") => {
     setLanguage(next);
     setIsLangOpen(false);
+  };
+
+  const handleMegaMenuEnter = (href: string, pointerType: string) => {
+    if (
+      pointerType === "touch" ||
+      (typeof window !== "undefined" &&
+        !window.matchMedia("(hover: hover)").matches)
+    ) {
+      return;
+    }
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setOpenMegaMenuHref(href);
+  };
+
+  const handleMegaMenuLeave = (pointerType: string) => {
+    if (pointerType === "touch") {
+      return;
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpenMegaMenuHref(null);
+    }, 120);
+  };
+
+  const isNavItemActive = (item: NavItem, index: number) => {
+    if (item.href === "/about-us") {
+      return pathname === "/about-us";
+    }
+    if (item.href === "/contact-us") {
+      return pathname === "/contact-us";
+    }
+    return pathname === "/" && index === 0;
   };
 
   const filteredNavItems = searchQuery.trim()
@@ -65,9 +121,9 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-        <a
-          href="#home"
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6 relative">
+        <Link
+          href="/"
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm"
           aria-label={`${settings.shortName} Home`}
         >
@@ -79,25 +135,188 @@ export function Header({ settings, navigation }: HeaderProps) {
             className="h-12 w-auto object-contain"
             priority
           />
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-6"
         >
-          {navigation.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
-                index === 0
-                  ? "text-primary-brand hover:text-deep-brand"
-                  : "text-heading-text hover:text-primary-brand"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          <ul className="flex items-center gap-6">
+            {navigation.map((item, index) => {
+              const isActive = isNavItemActive(item, index);
+              const isMegaOpen = openMegaMenuHref === item.href;
+
+              if (item.megaMenu) {
+                return (
+                  <li
+                    key={item.href}
+                    className="relative"
+                    onPointerEnter={(e) =>
+                      handleMegaMenuEnter(item.href, e.pointerType)
+                    }
+                    onPointerLeave={(e) => handleMegaMenuLeave(e.pointerType)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setOpenMegaMenuHref(null);
+                      }
+                    }}
+                  >
+                    <div className="inline-flex items-center gap-1">
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => setOpenMegaMenuHref(null)}
+                        className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
+                          isActive || isMegaOpen
+                            ? "text-primary-brand hover:text-deep-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        aria-label={`Toggle ${item.label} submenu`}
+                        aria-expanded={isMegaOpen}
+                        aria-controls="company-mega-menu"
+                        onClick={() =>
+                          setOpenMegaMenuHref((prev) =>
+                            prev === item.href ? null : item.href
+                          )
+                        }
+                        className={`p-0.5 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand ${
+                          isActive || isMegaOpen
+                            ? "text-primary-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            isMegaOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    {isMegaOpen && (
+                      <div
+                        id="company-mega-menu"
+                        className="fixed inset-x-0 top-20 z-50 flex justify-center px-6 pt-3 pointer-events-none"
+                      >
+                        <div className="w-full max-w-5xl rounded-2xl border border-outline-variant bg-white shadow-xl p-5 pointer-events-auto">
+                          <div className="grid grid-cols-12 gap-5 items-stretch">
+                            {/* Left Column: Company Intro */}
+                            <div className="col-span-3 rounded-xl bg-light-background p-5 flex flex-col justify-between border border-outline-variant/60">
+                              <div>
+                                <h2 className="font-headline text-lg font-bold text-heading-text">
+                                  {item.megaMenu.title}
+                                </h2>
+                                <p className="mt-2 text-xs leading-relaxed text-body-text">
+                                  {item.megaMenu.description}
+                                </p>
+                              </div>
+                              <Link
+                                href={item.href}
+                                onClick={() => setOpenMegaMenuHref(null)}
+                                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors"
+                              >
+                                <span>
+                                  {language === "BN"
+                                    ? "বিস্তারিত দেখুন"
+                                    : "Explore overview"}
+                                </span>
+                                <ArrowRight
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </div>
+
+                            {/* Middle Columns: 2-Column Subpage Cards */}
+                            <div className="col-span-6 grid grid-cols-2 gap-2.5 content-start">
+                              {item.megaMenu.items.map((subItem) => (
+                                <Link
+                                  key={subItem.href}
+                                  href={subItem.href}
+                                  onClick={() => setOpenMegaMenuHref(null)}
+                                  className="group rounded-xl border border-outline-variant bg-white px-4 py-3 hover:border-primary-brand hover:bg-light-background/70 transition-all duration-150 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
+                                      {subItem.label}
+                                    </span>
+                                    <ArrowRight
+                                      className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                  </div>
+                                  <p className="mt-1 text-xs text-body-text leading-snug line-clamp-2">
+                                    {subItem.description}
+                                  </p>
+                                </Link>
+                              ))}
+                            </div>
+
+                            {/* Right Column: Featured Visual Highlight Card */}
+                            <div className="col-span-3 flex flex-col">
+                              <Link
+                                href={item.megaMenu.featured.href}
+                                onClick={() => setOpenMegaMenuHref(null)}
+                                className="group flex flex-col h-full rounded-xl focus-visible:outline-2 focus-visible:outline-primary-brand"
+                              >
+                                <div className="relative h-36 w-full rounded-xl overflow-hidden bg-deep-brand border border-outline-variant">
+                                  <Image
+                                    src={item.megaMenu.featured.imageSrc}
+                                    alt={item.megaMenu.featured.imageAlt}
+                                    fill
+                                    sizes="(max-width: 1280px) 240px, 280px"
+                                    className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                                  />
+                                  <div
+                                    className="absolute inset-0 bg-gradient-to-t from-deep-brand/90 via-deep-brand/35 to-transparent"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-deep-brand text-[11px] font-bold tracking-wide uppercase">
+                                    {item.megaMenu.featured.badge}
+                                  </span>
+                                  <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-heading-text flex items-center justify-center shadow-sm group-hover:bg-primary-brand group-hover:text-white transition-colors">
+                                    <ArrowUpRight
+                                      className="w-4 h-4"
+                                      aria-hidden="true"
+                                    />
+                                  </span>
+                                </div>
+                                <p className="mt-2.5 text-xs font-semibold text-heading-text group-hover:text-primary-brand leading-snug transition-colors">
+                                  {item.megaMenu.featured.title}
+                                </p>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
+                      isActive
+                        ? "text-primary-brand hover:text-deep-brand"
+                        : "text-heading-text hover:text-primary-brand"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -156,7 +375,10 @@ export function Header({ settings, navigation }: HeaderProps) {
                     >
                       <span>{option.label}</span>
                       {isActive && (
-                        <Check className="w-4 h-4 text-primary-brand" aria-hidden="true" />
+                        <Check
+                          className="w-4 h-4 text-primary-brand"
+                          aria-hidden="true"
+                        />
                       )}
                     </button>
                   );
@@ -198,8 +420,8 @@ export function Header({ settings, navigation }: HeaderProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
                   language === "BN"
-                    ? "সেকশন খুঁজুন (যেমন: প্রকল্প, অংশীদার, সংবাদ, যোগাযোগ)..."
-                    : "Search sections (e.g., Projects, Partners, News, Contact)..."
+                    ? "সেকশন খুঁজুন (যেমন: কোম্পানি, প্রকল্প, সংবাদ, যোগাযোগ)..."
+                    : "Search sections (e.g., Company, Projects, News, Contact)..."
                 }
                 aria-label="Search site sections"
                 className="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border border-outline-variant bg-light-background text-heading-text placeholder:text-muted-text focus:outline-none focus:border-primary-brand"
@@ -219,14 +441,14 @@ export function Header({ settings, navigation }: HeaderProps) {
             <div className="flex flex-wrap items-center gap-2">
               {filteredNavItems.length > 0 ? (
                 filteredNavItems.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsSearchOpen(false)}
                     className="text-xs font-medium px-3 py-1.5 rounded-full bg-light-background text-heading-text hover:bg-primary-brand hover:text-white transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))
               ) : (
                 <span className="text-xs text-muted-text">
@@ -246,18 +468,75 @@ export function Header({ settings, navigation }: HeaderProps) {
             aria-label="Mobile Navigation"
             className="flex flex-col gap-3"
           >
-            {navigation.map((item, index) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={closeDrawer}
-                className={`text-sm font-semibold py-1.5 transition-colors ${
-                  index === 0 ? "text-primary-brand" : "text-heading-text hover:text-primary-brand"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navigation.map((item, index) => {
+              const isActive = isNavItemActive(item, index);
+              if (item.megaMenu) {
+                return (
+                  <div key={item.href} className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <Link
+                        href={item.href}
+                        onClick={closeDrawer}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`text-sm font-semibold py-1.5 transition-colors ${
+                          isActive
+                            ? "text-primary-brand"
+                            : "text-heading-text hover:text-primary-brand"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setIsMobileCompanyOpen((prev) => !prev)
+                        }
+                        aria-expanded={isMobileCompanyOpen}
+                        aria-label={`Toggle ${item.label} submenu`}
+                        className="p-1.5 rounded-md text-heading-text hover:bg-light-background"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-150 ${
+                            isMobileCompanyOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                    {isMobileCompanyOpen && (
+                      <div className="pl-4 border-l-2 border-outline-variant flex flex-col gap-2 pb-1">
+                        {item.megaMenu.items.map((subItem) => (
+                          <Link
+                            key={subItem.href}
+                            href={subItem.href}
+                            onClick={closeDrawer}
+                            className="text-sm font-medium text-body-text hover:text-primary-brand py-1"
+                          >
+                            {subItem.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeDrawer}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-sm font-semibold py-1.5 transition-colors ${
+                    isActive
+                      ? "text-primary-brand"
+                      : "text-heading-text hover:text-primary-brand"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       )}

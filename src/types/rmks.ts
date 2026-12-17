@@ -15,9 +15,29 @@ export type IconName =
   | "mail"
   | "language";
 
+export interface NavSubItem {
+  label: string;
+  description: string;
+  href: string;
+}
+
+export interface NavMegaMenu {
+  title: string;
+  description: string;
+  items: NavSubItem[];
+  featured: {
+    badge: string;
+    title: string;
+    href: string;
+    imageSrc: string;
+    imageAlt: string;
+  };
+}
+
 export interface NavItem {
   label: string;
   href: string;
+  megaMenu?: NavMegaMenu;
 }
 
 export interface HeroHighlight {
