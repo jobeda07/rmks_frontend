@@ -48,25 +48,21 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
   const renderCard = (partner: PartnerItem, key: string, isDuplicate = false) => (
     <div
       key={key}
-      className="pr-4 shrink-0"
+      className="pr-8 sm:pr-10 shrink-0 flex items-center justify-center"
       aria-hidden={isDuplicate || undefined}
     >
-      <div className="group relative bg-white border border-outline-variant rounded-xl p-4 flex items-center justify-center w-44 sm:w-48 lg:w-52 aspect-[16/9] shadow-sm overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary-brand hover:shadow-md">
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-deep-brand/[0.04] group-hover:to-deep-brand/[0.08] transition-colors duration-300"
-          aria-hidden="true"
-        />
+      <div className="group flex items-center justify-center h-16 sm:h-20">
         {partner.logoUrl ? (
           <Image
             src={partner.logoUrl}
             alt={isDuplicate ? "" : partner.name}
-            width={180}
-            height={84}
+            width={220}
+            height={96}
             loading="lazy"
-            className="relative z-10 max-h-16 max-w-[88%] w-auto object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            className="h-12 sm:h-14 lg:h-16 w-auto max-w-[220px] object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
         ) : (
-          <span className="relative z-10 font-headline text-sm font-semibold text-deep-brand text-center px-2">
+          <span className="font-headline text-base font-semibold text-deep-brand text-center px-2">
             {partner.name}
           </span>
         )}
@@ -80,7 +76,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
       className="bg-light-background py-20 border-b border-outline-variant"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="mb-10">
           <div className="max-w-2xl flex flex-col gap-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
               {isBn ? "বিশ্বস্ত সহযোগিতা" : "Trusted Collaborations"}
@@ -94,13 +90,6 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                 : "Trusted by leading banks, financial institutions, and international development organizations."}
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-gold text-on-light-gold text-xs font-semibold border border-accent-gold shrink-0 w-fit">
-            <span
-              className="w-2 h-2 rounded-full bg-primary-brand"
-              aria-hidden="true"
-            />
-            <span>{isBn ? "প্রাতিষ্ঠানিক নেটওয়ার্ক" : "Institutional Network"}</span>
-          </span>
         </div>
 
         {/* Horizontal Left-Right Drift Showcase */}
