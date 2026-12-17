@@ -105,7 +105,7 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const isNavItemActive = (item: NavItem, index: number) => {
     if (item.href === "/about-us") {
-      return pathname === "/about-us";
+      return pathname === "/about-us" || pathname === "/career";
     }
     if (item.href === "/contact-us") {
       return pathname === "/contact-us";

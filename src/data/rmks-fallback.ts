@@ -54,7 +54,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Career",
             description: "Join our team and create community impact",
-            href: "/about-us#career",
+            href: "/career",
           },
         ],
         featured: {

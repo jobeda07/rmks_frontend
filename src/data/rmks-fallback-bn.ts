@@ -54,7 +54,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "ক্যারিয়ার",
             description: "আমাদের টিমে যোগ দিন এবং সামাজিক উন্নয়নে ভূমিকা রাখুন",
-            href: "/about-us#career",
+            href: "/career",
           },
         ],
         featured: {
