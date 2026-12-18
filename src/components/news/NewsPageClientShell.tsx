@@ -76,35 +76,17 @@ export function NewsPageClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
       <main className="flex-1">
-        {/* Editorial Page Hero */}
-        <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-16 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-0.5 bg-accent-gold" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                {content.hero.eyebrow}
-              </span>
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-heading-text text-balance max-w-3xl leading-[1.12]">
-              {content.hero.title}
-            </h1>
-            <p className="text-base sm:text-lg text-body-text leading-relaxed text-pretty max-w-2xl">
-              {content.hero.description}
-            </p>
-          </div>
-        </section>
-
         {/* News List with Search, Category Filter & Pagination */}
-        <section className="bg-light-background py-16 lg:py-20">
+        <section className="bg-light-background py-14 lg:py-16">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                   {content.newsSection.eyebrow}
                 </span>
-                <h2 className="font-headline text-3xl font-bold text-heading-text">
+                <h1 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text">
                   {content.newsSection.title}
-                </h2>
+                </h1>
               </div>
 
               <div className="relative w-full lg:w-72">

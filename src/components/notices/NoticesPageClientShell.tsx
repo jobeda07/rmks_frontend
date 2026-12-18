@@ -33,23 +33,17 @@ export function NoticesPageClientShell({
   const navigation = isBn ? bnNavigation : enNavigation;
   const content = isBn ? newsPageContentBn : newsPageContentEn;
 
-  const [selectedTag, setSelectedTag] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const tags = Array.from(
-    new Set(content.noticesSection.items.map((item) => item.tag))
-  );
-
   const filteredNotices = content.noticesSection.items.filter((notice) => {
-    const matchesTag = selectedTag === "ALL" || notice.tag === selectedTag;
     const q = searchQuery.trim().toLowerCase();
-    const matchesQuery =
+    return (
       !q ||
       notice.title.toLowerCase().includes(q) ||
       notice.summary.toLowerCase().includes(q) ||
-      notice.refNo.toLowerCase().includes(q);
-    return matchesTag && matchesQuery;
+      notice.refNo.toLowerCase().includes(q)
+    );
   });
 
   const totalPages = Math.max(1, Math.ceil(filteredNotices.length / PAGE_SIZE));
@@ -58,11 +52,6 @@ export function NoticesPageClientShell({
     (safePage - 1) * PAGE_SIZE,
     safePage * PAGE_SIZE
   );
-
-  const handleTagChange = (tag: string) => {
-    setSelectedTag(tag);
-    setCurrentPage(1);
-  };
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
@@ -73,54 +62,20 @@ export function NoticesPageClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
       <main className="flex-1">
-        {/* Hero */}
-        <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-16 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-0.5 bg-accent-gold" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                {content.noticesSection.eyebrow}
-              </span>
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-heading-text text-balance max-w-3xl leading-[1.12]">
-              {content.noticesSection.title}
-            </h1>
-            <p className="text-base sm:text-lg text-body-text leading-relaxed text-pretty max-w-2xl">
-              {content.noticesSection.subtitle}
-            </p>
-          </div>
-        </section>
-
         {/* Notice Board with Search, Tag Filter & Pagination */}
-        <section className="bg-light-background py-16 lg:py-20">
+        <section className="bg-light-background py-14 lg:py-16">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleTagChange("ALL")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                    selectedTag === "ALL"
-                      ? "bg-primary-brand text-white"
-                      : "bg-white border border-outline-variant text-heading-text hover:border-primary-brand"
-                  }`}
-                >
-                  {content.noticesSection.allTagsLabel}
-                </button>
-                {tags.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => handleTagChange(tag)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                      selectedTag === tag
-                        ? "bg-primary-brand text-white"
-                        : "bg-white border border-outline-variant text-heading-text hover:border-primary-brand"
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                ))}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="flex flex-col gap-2 max-w-2xl">
+                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
+                  {content.noticesSection.eyebrow}
+                </span>
+                <h1 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text">
+                  {content.noticesSection.title}
+                </h1>
+                <p className="text-sm sm:text-base text-body-text leading-relaxed">
+                  {content.noticesSection.subtitle}
+                </p>
               </div>
 
               <div className="relative w-full lg:w-72">
