@@ -110,6 +110,7 @@ export function Header({ settings, navigation }: HeaderProps) {
       return (
         pathname === "/about-us" ||
         pathname === "/ceo-profile" ||
+        pathname === "/board-members" ||
         pathname.startsWith("/career") ||
         pathname === "/departments"
       );

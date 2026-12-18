@@ -44,7 +44,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Board Members",
             description: "Governing body and board of directors",
-            href: "/about-us#board-members",
+            href: "/board-members",
           },
           {
             label: "Departments",

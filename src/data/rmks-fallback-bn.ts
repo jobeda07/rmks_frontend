@@ -44,7 +44,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "পরিচালনা পর্ষদ",
             description: "গভর্নিং বডি ও পরিচালনা পর্ষদের সদস্যবৃন্দ",
-            href: "/about-us#board-members",
+            href: "/board-members",
           },
           {
             label: "বিভাগসমূহ",
