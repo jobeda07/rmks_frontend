@@ -9,8 +9,11 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  ChevronRight,
   Globe,
   Menu,
+  Minus,
+  Plus,
   Search,
   X,
 } from "lucide-react";
@@ -70,6 +73,15 @@ export function Header({ settings, navigation }: HeaderProps) {
       searchInputRef.current?.focus();
     }
   }, [isSearchOpen]);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isDrawerOpen]);
 
   const closeDrawer = () => {
     setIsDrawerOpen(false);
@@ -143,7 +155,7 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6 relative">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6 relative">
         <Link
           href="/"
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm"
@@ -161,7 +173,7 @@ export function Header({ settings, navigation }: HeaderProps) {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6"
+          className="hidden xl:flex items-center gap-5 2xl:gap-6"
         >
           <ul className="flex items-center gap-6">
             {navigation.map((item, index) => {
@@ -551,7 +563,7 @@ export function Header({ settings, navigation }: HeaderProps) {
               isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={isDrawerOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-white text-heading-text hover:bg-light-background transition-colors"
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-white text-heading-text hover:bg-light-background transition-colors"
           >
             {isDrawerOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -564,7 +576,7 @@ export function Header({ settings, navigation }: HeaderProps) {
 
       {isSearchOpen && (
         <div className="border-t border-outline-variant bg-white px-6 lg:px-8 py-4">
-          <div className="max-w-7xl mx-auto flex flex-col gap-3">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col gap-3">
             <div className="relative flex items-center">
               <Search
                 className="w-4 h-4 text-muted-text absolute left-3.5 pointer-events-none"
@@ -620,147 +632,138 @@ export function Header({ settings, navigation }: HeaderProps) {
       )}
 
       {isDrawerOpen && (
-        <div className="lg:hidden border-t border-outline-variant bg-white px-6 py-6">
-          <nav
-            aria-label="Mobile Navigation"
-            className="flex flex-col gap-3"
-          >
-            {navigation.map((item, index) => {
-              const isActive = isNavItemActive(item, index);
-              if (item.megaMenu) {
-                const isMobileMegaOpen = openMobileMegaHref === item.href;
-                return (
-                  <div key={item.href} className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <Link
-                        href={item.href}
-                        onClick={closeDrawer}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`text-sm font-semibold py-1.5 transition-colors ${
-                          isActive
-                            ? "text-primary-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenMobileMegaHref((prev) =>
-                            prev === item.href ? null : item.href
-                          )
-                        }
-                        aria-expanded={isMobileMegaOpen}
-                        aria-label={`Toggle ${item.label} submenu`}
-                        className="p-1.5 rounded-md text-heading-text hover:bg-light-background"
-                      >
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-150 ${
-                            isMobileMegaOpen ? "rotate-180" : ""
+        <div
+          className="fixed inset-0 z-50 xl:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation Sidebar"
+        >
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            onClick={closeDrawer}
+            aria-hidden="true"
+          />
+
+          {/* Left Sidebar Panel */}
+          <aside className="relative z-10 w-72 sm:w-80 max-w-[85vw] h-full flex flex-col bg-deep-brand shadow-2xl">
+            {/* Top White Logo Header */}
+            <div className="relative bg-white px-5 py-4 border-b border-outline-variant flex items-center justify-between shrink-0">
+              <Link
+                href="/"
+                onClick={closeDrawer}
+                className="flex items-center shrink-0"
+                aria-label={`${settings.shortName} Home`}
+              >
+                <Image
+                  src={settings.logoUrl}
+                  alt={settings.organizationName}
+                  width={170}
+                  height={44}
+                  className="h-10 w-auto object-contain"
+                />
+              </Link>
+
+              <button
+                type="button"
+                onClick={closeDrawer}
+                aria-label="Close navigation menu"
+                className="w-8 h-8 rounded-full border-2 border-deep-brand bg-white text-deep-brand flex items-center justify-center shadow-sm hover:bg-light-background transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4 stroke-[2.25]" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Navy Scrollable Menu List */}
+            <nav
+              aria-label="Mobile Navigation"
+              className="flex-1 overflow-y-auto py-3 px-2"
+            >
+              <ul className="flex flex-col divide-y divide-white/10">
+                {navigation.map((item, index) => {
+                  const isActive = isNavItemActive(item, index);
+                  const subItems = item.megaMenu
+                    ? item.megaMenu.items.slice(0, 6)
+                    : item.dropdownItems ?? [];
+                  const hasSubmenu = subItems.length > 0;
+                  const isSubmenuOpen = openMobileMegaHref === item.href;
+
+                  return (
+                    <li key={item.href} className="flex flex-col">
+                      <div className="flex items-center justify-between px-3 py-3">
+                        <Link
+                          href={item.href}
+                          onClick={closeDrawer}
+                          aria-current={isActive ? "page" : undefined}
+                          className={`inline-flex items-center gap-2.5 text-sm font-semibold transition-colors flex-1 ${
+                            isActive
+                              ? "text-accent-gold"
+                              : "text-white hover:text-light-gold"
                           }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                    {isMobileMegaOpen && (
-                      <div className="pl-4 border-l-2 border-outline-variant flex flex-col gap-2 pb-1">
-                        {item.megaMenu.items.slice(0, 6).map((subItem) => (
-                          <Link
-                            key={`${subItem.href}-${subItem.label}`}
-                            href={subItem.href}
-                            onClick={closeDrawer}
-                            className="text-sm font-medium text-body-text hover:text-primary-brand py-1"
+                        >
+                          <ChevronRight
+                            className="w-4 h-4 text-white/75 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </Link>
+
+                        {hasSubmenu && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setOpenMobileMegaHref((prev) =>
+                                prev === item.href ? null : item.href
+                              )
+                            }
+                            aria-expanded={isSubmenuOpen}
+                            aria-label={`Toggle ${item.label} submenu`}
+                            className="w-6 h-6 rounded-full bg-white text-deep-brand flex items-center justify-center shrink-0 hover:bg-light-gold transition-colors cursor-pointer"
                           >
-                            {subItem.label}
-                          </Link>
-                        ))}
-                        {item.megaMenu.ctaLabel && (
-                          <Link
-                            href={item.href}
-                            onClick={closeDrawer}
-                            className="text-xs font-semibold text-primary-brand py-1"
-                          >
-                            {item.megaMenu.ctaLabel} →
-                          </Link>
+                            {isSubmenuOpen ? (
+                              <Minus
+                                className="w-3.5 h-3.5 stroke-[2.5]"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Plus
+                                className="w-3.5 h-3.5 stroke-[2.5]"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
                         )}
                       </div>
-                    )}
-                  </div>
-                );
-              }
 
-              if (item.dropdownItems && item.dropdownItems.length > 0) {
-                const isMobileDropdownOpen = openMobileMegaHref === item.href;
-                return (
-                  <div key={item.href} className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <Link
-                        href={item.href}
-                        onClick={closeDrawer}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`text-sm font-semibold py-1.5 transition-colors ${
-                          isActive
-                            ? "text-primary-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenMobileMegaHref((prev) =>
-                            prev === item.href ? null : item.href
-                          )
-                        }
-                        aria-expanded={isMobileDropdownOpen}
-                        aria-label={`Toggle ${item.label} submenu`}
-                        className="p-1.5 rounded-md text-heading-text hover:bg-light-background"
-                      >
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-150 ${
-                            isMobileDropdownOpen ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                    {isMobileDropdownOpen && (
-                      <div className="pl-4 border-l-2 border-outline-variant flex flex-col gap-2 pb-1">
-                        {item.dropdownItems.map((subItem) => (
-                          <Link
-                            key={`${subItem.href}-${subItem.label}`}
-                            href={subItem.href}
-                            onClick={closeDrawer}
-                            className="text-sm font-medium text-body-text hover:text-primary-brand py-1"
-                          >
-                            {subItem.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeDrawer}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`text-sm font-semibold py-1.5 transition-colors ${
-                    isActive
-                      ? "text-primary-brand"
-                      : "text-heading-text hover:text-primary-brand"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+                      {hasSubmenu && isSubmenuOpen && (
+                        <div className="mx-3 mb-3 pl-4 border-l-2 border-accent-gold bg-[#001d54]/65 rounded-r-lg py-2 flex flex-col gap-1">
+                          {subItems.map((subItem) => (
+                            <Link
+                              key={`${subItem.href}-${subItem.label}`}
+                              href={subItem.href}
+                              onClick={closeDrawer}
+                              className="text-xs sm:text-sm font-medium text-blue-100 hover:text-accent-gold py-1.5 px-2 rounded transition-colors"
+                            >
+                              {subItem.label}
+                            </Link>
+                          ))}
+                          {item.megaMenu?.ctaLabel && (
+                            <Link
+                              href={item.href}
+                              onClick={closeDrawer}
+                              className="text-xs font-semibold text-accent-gold hover:underline py-1.5 px-2"
+                            >
+                              {item.megaMenu.ctaLabel} →
+                            </Link>
+                          )}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </aside>
         </div>
       )}
     </header>

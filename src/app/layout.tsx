@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${notoSansBengali.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-heading-text font-body">
+      <body className="min-h-screen flex flex-col bg-white text-heading-text font-body overflow-x-hidden">
         <Providers>{children}</Providers>
       </body>
     </html>
