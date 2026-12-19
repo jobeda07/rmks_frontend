@@ -28,7 +28,7 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
   return (
     <section
       id="focus-areas"
-      className="relative overflow-hidden bg-gradient-to-b from-light-background via-primary-container/70 to-[#e3e9fa] pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-outline-variant"
+      className="relative overflow-hidden bg-black pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-outline-variant"
     >
       {/* Atmospheric Backdrop Visuals behind the frosted glass cards */}
       <div
@@ -37,28 +37,28 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
       >
         {/* Fixed/static service hand background for smooth scroll parallax over frosted cards */}
         <div
-          className="absolute inset-0 bg-center bg-no-repeat bg-cover md:bg-fixed opacity-80"
+          className="absolute inset-0 bg-center bg-no-repeat bg-cover md:bg-fixed opacity-70"
           style={{ backgroundImage: "url('/images/service_hand.png')" }}
         />
-        {/* Balanced brand-navy opacity wash */}
-        <div className="absolute inset-0 bg-[#001e56]/20" />
-        <div className="absolute inset-0 bg-gradient-to-b from-light-background/65 via-primary-brand/15 to-[#001a4d]/45" />
+        {/* Balanced black opacity wash */}
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75" />
 
         {/* Soft ambient brand & gold radial glows */}
-        <div className="absolute -bottom-20 left-1/4 w-96 h-96 rounded-full bg-accent-gold/20 blur-3xl" />
+        <div className="absolute -bottom-20 left-1/4 w-96 h-96 rounded-full bg-accent-gold/15 blur-3xl" />
         <div className="absolute top-1/3 right-1/6 w-80 h-80 rounded-full bg-primary-brand/15 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header */}
         <div className="max-w-2xl mx-auto text-center mb-16 sm:mb-20 lg:mb-24 flex flex-col items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
+          <span className="text-xs font-semibold uppercase tracking-wider text-accent-gold">
             {isBn ? "মূল স্তম্ভসমূহ" : "Core Pillars"}
           </span>
-          <h2 className="font-headline text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-heading-text tracking-tight leading-[1.15] text-balance">
+          <h2 className="font-headline text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.15] text-balance">
             {isBn ? "আমাদের মূল ফোকাস ক্ষেত্রসমূহ" : "Our Core Focus Areas"}
           </h2>
-          <p className="text-sm sm:text-base text-heading-text/75 max-w-lg text-pretty leading-relaxed">
+          <p className="text-sm sm:text-base text-white/85 max-w-lg text-pretty leading-relaxed">
             {isBn
               ? "চারটি মৌলিক স্তম্ভ আমাদের প্রাতিষ্ঠানিক কার্যক্রমকে সমাজের প্রতিটি স্তরে এগিয়ে নিয়ে যায়।"
               : "Four foundational pillars guide our institutional programs across communities."}
