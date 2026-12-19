@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { ArrowUpRight, MapPin, Radio } from "lucide-react";
+import { MapPin, Radio } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ASIA_JAPAN_DOTS_PATH,
@@ -196,7 +196,7 @@ export function GlobalNetwork() {
       aria-labelledby="global-network-heading"
       className="bg-white py-14 sm:py-16 lg:py-20 border-b border-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
           <div className="max-w-2xl flex flex-col gap-2">
@@ -208,13 +208,13 @@ export function GlobalNetwork() {
               className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-heading-text text-balance"
             >
               {isBn
-                ? "বাংলাদেশ নেটওয়ার্ক ও জাপান করিডোর"
-                : "Bangladesh Divisions & Japan Network"}
+                ? "বাংলাদেশ বিভাগীয় ও আন্তর্জাতিক নেটওয়ার্ক"
+                : "Bangladesh Divisions & International Network"}
             </h2>
             <p className="text-sm sm:text-base text-body-text text-pretty">
               {isBn
-                ? "বাংলাদেশের ৮টি বিভাগীয় কেন্দ্রের সমন্বিত নেটওয়ার্ক এবং জাপানের সাথে আমাদের আন্তর্জাতিক অংশীদারিত্ব করিডোর।"
-                : "Connecting all 8 divisions across Bangladesh with our international cooperation corridor to Japan."}
+                ? "বাংলাদেশের ৮টি বিভাগীয় কেন্দ্রের সমন্বিত নেটওয়ার্ক এবং আমাদের আন্তর্জাতিক অংশীদারিত্ব করিডোর।"
+                : "Connecting all 8 divisions across Bangladesh with our international cooperation network."}
             </p>
           </div>
         </div>
@@ -259,7 +259,7 @@ export function GlobalNetwork() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#60a5fa]" aria-hidden="true" />
-                {isBn ? "৮ বিভাগ ও জাপান" : "8 Divisions & Japan"}
+                {isBn ? "৮ বিভাগ ও আন্তর্জাতিক" : "8 Divisions & International"}
               </span>
             </div>
           </div>
@@ -272,9 +272,6 @@ export function GlobalNetwork() {
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
                   <MapPin className="w-3.5 h-3.5 text-[#d5a52e] shrink-0" aria-hidden="true" />
                   {isBn ? "বাংলাদেশ (৮টি বিভাগ)" : "Bangladesh (8 Divisions)"}
-                </span>
-                <span className="text-[11px] font-medium text-blue-100 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                  {isBn ? "জাতীয় হাব" : "National Hub"}
                 </span>
               </div>
 
@@ -438,14 +435,8 @@ export function GlobalNetwork() {
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
                   <Radio className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" aria-hidden="true" />
                   {isBn
-                    ? "বাংলাদেশ ↔ জাপান আন্তর্জাতিক করিডোর"
-                    : "Bangladesh ↔ Japan International Corridor"}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#f5e9c8] bg-[#d5a52e]/15 border border-[#d5a52e]/40 px-2.5 py-0.5 rounded-full">
-                  <span>
-                    {isBn ? "আন্তর্জাতিক অংশীদার: জাপান" : "International Partner: Japan"}
-                  </span>
-                  <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ? "বাংলাদেশ ↔ আন্তর্জাতিক করিডোর"
+                    : "Bangladesh ↔ International Corridor"}
                 </span>
               </div>
 

@@ -49,7 +49,7 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
         <div className="absolute top-1/3 right-1/6 w-80 h-80 rounded-full bg-primary-brand/15 blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header */}
         <div className="max-w-2xl mx-auto text-center mb-16 sm:mb-20 lg:mb-24 flex flex-col items-center gap-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
@@ -74,7 +74,7 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
             return (
               <article
                 key={item.id}
-                className="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#002263]/85 via-[#001a4d]/82 to-[#001238]/88 backdrop-blur-md border border-white/25 p-6 sm:p-7 min-h-[260px] sm:min-h-[295px] flex flex-col justify-between text-white shadow-[0_18px_44px_-12px_rgba(0,20,60,0.5)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-accent-gold/60 hover:shadow-[0_24px_52px_-12px_rgba(0,20,60,0.65)]"
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#002263]/85 via-[#001a4d]/82 to-[#001238]/88 backdrop-blur-md border border-white/25 p-6 sm:p-7 sm:min-h-[295px] grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 sm:flex sm:flex-col sm:items-stretch sm:gap-0 text-white shadow-[0_18px_44px_-12px_rgba(0,20,60,0.5)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-accent-gold/60 hover:shadow-[0_24px_52px_-12px_rgba(0,20,60,0.65)]"
               >
                 {/* Top specular glass highlight */}
                 <span
@@ -83,18 +83,20 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
                 />
 
                 {/* White finance icon badge */}
-                <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white shadow-inner backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-white/22 group-hover:border-white/40">
+                <div className="col-start-2 row-start-1 justify-self-end sm:order-1 sm:self-start w-12 h-12 shrink-0 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white shadow-inner backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-white/22 group-hover:border-white/40">
                   <IconComponent
                     className="w-5 h-5 text-white stroke-[1.85]"
                     aria-hidden="true"
                   />
                 </div>
 
-                {/* Title, description & subtle bottom accent bar */}
-                <div className="mt-7 flex flex-col gap-2.5">
-                  <h3 className="font-headline text-lg sm:text-xl font-semibold text-white leading-snug tracking-tight">
-                    {item.title}
-                  </h3>
+                {/* Title */}
+                <h3 className="col-start-1 row-start-1 sm:order-2 sm:mt-auto sm:pt-7 font-headline text-lg sm:text-xl font-semibold text-white leading-snug tracking-tight">
+                  {item.title}
+                </h3>
+
+                {/* Description & subtle bottom accent bar */}
+                <div className="col-span-2 row-start-2 sm:order-3 sm:mt-2.5 flex flex-col gap-2.5">
                   <p className="text-xs sm:text-sm leading-relaxed text-blue-100/85">
                     {item.description}
                   </p>

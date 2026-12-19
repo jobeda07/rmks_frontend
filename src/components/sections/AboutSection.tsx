@@ -10,16 +10,17 @@ interface AboutSectionProps {
 export function AboutSection({ data }: AboutSectionProps) {
   return (
     <section id="about" className="bg-white py-20 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
-            <div className="relative h-96 rounded-3xl overflow-hidden border border-outline-variant bg-light-background">
+            <div className="rounded-3xl overflow-hidden border border-outline-variant bg-light-background">
               <Image
                 src={data.image.src}
                 alt={data.image.alt}
-                fill
+                width={1151}
+                height={648}
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="w-full h-auto block"
               />
             </div>
           </div>

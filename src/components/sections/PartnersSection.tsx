@@ -75,7 +75,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
       id="partners"
       className="bg-light-background py-20 border-b border-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-10">
           <div className="max-w-2xl flex flex-col gap-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">

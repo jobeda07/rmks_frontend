@@ -43,7 +43,7 @@ export function CtaContactSection() {
 
   return (
     <section id="contact" className="bg-white py-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="rounded-3xl bg-light-background border border-outline-variant p-8 md:p-12 flex flex-col gap-8">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-2xl">

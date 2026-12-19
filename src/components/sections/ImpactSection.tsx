@@ -13,7 +13,7 @@ export function ImpactSection({ metrics }: ImpactSectionProps) {
 
   return (
     <section id="impact" className="bg-deep-brand text-white py-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-accent-gold">

@@ -9,7 +9,6 @@ import { PartnersSection } from "@/components/sections/PartnersSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { WhyRmksSection } from "@/components/sections/WhyRmksSection";
 import { ImpactSection } from "@/components/sections/ImpactSection";
-import { GallerySection } from "@/components/sections/GallerySection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GlobalNetwork } from "@/components/sections/GlobalNetwork";
 import { CtaContactSection } from "@/components/sections/CtaContactSection";
@@ -28,15 +27,14 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
   return (
     <>
       <Header settings={data.settings} navigation={data.navigation} />
-      <main className="flex-1 w-full max-w-7xl mx-auto">
+      <main className="flex-1 w-full">
         <HeroSection data={data.hero} />
+        <PartnersSection partners={data.partners} />
         <AboutSection data={data.about} />
         <FocusAreasSection items={data.focusAreas} />
-        <PartnersSection partners={data.partners} />
         <ProjectsSection projects={data.projects} />
         <WhyRmksSection items={data.whyRmks} />
         <ImpactSection metrics={data.impact} />
-        <GallerySection data={data.gallery} />
         <NewsSection articles={data.news} />
         <GlobalNetwork />
         <CtaContactSection />

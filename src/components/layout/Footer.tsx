@@ -17,7 +17,7 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className="bg-deep-brand text-white border-t-4 border-accent-gold">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-primary-brand/40">
           {/* Brand Column */}
           <div className="md:col-span-4 flex flex-col gap-4">

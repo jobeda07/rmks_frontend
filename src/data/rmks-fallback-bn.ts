@@ -185,7 +185,7 @@ export const rmksFallbackDataBn: HomePageData = {
     description:
       "২০০৭ সাল থেকে RMKS (রূপালী মানব কল্যাণ সোসাইটি) একটি বিশ্বস্ত ও বহুমুখী সামাজিক উন্নয়ন ও আর্থিক সেবামূলক সংস্থা হিসেবে বাংলাদেশের বিভিন্ন প্রান্তে কাজ করে যাচ্ছে—আর্থিক অন্তর্ভুক্তি, মানসম্মত শিক্ষা, সহজলভ্য স্বাস্থ্যসেবা, আবাসন এবং আইনি ক্ষমতায়নের মাধ্যমে পরিবার ও সমাজের টেকসই উন্নয়নে অবদান রাখছে।",
     image: {
-      src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/about_us.png",
       alt: "RMKS নেতৃত্ব ও সামাজিক উন্নয়ন পরিকল্পনা দল",
     },
     mission: {
@@ -259,7 +259,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "স্থানীয় উদ্যোক্তা ও পারিবারিক স্থিতিশীলতায় সহায়তাকারী কমিউনিটি-ভিত্তিক সঞ্চয় কার্যক্রম এবং দায়িত্বশীল ক্ষুদ্রঋণ সেবা।",
       image: {
-        src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/projects/project_1_microfinance_savings_svg.svg",
         alt: "ক্ষুদ্রঋণ সহায়তাপ্রাপ্ত ক্ষুদ্র ব্যবসায়ী উদ্যোক্তা",
       },
       href: "#contact",
@@ -273,7 +273,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "প্রাথমিক শিক্ষা, উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয় পর্যায়ের পূর্ণাঙ্গ শিক্ষাব্যবস্থা গড়ে তোলার সমন্বিত শিক্ষাপ্রতিষ্ঠান।",
       image: {
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/projects/project_2_school_college_university_svg.svg",
         alt: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শ্রেণিকক্ষ",
       },
       href: "#contact",
@@ -287,7 +287,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "রোগীদের সুস্থতায় নিবেদিত সহজলভ্য ক্লিনিক্যাল সেবা, চিকিৎসা প্রশিক্ষণ এবং কমিউনিটি স্বাস্থ্যসেবা কার্যক্রম।",
       image: {
-        src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_3_medical_college_hospital_svg.svg",
         alt: "RMKS মেডিকেল কলেজ ও হাসপাতালের চিকিৎসাসেবা",
       },
       href: "#contact",
@@ -300,7 +300,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "পারিবারিক বিনোদন, সামাজিক অনুষ্ঠান ও ইকো-ট্যুরিজমের জন্য পরিকল্পিত সবুজ পার্ক ও রিসোর্ট সুবিধা।",
       image: {
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_4_park_resort_svg.svg",
         alt: "RMKS পার্ক ও রিসোর্টের সবুজ উদ্যান",
       },
       href: "#contact",
@@ -313,7 +313,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "পরিবারগুলোর জন্য নিরাপদ ও আধুনিক আবাসন সুবিধা নিশ্চিত করতে পরিকল্পিত আবাসিক অ্যাপার্টমেন্ট, ফ্ল্যাট ও জমির প্লট।",
       image: {
-        src: "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_5_real_estate_housing_svg.svg",
         alt: "আধুনিক আবাসিক অ্যাপার্টমেন্ট ভবন",
       },
       href: "#contact",
@@ -326,7 +326,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "ব্যক্তি ও ব্যবসা প্রতিষ্ঠানকে প্রাতিষ্ঠানিক ব্যাংক অর্থায়ন পেতে সুসংগঠিত পরামর্শ ও ডকুমেন্টেশন সহায়তা।",
       image: {
-        src: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_6_bank_loan_support_svg.svg",
         alt: "ব্যাংক লোন সহায়তা পর্যালোচনাকারী আর্থিক উপদেষ্টা",
       },
       href: "#contact",
@@ -339,7 +339,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "নারী ও শিশুদের সুরক্ষায় নিবেদিত আইনি পরামর্শ, অধিকার সচেতনতা এবং সুরক্ষামূলক সহায়তা সেবা।",
       image: {
-        src: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_7_women_child_legal_aid_svg.svg",
         alt: "নারী ও শিশুদের আইনি ন্যায়বিচার ও অধিকার সহায়তা",
       },
       href: "#contact",
@@ -352,7 +352,7 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "তরুণদের অর্থবহ ক্যারিয়ার গড়ে তুলতে কারিগরি দক্ষতা কর্মশালা, ডিজিটাল সাক্ষরতা ও কর্মসংস্থান সহায়তা।",
       image: {
-        src: "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_8_youth_development_training_svg.svg",
         alt: "প্রশিক্ষণ ল্যাবে কম্পিউটারে কর্মরত তরুণ শিক্ষার্থীরা",
       },
       href: "#contact",

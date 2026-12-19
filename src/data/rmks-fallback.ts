@@ -185,7 +185,7 @@ export const rmksFallbackData: HomePageData = {
     description:
       "Since 2007, RMKS (Rupali Manab Kalyan Society) has been serving communities across Bangladesh as a trusted multi-sector social development and financial service organization—uplifting families through financial inclusion, quality education, accessible healthcare, housing, and legal empowerment.",
     image: {
-      src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/about_us.png",
       alt: "RMKS leadership and social development planning team",
     },
     mission: {
@@ -259,7 +259,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Community-based savings programs and responsible micro-credit supporting local entrepreneurs and household stability.",
       image: {
-        src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/projects/project_1_microfinance_savings_svg.svg",
         alt: "Small business entrepreneur supported by microfinance",
       },
       href: "#contact",
@@ -273,7 +273,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Comprehensive academic institutions fostering foundational schooling, higher secondary studies, and university education.",
       image: {
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/projects/project_2_school_college_university_svg.svg",
         alt: "RMKS School, College and University lecture hall",
       },
       href: "#contact",
@@ -287,7 +287,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Accessible clinical care, medical training, and community health services focused on patient well-being.",
       image: {
-        src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_3_medical_college_hospital_svg.svg",
         alt: "RMKS Medical College and Hospital clinical care",
       },
       href: "#contact",
@@ -300,7 +300,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Green recreational parks and hospitality facilities designed for family leisure, community events, and eco-tourism.",
       image: {
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_4_park_resort_svg.svg",
         alt: "RMKS Park and Resort lush green garden path",
       },
       href: "#contact",
@@ -313,7 +313,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Planned residential apartments, flats, and land plots offering secure, modern housing options for families.",
       image: {
-        src: "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_5_real_estate_housing_svg.svg",
         alt: "Modern residential apartment building",
       },
       href: "#contact",
@@ -326,7 +326,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Structured advisory and documentation assistance helping individuals and businesses navigate institutional bank financing.",
       image: {
-        src: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_6_bank_loan_support_svg.svg",
         alt: "Financial advisor reviewing bank loan support",
       },
       href: "#contact",
@@ -339,7 +339,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Dedicated legal counsel, rights advocacy, and protective support services safeguarding women and children.",
       image: {
-        src: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_7_women_child_legal_aid_svg.svg",
         alt: "Legal justice and rights advocacy for women and children",
       },
       href: "#contact",
@@ -352,7 +352,7 @@ export const rmksFallbackData: HomePageData = {
       description:
         "Vocational skill workshops, digital literacy, and job placement support empowering young adults for meaningful careers.",
       image: {
-        src: "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=900&q=80",
+        src: "/images/projects/project_8_youth_development_training_svg.svg",
         alt: "Youth students working at computers in training lab",
       },
       href: "#contact",

@@ -17,7 +17,7 @@ export function WhyRmksSection({ items }: WhyRmksSectionProps) {
       id="why-rmks"
       className="bg-light-background py-20 border-b border-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
