@@ -221,14 +221,14 @@ export function ContactUsClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-light-background">
+      <main className="flex-1 w-full bg-light-background">
         <h1 className="visually-hidden">
           {isBn ? "যোগাযোগ — RMKS" : "Contact Us — RMKS"}
         </h1>
 
         {/* Main Two-Column Contact Grid */}
         <section className="py-12 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Column: Direct Contact Details + Program Support Desks */}
               <div className="lg:col-span-5 flex flex-col gap-6">
@@ -625,7 +625,7 @@ export function ContactUsClientShell({
 
         {/* Bottom Head Office & Regional Service Network Banner */}
         <section className="bg-white py-10 lg:py-12 border-t border-outline-variant/60">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
             <div className="rounded-2xl border border-outline-variant bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
               <div className="flex items-start sm:items-center gap-4">
                 <span className="w-11 h-11 rounded-full bg-deep-brand text-accent-gold flex items-center justify-center shrink-0">

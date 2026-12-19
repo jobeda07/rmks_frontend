@@ -64,7 +64,7 @@ export function NoticesPageClientShell({
       <main className="flex-1">
         {/* Notice Board with Search, Tag Filter & Pagination */}
         <section className="bg-light-background py-14 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="flex flex-col gap-2 max-w-2xl">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">

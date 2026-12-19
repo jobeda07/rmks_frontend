@@ -56,7 +56,7 @@ export function GalleryPageClientShell({
       <main className="flex-1">
         {/* Photo Gallery Grid with Category Filter & Pagination */}
         <section className="bg-light-background py-14 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
             <div className="flex flex-col gap-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.gallerySection.eyebrow}

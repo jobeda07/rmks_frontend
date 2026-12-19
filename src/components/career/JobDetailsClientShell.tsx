@@ -217,10 +217,10 @@ export function JobDetailsClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-light-background">
+      <main className="flex-1 w-full bg-light-background">
         {/* 1. Breadcrumb & Job Header */}
         <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14 flex flex-col gap-5">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14 flex flex-col gap-5">
             <Link
               href="/career"
               className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors"
@@ -255,7 +255,7 @@ export function JobDetailsClientShell({
 
         {/* 2. Two-Column Job Description & Application Form */}
         <section className="py-12 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Column: Detailed Role Breakdown */}
               <div className="lg:col-span-7 flex flex-col gap-6">
@@ -610,7 +610,7 @@ export function JobDetailsClientShell({
 
         {/* 3. Other Open Positions */}
         <section className="bg-white py-12 lg:py-14 border-t border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
             <h2 className="font-headline text-2xl font-bold text-heading-text">
               {labels.relatedTitle}
             </h2>

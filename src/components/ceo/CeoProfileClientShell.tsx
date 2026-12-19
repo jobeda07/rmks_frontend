@@ -35,7 +35,7 @@ export function CeoProfileClientShell({
       <main className="flex-1">
         {/* 1. Executive Portrait & Profile Overview */}
         <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Portrait */}
               <div className="lg:col-span-4">

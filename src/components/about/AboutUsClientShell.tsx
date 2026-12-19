@@ -48,13 +48,13 @@ export function AboutUsClientShell({
   return (
     <>
       <Header settings={settings} navigation={navigation} />
-      <main className="flex-1 w-full max-w-7xl mx-auto">
+      <main className="flex-1 w-full">
         {/* 1. Editorial Split Hero with "Since 2007" Heritage Box */}
         <section
           id="overview"
           className="bg-white border-b border-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 flex flex-col gap-5">
                 <div className="flex items-center gap-3">
@@ -130,7 +130,7 @@ export function AboutUsClientShell({
 
         {/* 2. Company Overview & Institutional Profile */}
         <section className="bg-light-background py-16 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-4 flex flex-col gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
@@ -171,7 +171,7 @@ export function AboutUsClientShell({
           id="vision-mission"
           className="bg-white py-16 lg:py-20 border-b border-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-14">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-14">
             {/* Vision & Mission Split */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="rounded-2xl bg-deep-brand text-white p-8 flex flex-col gap-3">
@@ -257,7 +257,7 @@ export function AboutUsClientShell({
           id="history"
           className="bg-light-background py-16 lg:py-20 border-b border-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
             <div className="flex flex-col gap-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.history.eyebrow}
@@ -294,7 +294,7 @@ export function AboutUsClientShell({
           id="structure"
           className="bg-white py-16 lg:py-20 border-b border-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
             <div className="max-w-2xl flex flex-col gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.structure.eyebrow}
@@ -386,7 +386,7 @@ export function AboutUsClientShell({
           id="awards"
           className="bg-light-background py-16 lg:py-20 border-b border-outline-variant scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
             <div className="flex flex-col gap-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.awards.eyebrow}
@@ -475,7 +475,7 @@ export function AboutUsClientShell({
           id="career"
           className="bg-white py-16 lg:py-20 scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
             <div className="rounded-2xl bg-white border border-outline-variant p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex flex-col gap-2 max-w-2xl">
                 <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text text-balance">

@@ -103,10 +103,10 @@ export function CareerClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-light-background">
+      <main className="flex-1 w-full bg-light-background">
         {/* 1. Career Hero */}
         <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ export function CareerClientShell({
 
         {/* 2. Open Positions Filter & Grid */}
         <section className="py-12 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6">
             {/* Search & Filter Bar */}
             <search>
               <div className="rounded-2xl bg-white border border-outline-variant p-4 sm:p-5 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
@@ -421,7 +421,7 @@ export function CareerClientShell({
 
         {/* 3. Institutional Culture */}
         <section className="bg-white py-14 lg:py-16 border-t border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
             <div className="flex flex-col gap-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.culture.eyebrow}

@@ -37,10 +37,10 @@ function ProjectsDirectoryView({
   return (
     <>
       <Header settings={settings} navigation={navigation} />
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-white">
+      <main className="flex-1 w-full bg-white">
         {/* Page Banner */}
         <section className="bg-light-background border-b border-outline-variant py-14 sm:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:text-deep-brand transition-colors mb-4"
@@ -67,7 +67,7 @@ function ProjectsDirectoryView({
 
         {/* All Projects & Services Directory */}
         <section className="py-14 sm:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Top 2 Alternating Featured Cards */}
             <div className="flex flex-col gap-6 mb-8">
               {featuredProjects.map((project, index) => {

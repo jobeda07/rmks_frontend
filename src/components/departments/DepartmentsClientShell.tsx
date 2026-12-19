@@ -32,10 +32,10 @@ export function DepartmentsClientShell({
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-white">
+      <main className="flex-1 w-full bg-white">
         {/* 1. Minimal Editorial Hero */}
         <section className="bg-light-background border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
             <div className="max-w-2xl flex flex-col gap-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
                 {content.hero.eyebrow}
@@ -52,7 +52,7 @@ export function DepartmentsClientShell({
 
         {/* 2. Organizational Chart Section */}
         <section className="bg-light-background py-14 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
             <div className="flex flex-col gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
                 {content.orgChart.eyebrow}
@@ -121,7 +121,7 @@ export function DepartmentsClientShell({
 
         {/* 3. Department Directory List */}
         <section className="bg-white py-14 lg:py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
             <ul className="border-t border-b border-outline-variant divide-y divide-outline-variant">
               {content.departments.map((dept) => (
                 <li

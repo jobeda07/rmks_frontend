@@ -37,7 +37,7 @@ function BoardMembersView({
       <main className="flex-1">
         {/* 1. Governance Hero */}
         <section className="bg-light-background py-14 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl flex flex-col gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.hero.eyebrow}
@@ -62,7 +62,7 @@ function BoardMembersView({
 
         {/* 2. Board Members 6-Card Grid */}
         <section className="bg-white py-16 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {content.members.map((member) => (
                 <article
@@ -110,7 +110,7 @@ function BoardMembersView({
 
         {/* 3. Board Governance & Accountability */}
         <section className="bg-light-background py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
             <div className="max-w-2xl flex flex-col gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.governance.eyebrow}
