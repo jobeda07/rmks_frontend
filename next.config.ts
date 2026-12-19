@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.1.107", "192.168.1.105"],
   cacheComponents: true,
   partialPrefetching: true,
   images: {
