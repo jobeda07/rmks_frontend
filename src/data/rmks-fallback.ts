@@ -398,10 +398,30 @@ export const rmksFallbackData: HomePageData = {
     },
   ],
   impact: [
-    { id: 1, value: "25+", label: "Projects" },
-    { id: 2, value: "15,000+", label: "Beneficiaries" },
-    { id: 3, value: "40+", label: "Training Programs" },
-    { id: 4, value: "15+", label: "Years of Experience" },
+    {
+      id: 1,
+      value: "25+",
+      label: "Projects",
+      description: "Multi-sector initiatives across Bangladesh",
+    },
+    {
+      id: 2,
+      value: "15,000+",
+      label: "Beneficiaries",
+      description: "Individuals & families empowered",
+    },
+    {
+      id: 3,
+      value: "40+",
+      label: "Training Programs",
+      description: "Skill, IT & JICA language courses",
+    },
+    {
+      id: 4,
+      value: "15+",
+      label: "Years of Experience",
+      description: "Trusted community service since 2007",
+    },
   ],
   gallery: {
     eyebrow: "Field Activities",
@@ -409,24 +429,24 @@ export const rmksFallbackData: HomePageData = {
     description:
       "Moments from our educational campuses, health outreach camps, and skill development initiatives.",
     featured: {
-      src: "https://images.unsplash.com/photo-1631217871099-88310a909a32?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/news/community-medical-camp.jpg",
       alt: "RMKS community medical outreach camp",
     },
     grid: [
       {
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/rural-scholarship-awards.jpg",
         alt: "RMKS educational program students",
       },
       {
-        src: "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "Youth vocational training workshop",
       },
       {
-        src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/bank-loan-advisory.jpg",
         alt: "Microfinance community outreach",
       },
       {
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/eco-housing-park.jpg",
         alt: "RMKS Park and Resort grounds",
       },
     ],
@@ -442,7 +462,7 @@ export const rmksFallbackData: HomePageData = {
       excerpt:
         "New training cohorts open for young adults seeking practical vocational certification and career placement guidance.",
       image: {
-        src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "Vocational training seminar",
       },
       href: "#contact",
@@ -457,7 +477,7 @@ export const rmksFallbackData: HomePageData = {
       excerpt:
         "RMKS Medical College & Hospital specialists conducted primary health checkups and consultations for local families.",
       image: {
-        src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/community-medical-camp.jpg",
         alt: "Community health screening camp",
       },
       href: "#contact",
@@ -472,7 +492,7 @@ export const rmksFallbackData: HomePageData = {
       excerpt:
         "Expanded advisory hours and community awareness sessions to strengthen access to legal protection and counseling.",
       image: {
-        src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/women-legal-aid-clinic.jpg",
         alt: "Women and child legal awareness seminar",
       },
       href: "#contact",

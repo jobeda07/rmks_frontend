@@ -398,10 +398,30 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   ],
   impact: [
-    { id: 1, value: "২৫+", label: "প্রকল্পসমূহ" },
-    { id: 2, value: "১৫,০০০+", label: "উপকারভোগী" },
-    { id: 3, value: "৪০+", label: "প্রশিক্ষণ কর্মসূচি" },
-    { id: 4, value: "১৫+", label: "বছরের অভিজ্ঞতা" },
+    {
+      id: 1,
+      value: "২৫+",
+      label: "প্রকল্পসমূহ",
+      description: "সারা বাংলাদেশে বহুমুখী উন্নয়ন উদ্যোগ",
+    },
+    {
+      id: 2,
+      value: "১৫,০০০+",
+      label: "উপকারভোগী",
+      description: "ক্ষমতায়িত ব্যক্তি ও পরিবারসমূহ",
+    },
+    {
+      id: 3,
+      value: "৪০+",
+      label: "প্রশিক্ষণ কর্মসূচি",
+      description: "দক্ষতা, আইটি ও JICA ভাষা কোর্স",
+    },
+    {
+      id: 4,
+      value: "১৫+",
+      label: "বছরের অভিজ্ঞতা",
+      description: "২০০৭ সাল থেকে বিশ্বস্ত কমিউনিটি সেবা",
+    },
   ],
   gallery: {
     eyebrow: "মাঠপর্যায়ের কার্যক্রম",
@@ -409,24 +429,24 @@ export const rmksFallbackDataBn: HomePageData = {
     description:
       "আমাদের শিক্ষাপ্রতিষ্ঠান, স্বাস্থ্য ক্যাম্প এবং দক্ষতা উন্নয়ন উদ্যোগের কিছু মুহূর্ত।",
     featured: {
-      src: "https://images.unsplash.com/photo-1631217871099-88310a909a32?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/news/community-medical-camp.jpg",
       alt: "RMKS কমিউনিটি মেডিকেল আউটরিচ ক্যাম্প",
     },
     grid: [
       {
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/rural-scholarship-awards.jpg",
         alt: "RMKS শিক্ষা কার্যক্রমের শিক্ষার্থীরা",
       },
       {
-        src: "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "যুব কারিগরি প্রশিক্ষণ কর্মশালা",
       },
       {
-        src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/bank-loan-advisory.jpg",
         alt: "ক্ষুদ্রঋণ কমিউনিটি কার্যক্রম",
       },
       {
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=720&q=80",
+        src: "/images/news/eco-housing-park.jpg",
         alt: "RMKS পার্ক ও রিসোর্ট প্রাঙ্গণ",
       },
     ],
@@ -442,7 +462,7 @@ export const rmksFallbackDataBn: HomePageData = {
       excerpt:
         "ব্যবহারিক কারিগরি সনদ ও কর্মসংস্থান নির্দেশনা পেতে আগ্রহী তরুণদের জন্য নতুন প্রশিক্ষণ ব্যাচ শুরু হয়েছে।",
       image: {
-        src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "কারিগরি প্রশিক্ষণ সেমিনার",
       },
       href: "#contact",
@@ -457,7 +477,7 @@ export const rmksFallbackDataBn: HomePageData = {
       excerpt:
         "RMKS মেডিকেল কলেজ ও হাসপাতালের বিশেষজ্ঞ চিকিৎসকরা স্থানীয় পরিবারগুলোর জন্য প্রাথমিক স্বাস্থ্য পরীক্ষা ও পরামর্শ প্রদান করেছেন।",
       image: {
-        src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/community-medical-camp.jpg",
         alt: "কমিউনিটি স্বাস্থ্য পরীক্ষা ক্যাম্প",
       },
       href: "#contact",
@@ -472,7 +492,7 @@ export const rmksFallbackDataBn: HomePageData = {
       excerpt:
         "আইনি সুরক্ষা ও পরামর্শ সেবা জোরদার করতে বর্ধিত পরামর্শ সময় এবং কমিউনিটি সচেতনতা সেশন আয়োজন করা হয়েছে।",
       image: {
-        src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/women-legal-aid-clinic.jpg",
         alt: "নারী ও শিশু আইনি সচেতনতা সেমিনার",
       },
       href: "#contact",
