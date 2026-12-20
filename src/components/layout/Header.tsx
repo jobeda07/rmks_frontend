@@ -133,8 +133,8 @@ export function Header({ settings, navigation }: HeaderProps) {
     if (item.href === "/contact-us") {
       return pathname === "/contact-us";
     }
-    if (item.href === "/creative-learning-center") {
-      return pathname === "/creative-learning-center";
+    if (item.href === "/jica-japanese") {
+      return pathname === "/jica-japanese";
     }
     if (item.href === "/news") {
       return (
