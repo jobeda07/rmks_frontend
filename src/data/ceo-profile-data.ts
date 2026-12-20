@@ -37,7 +37,7 @@ export interface CeoProfileContent {
 export const ceoProfileContentEn: CeoProfileContent = {
   hero: {
     eyebrow: "Executive Leadership",
-    name: "Md. Robiul Alam",
+    name: "Robiul Alam",
     role: "Chief Executive Officer, RMKS (Rupali Manab Kalyan Society)",
     bioLead:
       "Guiding RMKS since its establishment in 2007, our Chief Executive Officer leads multi-sector initiatives across microfinance, education, healthcare, real estate, and international skill development in cooperation with institutional partners including JICA.",
@@ -59,7 +59,7 @@ export const ceoProfileContentEn: CeoProfileContent = {
       "“When we founded Rupali Manab Kalyan Society (RMKS) in 2007, our goal was simple: to stand beside communities with practical tools for self-reliance—whether through fair microfinance, accessible schooling and healthcare, or legal protection for women and children.”",
       "“Today, alongside our national development programs, we are proud to partner with JICA through our Creative Learning Centre and Japan Language Center, empowering young people with the language skills and discipline needed to succeed globally.”",
     ],
-    signatureName: "Md. Robiul Alam",
+    signatureName: "Robiul Alam",
     signatureRole: "Chief Executive Officer, RMKS",
   },
   priorities: {
@@ -88,7 +88,7 @@ export const ceoProfileContentEn: CeoProfileContent = {
 export const ceoProfileContentBn: CeoProfileContent = {
   hero: {
     eyebrow: "নির্বাহী নেতৃত্ব",
-    name: "মো. রবিউল আলম",
+    name: "রবিউল আলম",
     role: "প্রধান নির্বাহী কর্মকর্তা (CEO), RMKS (রূপালী মানব কল্যাণ সোসাইটি)",
     bioLead:
       "২০০৭ সালে প্রতিষ্ঠার পর থেকে আমাদের প্রধান নির্বাহী কর্মকর্তা ক্ষুদ্রঋণ, শিক্ষা, স্বাস্থ্যসেবা, রিয়েল এস্টেট এবং JICA-সহ আন্তর্জাতিক অংশীদারদের সাথে দক্ষতা উন্নয়ন কর্মসূচির নেতৃত্ব দিয়ে আসছেন।",
@@ -110,7 +110,7 @@ export const ceoProfileContentBn: CeoProfileContent = {
       "“২০০৭ সালে যখন আমরা রূপালী মানব কল্যাণ সোসাইটি (RMKS) প্রতিষ্ঠা করি, তখন আমাদের লক্ষ্য ছিল সহজ ও স্পষ্ট: নৈতিক ক্ষুদ্রঋণ, সহজলভ্য শিক্ষা ও স্বাস্থ্যসেবা এবং নারী ও শিশুদের আইনি সুরক্ষার মাধ্যমে কমিউনিটির পাশে দাঁড়ানো।”",
       "“আজ আমাদের জাতীয় উন্নয়ন কর্মসূচির পাশাপাশি ক্রিয়েটিভ লার্নিং সেন্টার ও জাপান ল্যাঙ্গুয়েজ সেন্টারের মাধ্যমে JICA-এর সাথে অংশীদারিত্ব করতে পেরে আমরা গর্বিত—যা তরুণদের আন্তর্জাতিক পর্যায়ে সফল হওয়ার ভাষাগত দক্ষতা ও শৃঙ্খলা গড়ে তুলছে।”",
     ],
-    signatureName: "মো. রবিউল আলম",
+    signatureName: "রবিউল আলম",
     signatureRole: "প্রধান নির্বাহী কর্মকর্তা, RMKS",
   },
   priorities: {
