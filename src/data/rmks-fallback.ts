@@ -136,7 +136,7 @@ export const rmksFallbackData: HomePageData = {
       },
     },
     { label: "Finance", href: "/#focus-areas" },
-    { label: "Creative Learning Center", href: "/creative-learning-center" },
+    { label: "JICA Japanese", href: "/jica-japanese" },
     {
       label: "News & Events",
       href: "/news",

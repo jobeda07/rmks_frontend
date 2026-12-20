@@ -134,7 +134,7 @@ export const newsPageContentEn: NewsPageContent = {
           src: "/images/news/jica-japanese-language.jpg",
           alt: "RMKS JICA Japanese language classroom",
         },
-        href: "/creative-learning-center",
+        href: "/jica-japanese",
       },
       {
         id: 5,
@@ -527,7 +527,7 @@ export const newsPageContentBn: NewsPageContent = {
           src: "/images/news/jica-japanese-language.jpg",
           alt: "RMKS JICA জাপানি ভাষা শ্রেণিকক্ষ",
         },
-        href: "/creative-learning-center",
+        href: "/jica-japanese",
       },
       {
         id: 5,
