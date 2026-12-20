@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { HeroData } from "@/types/rmks";
 
@@ -9,18 +11,89 @@ interface HeroSectionProps {
   data?: HeroData;
 }
 
-const BANNER_SLIDES = [
+interface HeroSlide {
+  image: string;
+  alt: string;
+  href: string;
+  en: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    subtitle: string;
+    btnText: string;
+  };
+  bn: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    subtitle: string;
+    btnText: string;
+  };
+}
+
+const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "/images/banner/banner_01.png",
+    image: "/images/banner/banner_01.svg",
     alt: "RMKS Banner 1 — Rupali Manab Kalyan Society",
+    href: "/our-projects-and-services",
+    en: {
+      eyebrow: "RMKS Microfinance & Community",
+      title: "Supporting Local",
+      accent: "Entrepreneurs & Families",
+      subtitle:
+        "Accessible community microfinance, savings, and social welfare programs helping women and small business owners grow sustainable livelihoods across Bangladesh.",
+      btnText: "Explore Microfinance",
+    },
+    bn: {
+      eyebrow: "আরএমকেএস ক্ষুদ্রঋণ ও সমাজকল্যাণ",
+      title: "স্থানীয় উদ্যোক্তা ও",
+      accent: "পরিবারের পাশে আরএমকেএস",
+      subtitle:
+        "বাংলাদেশ জুড়ে নারী ও ক্ষুদ্র ব্যবসায়ীদের টেকসই জীবিকা গড়ে তুলতে সহজলভ্য ক্ষুদ্রঋণ, সঞ্চয় ও সমাজকল্যাণ কার্যক্রম।",
+      btnText: "প্রকল্পসমূহ দেখুন",
+    },
   },
   {
-    src: "/images/banner/banner_02.png",
+    image: "/images/banner/banner_02.svg",
     alt: "RMKS Banner 2 — Creative Learning & Japan Language Center",
+    href: "/jica-japanese",
+    en: {
+      eyebrow: "RMKS Youth Development & JICA",
+      title: "Practical Skills &",
+      accent: "Global Career Pathways",
+      subtitle:
+        "Empowering Bangladeshi youth with digital literacy, vocational trades, and JICA-backed Japanese language training for employment at home and abroad.",
+      btnText: "Explore Youth Programs",
+    },
+    bn: {
+      eyebrow: "আরএমকেএস যুব উন্নয়ন ও জাইকা",
+      title: "ব্যবহারিক দক্ষতা ও",
+      accent: "বৈশ্বিক কর্মসংস্থানের পথ",
+      subtitle:
+        "দেশে ও বিদেশে কর্মসংস্থানের জন্য বাংলাদেশের তরুণদের ডিজিটাল দক্ষতা, কারিগরি প্রশিক্ষণ এবং জাইকা-সমর্থিত জাপানি ভাষা শিক্ষা প্রদান।",
+      btnText: "যুব কার্যক্রম দেখুন",
+    },
   },
   {
-    src: "/images/banner/banner_03.png",
+    image: "/images/banner/banner_03.svg",
     alt: "RMKS Banner 3 — RMKS Social Welfare & Community Support",
+    href: "/about-us",
+    en: {
+      eyebrow: "RMKS Social Welfare & Healthcare",
+      title: "Standing Beside",
+      accent: "Communities in Every Need",
+      subtitle:
+        "Delivering accessible clinical healthcare, emergency relief, legal aid, and community wellness services across Bangladesh with dignity and warmth.",
+      btnText: "Explore Social Welfare",
+    },
+    bn: {
+      eyebrow: "আরএমকেএস সমাজকল্যাণ ও স্বাস্থ্যসেবা",
+      title: "প্রতিটি প্রয়োজনে",
+      accent: "মানুষের পাশে আরএমকেএস",
+      subtitle:
+        "সম্মান ও আন্তরিকতার সাথে বাংলাদেশ জুড়ে সহজলভ্য স্বাস্থ্যসেবা, জরুরি ত্রাণ, আইনি সহায়তা এবং সামাজিক কল্যাণমূলক সেবা প্রদান।",
+      btnText: "আমাদের সম্পর্কে জানুন",
+    },
   },
 ];
 
@@ -31,13 +104,13 @@ export function HeroSection({}: HeroSectionProps) {
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  const totalSlides = BANNER_SLIDES.length;
+  const totalSlides = HERO_SLIDES.length;
 
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % totalSlides);
-    }, 4500);
+    }, 5000);
     return () => clearInterval(timer);
   }, [isPaused, totalSlides]);
 
@@ -64,6 +137,9 @@ export function HeroSection({}: HeroSectionProps) {
     setIsPaused(false);
   };
 
+  const activeSlide = HERO_SLIDES[current];
+  const copy = isBn ? activeSlide.bn : activeSlide.en;
+
   return (
     <section
       id="home"
@@ -81,55 +157,118 @@ export function HeroSection({}: HeroSectionProps) {
         touchStartX.current = null;
         setIsPaused(false);
       }}
-      className="relative w-full bg-deep-brand border-b-4 border-accent-gold overflow-hidden"
+      className="relative w-full min-h-[440px] md:min-h-[580px] overflow-hidden bg-deep-brand flex items-center border-b-4 border-accent-gold"
     >
-      {/* Exact 1280x580 aspect ratio on all screens so banner text/images never crop */}
-      <div className="relative w-full aspect-[1280/580] overflow-hidden">
-        {BANNER_SLIDES.map((slide, idx) => {
-          const isActive = idx === current;
-          return (
-            <div
-              key={slide.src}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out ${
-                isActive
-                  ? "opacity-100 z-10"
-                  : "opacity-0 pointer-events-none z-0"
-              }`}
-            >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                width={1280}
-                height={580}
-                unoptimized
-                priority={idx === 0}
-                className="w-full h-full object-contain object-center"
-              />
-            </div>
-          );
-        })}
+      {/* Background Banner Images */}
+      {HERO_SLIDES.map((slide, idx) => {
+        const isActive = idx === current;
+        return (
+          <div
+            key={slide.image}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out ${
+              isActive
+                ? "opacity-100 z-0"
+                : "opacity-0 pointer-events-none z-0"
+            }`}
+          >
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              unoptimized
+              priority={idx === 0}
+              className="object-cover object-center"
+            />
+          </div>
+        );
+      })}
 
-        {/* Centered clickable dots inside the bottom of the slider (no arrows, no bar) */}
+      {/* 100% Shadow Intensity Deep Navy Scrim */}
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(to right, rgba(0, 42, 119, 1.00), rgba(0, 42, 119, 0.55), rgba(0, 42, 119, 0.10))",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Left Edge Arrow */}
+      <button
+        type="button"
+        onClick={() => goTo(current - 1)}
+        aria-label={isBn ? "আগের স্লাইড" : "Previous slide"}
+        className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 bg-deep-brand/70 text-white flex items-center justify-center hover:bg-primary-brand transition-colors duration-150 cursor-pointer"
+      >
+        <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      {/* Right Edge Arrow */}
+      <button
+        type="button"
+        onClick={() => goTo(current + 1)}
+        aria-label={isBn ? "পরের স্লাইড" : "Next slide"}
+        className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 bg-deep-brand/70 text-white flex items-center justify-center hover:bg-primary-brand transition-colors duration-150 cursor-pointer"
+      >
+        <ChevronRight className="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      {/* Slide Content (padded away from left/right arrows) */}
+      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-14 sm:px-16 md:px-20 py-12 md:py-20 w-full">
+        <div className="max-w-xl flex flex-col gap-2.5 md:gap-4">
+          <div className="flex items-center gap-2">
+            <span
+              className="w-8 md:w-10 h-0.5 bg-accent-gold shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-label text-xs font-semibold uppercase tracking-wider text-light-gold">
+              {copy.eyebrow}
+            </span>
+          </div>
+
+          <h1 className="font-display text-[32px] leading-[40px] md:text-[36px] md:leading-[44px] tracking-[-0.5px] font-bold text-white text-balance">
+            {copy.title}{" "}
+            <span className="text-accent-gold">{copy.accent}</span>
+          </h1>
+
+          <p className="font-body text-sm md:text-base leading-relaxed text-light-gold text-pretty max-w-prose">
+            {copy.subtitle}
+          </p>
+
+          <div className="pt-1 md:pt-2">
+            <Link
+              href={activeSlide.href}
+              className="inline-flex items-center justify-center gap-2 px-4 md:px-6 py-2.5 md:py-3 rounded bg-accent-gold text-on-accent-gold font-label text-sm font-semibold hover:bg-light-gold transition-colors duration-150"
+            >
+              <span>{copy.btnText}</span>
+              <ArrowRight className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Center Dots */}
+      <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-20 flex justify-center">
         <div
-          className="absolute bottom-2.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+          className="flex items-center gap-2"
           role="tablist"
-          aria-label={isBn ? "ব্যানার স্লাইডসমূহ" : "Banner slides"}
+          aria-label={isBn ? "ব্যানার স্লাইডসমূহ" : "Hero slides"}
         >
-          {BANNER_SLIDES.map((slide, idx) => {
+          {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === current;
             return (
               <button
-                key={slide.src}
+                key={slide.image}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Banner ${idx + 1}`}
+                aria-label={`Slide ${idx + 1}`}
                 onClick={() => goTo(idx)}
-                className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                className={`h-2 rounded-full transition-all duration-150 cursor-pointer ${
                   isActive
-                    ? "w-7 sm:w-8 bg-accent-gold shadow-sm"
-                    : "w-2 sm:w-2.5 bg-white/55 hover:bg-white/90"
+                    ? "w-8 bg-accent-gold"
+                    : "w-2.5 bg-white/40 hover:bg-white/70"
                 }`}
               />
             );
