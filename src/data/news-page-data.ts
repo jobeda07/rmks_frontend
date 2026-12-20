@@ -86,7 +86,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "New training cohorts open for young adults seeking practical vocational certification, office IT fluency, and career placement guidance.",
         image: {
-          src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/youth-digital-skills.jpg",
           alt: "Vocational training seminar",
         },
         href: "/contact-us",
@@ -101,7 +101,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "RMKS Medical College & Hospital specialists conducted primary health checkups, maternal care briefings, and consultations for local families.",
         image: {
-          src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/community-medical-camp.jpg",
           alt: "Community health screening camp",
         },
         href: "/contact-us",
@@ -116,7 +116,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Expanded advisory hours and community awareness sessions to strengthen access to free legal protection, mediation, and counseling.",
         image: {
-          src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/women-legal-aid-clinic.jpg",
           alt: "Women and child legal awareness seminar",
         },
         href: "/contact-us",
@@ -131,7 +131,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Creative Learning Center & Japan Language Center welcomed new learners for JLPT N5, JLPT N4, and Japanese workplace 5S orientation.",
         image: {
-          src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/jica-japanese-language.jpg",
           alt: "RMKS JICA Japanese language classroom",
         },
         href: "/creative-learning-center",
@@ -146,7 +146,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Regional branch coordinators and partner bank advisors reviewed ethical micro-credit disbursement and SME loan facilitation milestones.",
         image: {
-          src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/microfinance-sme-forum.jpg",
           alt: "RMKS financial inclusion planning forum",
         },
         href: "/contact-us",
@@ -161,7 +161,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "New landscaped walkways, family recreation zones, and sustainable residential plot infrastructure unveiled for community well-being.",
         image: {
-          src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/eco-housing-park.jpg",
           alt: "RMKS Park and Resort green garden path",
         },
         href: "/contact-us",
@@ -176,7 +176,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Over 350 deserving school and college students received annual academic stipends and learning materials through RMKS education wing.",
         image: {
-          src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/rural-scholarship-awards.jpg",
           alt: "RMKS scholarship recipients",
         },
         href: "/contact-us",
@@ -191,7 +191,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Expanded SME and agricultural credit facilitation desks in three additional districts to streamline formal banking access.",
         image: {
-          src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/bank-loan-advisory.jpg",
           alt: "Small enterprise entrepreneur supported by RMKS",
         },
         href: "/contact-us",
@@ -206,7 +206,7 @@ export const newsPageContentEn: NewsPageContent = {
         excerpt:
           "Community health workers conducted door-to-door nutrition counseling and preventive checkups across 18 union clusters.",
         image: {
-          src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/maternal-child-nutrition.jpg",
           alt: "RMKS medical team outreach",
         },
         href: "/contact-us",
@@ -392,62 +392,62 @@ export const newsPageContentEn: NewsPageContent = {
       "Moments from RMKS campuses, medical outreach camps, vocational workshops, and community gatherings.",
     allCategoriesLabel: "All",
     featured: {
-      src: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/news/women-legal-aid-clinic.jpg",
       alt: "RMKS community development and empowerment initiative",
     },
     grid: [],
     photos: [
       {
         id: "gal-1",
-        src: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/news/women-legal-aid-clinic.jpg",
         alt: "RMKS community development and empowerment initiative",
         category: "Community",
       },
       {
         id: "gal-2",
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/rural-scholarship-awards.jpg",
         alt: "RMKS School, College and University students",
         category: "Education",
       },
       {
         id: "gal-3",
-        src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/maternal-child-nutrition.jpg",
         alt: "RMKS Medical College and Hospital clinical care",
         category: "Healthcare",
       },
       {
         id: "gal-4",
-        src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "Youth technical and digital skills workshop",
         category: "Skills & Youth",
       },
       {
         id: "gal-5",
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/eco-housing-park.jpg",
         alt: "RMKS Park and Resort lush green grounds",
         category: "Infrastructure",
       },
       {
         id: "gal-6",
-        src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/jica-japanese-language.jpg",
         alt: "RMKS × JICA Japanese language classroom",
         category: "Education",
       },
       {
         id: "gal-7",
-        src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/microfinance-sme-forum.jpg",
         alt: "RMKS leadership and strategic planning session",
         category: "Community",
       },
       {
         id: "gal-8",
-        src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/bank-loan-advisory.jpg",
         alt: "Creative learning and IT literacy lab",
         category: "Skills & Youth",
       },
       {
         id: "gal-9",
-        src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/community-medical-camp.jpg",
         alt: "Community medical screening outreach camp",
         category: "Healthcare",
       },
@@ -479,7 +479,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "ব্যবহারিক কারিগরি সনদ, অফিস আইটি দক্ষতা এবং কর্মসংস্থান সহায়তার জন্য তরুণদের নতুন প্রশিক্ষণ ব্যাচে ভর্তি চলছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/youth-digital-skills.jpg",
           alt: "কারিগরি প্রশিক্ষণ কর্মশালা",
         },
         href: "/contact-us",
@@ -494,7 +494,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "RMKS মেডিকেল কলেজ ও হাসপাতালের বিশেষজ্ঞ চিকিৎসকবৃন্দ স্থানীয় পরিবারগুলোর জন্য প্রাথমিক স্বাস্থ্য পরীক্ষা ও পরামর্শ সেবা প্রদান করেছেন।",
         image: {
-          src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/community-medical-camp.jpg",
           alt: "কমিউনিটি স্বাস্থ্য পরীক্ষা ক্যাম্প",
         },
         href: "/contact-us",
@@ -509,7 +509,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "বিনামূল্যে আইনি সুরক্ষা, পারিবারিক মধ্যস্থতা এবং পরামর্শ সেবায় প্রবেশাধিকার বাড়াতে নতুন সেশন ও সময়সূচি চালু করা হয়েছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/women-legal-aid-clinic.jpg",
           alt: "নারী ও শিশু আইনি সচেতনতা সেমিনার",
         },
         href: "/contact-us",
@@ -524,7 +524,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "ক্রিয়েটিভ লার্নিং সেন্টার ও জাপান ল্যাঙ্গুয়েজ সেন্টারে JLPT N5, JLPT N4 এবং জাপানি কর্মক্ষেত্রের 5S ওরিয়েন্টেশনের নতুন ব্যাচ শুরু হয়েছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/jica-japanese-language.jpg",
           alt: "RMKS JICA জাপানি ভাষা শ্রেণিকক্ষ",
         },
         href: "/creative-learning-center",
@@ -539,7 +539,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "আঞ্চলিক শাখা সমন্বয়কারী ও অংশীদার ব্যাংকের পরামর্শকবৃন্দ নৈতিক ক্ষুদ্রঋণ বিতরণ এবং এসএমই ঋণ সহায়তার অগ্রগতি পর্যালোচনা করেন।",
         image: {
-          src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/microfinance-sme-forum.jpg",
           alt: "RMKS আর্থিক অন্তর্ভুক্তি পরিকল্পনা ফোরাম",
         },
         href: "/contact-us",
@@ -554,7 +554,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "কমিউনিটির সুস্থ বিনোদনের জন্য নতুন সবুজ হাঁটার পথ, পারিবারিক বিনোদন জোন এবং পরিকল্পিত আবাসন প্লট অবকাঠামো উন্মোচন করা হয়েছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/eco-housing-park.jpg",
           alt: "RMKS পার্ক ও রিসোর্ট সবুজ উদ্যান",
         },
         href: "/contact-us",
@@ -569,7 +569,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "RMKS শিক্ষা উইংয়ের মাধ্যমে ৩৫০-এর বেশি মেধাবী স্কুল ও কলেজ শিক্ষার্থীকে বার্ষিক বৃত্তি ও শিক্ষা উপকরণ প্রদান করা হয়েছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/rural-scholarship-awards.jpg",
           alt: "RMKS বৃত্তিপ্রাপ্ত শিক্ষার্থীরা",
         },
         href: "/contact-us",
@@ -584,7 +584,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "আনুষ্ঠানিক ব্যাংকিং সেবা সহজতর করতে আরও তিনটি জেলায় এসএমই ও কৃষি ঋণ সহায়তা ডেস্ক সম্প্রসারণ করা হয়েছে।",
         image: {
-          src: "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/bank-loan-advisory.jpg",
           alt: "RMKS-এর সহায়তাপ্রাপ্ত ক্ষুদ্র উদ্যোক্তা",
         },
         href: "/contact-us",
@@ -599,7 +599,7 @@ export const newsPageContentBn: NewsPageContent = {
         excerpt:
           "কমিউনিটি স্বাস্থ্যকর্মীরা ১৮টি ইউনিয়নে বাড়ি বাড়ি গিয়ে পুষ্টি পরামর্শ ও প্রাথমিক স্বাস্থ্য পরীক্ষা পরিচালনা করেছেন।",
         image: {
-          src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+          src: "/images/news/maternal-child-nutrition.jpg",
           alt: "RMKS মেডিকেল আউটরিচ দল",
         },
         href: "/contact-us",
@@ -784,62 +784,62 @@ export const newsPageContentBn: NewsPageContent = {
       "RMKS ক্যাম্পাস, মেডিকেল আউটরিচ ক্যাম্প, কারিগরি কর্মশালা এবং কমিউনিটি কার্যক্রমের উল্লেখযোগ্য মুহূর্তসমূহ।",
     allCategoriesLabel: "সকল",
     featured: {
-      src: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1080&q=80",
+      src: "/images/news/women-legal-aid-clinic.jpg",
       alt: "RMKS কমিউনিটি উন্নয়ন ও ক্ষমতায়ন উদ্যোগ",
     },
     grid: [],
     photos: [
       {
         id: "gal-1",
-        src: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1080&q=80",
+        src: "/images/news/women-legal-aid-clinic.jpg",
         alt: "RMKS কমিউনিটি উন্নয়ন ও ক্ষমতায়ন উদ্যোগ",
         category: "কমিউনিটি",
       },
       {
         id: "gal-2",
-        src: "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/rural-scholarship-awards.jpg",
         alt: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীরা",
         category: "শিক্ষা",
       },
       {
         id: "gal-3",
-        src: "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/maternal-child-nutrition.jpg",
         alt: "RMKS মেডিকেল কলেজ ও হাসপাতাল সেবা",
         category: "স্বাস্থ্যসেবা",
       },
       {
         id: "gal-4",
-        src: "https://images.unsplash.com/photo-1655337690778-694dda7f4454?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/youth-digital-skills.jpg",
         alt: "যুব কারিগরি ও ডিজিটাল দক্ষতা কর্মশালা",
         category: "দক্ষতা ও যুব উন্নয়ন",
       },
       {
         id: "gal-5",
-        src: "https://images.unsplash.com/photo-1765421528551-2bdcce4ddade?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/eco-housing-park.jpg",
         alt: "RMKS পার্ক ও রিসোর্ট সবুজ প্রাঙ্গণ",
         category: "অবকাঠামো",
       },
       {
         id: "gal-6",
-        src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/jica-japanese-language.jpg",
         alt: "RMKS × JICA জাপানি ভাষা শ্রেণিকক্ষ",
         category: "শিক্ষা",
       },
       {
         id: "gal-7",
-        src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/microfinance-sme-forum.jpg",
         alt: "RMKS নেতৃত্ব ও কৌশলগত পরিকল্পনা সেশন",
         category: "কমিউনিটি",
       },
       {
         id: "gal-8",
-        src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/bank-loan-advisory.jpg",
         alt: "ক্রিয়েটিভ লার্নিং ও আইটি ল্যাব",
         category: "দক্ষতা ও যুব উন্নয়ন",
       },
       {
         id: "gal-9",
-        src: "https://images.unsplash.com/photo-1770221797840-8f5a095ad7ae?auto=format&fit=crop&w=900&q=80",
+        src: "/images/news/community-medical-camp.jpg",
         alt: "কমিউনিটি মেডিকেল স্ক্রিনিং ক্যাম্প",
         category: "স্বাস্থ্যসেবা",
       },
