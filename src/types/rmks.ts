@@ -131,6 +131,7 @@ export interface ImpactMetric {
   id: string | number;
   value: string;
   label: string;
+  description?: string;
 }
 
 export interface GalleryData {
