@@ -60,8 +60,8 @@ function BoardMembersView({
           </div>
         </section>
 
-        {/* 2. Board Members 6-Card Grid */}
-        <section className="bg-white py-16 lg:py-20 border-b border-outline-variant">
+        {/* 2. Board Members Grid */}
+        <section className="bg-white py-16 lg:py-20">
           <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {content.members.map((member) => (
@@ -108,41 +108,6 @@ function BoardMembersView({
           </div>
         </section>
 
-        {/* 3. Board Governance & Accountability */}
-        <section className="bg-light-background py-16 lg:py-20">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                {content.governance.eyebrow}
-              </span>
-              <h2 className="font-headline text-3xl font-bold text-heading-text text-balance">
-                {content.governance.title}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-outline-variant divide-y md:divide-y-0 md:divide-x divide-outline-variant">
-              {content.governance.items.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className={`pt-6 md:pt-8 flex flex-col gap-2 ${
-                    idx === 0
-                      ? "md:pr-8"
-                      : idx === 1
-                        ? "md:px-8"
-                        : "md:pl-8"
-                  }`}
-                >
-                  <h3 className="font-headline text-lg font-bold text-heading-text">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-body-text leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
       <Footer settings={settings} />
     </>
