@@ -136,6 +136,9 @@ export function Header({ settings, navigation }: HeaderProps) {
     if (item.href === "/jica-japanese") {
       return pathname === "/jica-japanese";
     }
+    if (item.href === "/finance") {
+      return pathname === "/finance";
+    }
     if (item.href === "/news") {
       return (
         pathname === "/news" ||

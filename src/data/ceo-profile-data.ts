@@ -13,6 +13,7 @@ export interface CeoProfileContent {
     eyebrow: string;
     name: string;
     role: string;
+    designations: string[];
     bioLead: string;
     bioBody: string;
     portrait: {
@@ -38,13 +39,17 @@ export const ceoProfileContentEn: CeoProfileContent = {
   hero: {
     eyebrow: "Executive Leadership",
     name: "Robiul Alam",
-    role: "Chief Executive Officer, RMKS (Rupali Manab Kalyan Society)",
+    role: "Executive Director & CEO, Chief Executive Officer",
+    designations: [
+      "RMKS Finance & Credit",
+      "Rupali Manab Kallyan Society (RMKS)",
+    ],
     bioLead:
       "Guiding RMKS since its establishment in 2007, our Chief Executive Officer leads multi-sector initiatives across microfinance, education, healthcare, real estate, and international skill development in cooperation with institutional partners including JICA.",
     bioBody:
       "With a strong commitment to transparent governance and people-centered progress, his leadership focuses on building sustainable community institutions and opening global career pathways for Bangladeshi youth.",
     portrait: {
-      src: "/images/ceo_profile.png",
+      src: "/images/ceo_profile.jpeg",
       alt: "Portrait of the Chief Executive Officer of RMKS",
     },
     metadata: [
@@ -60,7 +65,8 @@ export const ceoProfileContentEn: CeoProfileContent = {
       "“Today, alongside our national development programs, we are proud to partner with JICA through our Creative Learning Centre and Japan Language Center, empowering young people with the language skills and discipline needed to succeed globally.”",
     ],
     signatureName: "Robiul Alam",
-    signatureRole: "Chief Executive Officer, RMKS",
+    signatureRole:
+      "Executive Director & CEO, Rupali Manab Kallyan Society (RMKS)",
   },
   priorities: {
     eyebrow: "Strategic Focus",
@@ -89,13 +95,17 @@ export const ceoProfileContentBn: CeoProfileContent = {
   hero: {
     eyebrow: "নির্বাহী নেতৃত্ব",
     name: "রবিউল আলম",
-    role: "প্রধান নির্বাহী কর্মকর্তা (CEO), RMKS (রূপালী মানব কল্যাণ সোসাইটি)",
+    role: "নির্বাহী পরিচালক ও সিইও, প্রধান নির্বাহী কর্মকর্তা",
+    designations: [
+      "RMKS ফিন্যান্স অ্যান্ড ক্রেডিট",
+      "রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
+    ],
     bioLead:
       "২০০৭ সালে প্রতিষ্ঠার পর থেকে আমাদের প্রধান নির্বাহী কর্মকর্তা ক্ষুদ্রঋণ, শিক্ষা, স্বাস্থ্যসেবা, রিয়েল এস্টেট এবং JICA-সহ আন্তর্জাতিক অংশীদারদের সাথে দক্ষতা উন্নয়ন কর্মসূচির নেতৃত্ব দিয়ে আসছেন।",
     bioBody:
       "স্বচ্ছ সুশাসন ও মানবকেন্দ্রিক উন্নয়নের প্রতি দৃঢ় অঙ্গীকার নিয়ে তাঁর নেতৃত্ব টেকসই কমিউনিটি প্রতিষ্ঠান গড়ে তোলা এবং বাংলাদেশি তরুণদের জন্য বৈশ্বিক কর্মসংস্থানের পথ প্রশস্ত করতে কাজ করছে।",
     portrait: {
-      src: "/images/ceo_profile.png",
+      src: "/images/ceo_profile.jpeg",
       alt: "RMKS-এর প্রধান নির্বাহী কর্মকর্তার প্রতিকৃতি",
     },
     metadata: [
@@ -111,7 +121,8 @@ export const ceoProfileContentBn: CeoProfileContent = {
       "“আজ আমাদের জাতীয় উন্নয়ন কর্মসূচির পাশাপাশি ক্রিয়েটিভ লার্নিং সেন্টার ও জাপান ল্যাঙ্গুয়েজ সেন্টারের মাধ্যমে JICA-এর সাথে অংশীদারিত্ব করতে পেরে আমরা গর্বিত—যা তরুণদের আন্তর্জাতিক পর্যায়ে সফল হওয়ার ভাষাগত দক্ষতা ও শৃঙ্খলা গড়ে তুলছে।”",
     ],
     signatureName: "রবিউল আলম",
-    signatureRole: "প্রধান নির্বাহী কর্মকর্তা, RMKS",
+    signatureRole:
+      "নির্বাহী পরিচালক ও সিইও, রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
   },
   priorities: {
     eyebrow: "কৌশলগত অগ্রাধিকার",

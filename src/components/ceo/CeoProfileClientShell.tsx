@@ -38,21 +38,22 @@ export function CeoProfileClientShell({
           <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Portrait */}
-              <div className="lg:col-span-4">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-outline-variant bg-light-background">
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden border border-outline-variant bg-light-background">
                   <Image
                     src={content.hero.portrait.src}
                     alt={content.hero.portrait.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 380px"
-                    className="object-cover"
+                    width={949}
+                    height={650}
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="w-full h-auto block"
                     priority
                   />
                 </div>
               </div>
 
               {/* Executive Bio */}
-              <div className="lg:col-span-8 flex flex-col gap-5">
+              <div className="lg:col-span-7 flex flex-col gap-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                   {content.hero.eyebrow}
                 </span>
@@ -64,6 +65,16 @@ export function CeoProfileClientShell({
                   <p className="font-headline text-lg sm:text-xl font-semibold text-primary-brand">
                     {content.hero.role}
                   </p>
+                  <div className="flex flex-col gap-0.5 pt-0.5">
+                    {content.hero.designations.map((line) => (
+                      <p
+                        key={line}
+                        className="text-sm sm:text-base font-medium text-heading-text/85"
+                      >
+                        {line}
+                      </p>
+                    ))}
+                  </div>
                 </div>
 
                 <p className="text-base sm:text-lg text-body-text leading-relaxed text-pretty max-w-prose">

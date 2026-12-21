@@ -35,7 +35,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     image: "/images/banner/banner_01.svg",
     alt: "RMKS Banner 1 — Rupali Manab Kalyan Society",
-    href: "/our-projects-and-services",
+    href: "/our-project-and-service",
     en: {
       eyebrow: "RMKS Microfinance & Community",
       title: "Supporting Local",
@@ -173,7 +173,7 @@ export function HeroSection({}: HeroSectionProps) {
             }`}
           >
             <Image
-              src={slide.image}
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${slide.image}`}
               alt={slide.alt}
               fill
               unoptimized

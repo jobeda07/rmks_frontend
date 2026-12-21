@@ -24,11 +24,12 @@
   --color-error: #ba1a1a;
 
   /* Typography */
-  --font-display: var(--font-manrope), var(--font-noto-bengali), sans-serif;
-  --font-headline: var(--font-manrope), var(--font-noto-bengali), sans-serif;
-  --font-body: var(--font-inter), var(--font-noto-bengali), sans-serif;
-  --font-label: var(--font-inter), var(--font-noto-bengali), sans-serif;
-  --font-bengali: var(--font-noto-bengali), var(--font-inter), sans-serif;
+  --font-sans: var(--font-roboto), var(--font-noto-bengali), sans-serif;
+  --font-display: var(--font-roboto), var(--font-noto-bengali), sans-serif;
+  --font-headline: var(--font-roboto), var(--font-noto-bengali), sans-serif;
+  --font-body: var(--font-roboto), var(--font-noto-bengali), sans-serif;
+  --font-label: var(--font-roboto), var(--font-noto-bengali), sans-serif;
+  --font-bengali: var(--font-noto-bengali), var(--font-roboto), sans-serif;
   --font-mono: var(--font-source-code-pro), monospace;
 
   /* Spacing & Layout */

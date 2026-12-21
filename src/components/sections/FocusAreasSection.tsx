@@ -38,7 +38,9 @@ export function FocusAreasSection({ items }: FocusAreasSectionProps) {
         {/* Fixed/static service hand background for smooth scroll parallax over frosted cards */}
         <div
           className="absolute inset-0 bg-center bg-no-repeat bg-cover md:bg-fixed opacity-70"
-          style={{ backgroundImage: "url('/images/service_hand.png')" }}
+          style={{
+            backgroundImage: `url('${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/service_hand.png')`,
+          }}
         />
         {/* Balanced black opacity wash */}
         <div className="absolute inset-0 bg-black/55" />
