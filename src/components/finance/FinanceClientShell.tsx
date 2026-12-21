@@ -1,23 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Building2,
-  CheckCircle2,
-  FileCheck2,
-  Info,
-  Lock,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Info, Phone, X } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import { financeContentBn, financeContentEn } from "@/data/finance-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
+import "./finance-theme.css";
 
 interface FinanceClientShellProps {
   enSettings: SiteSettings;
@@ -36,378 +25,144 @@ export function FinanceClientShell({
   const isBn = language === "BN";
   const settings = isBn ? bnSettings : enSettings;
   const navigation = isBn ? bnNavigation : enNavigation;
-  const content = isBn ? financeContentBn : financeContentEn;
 
-  const [activeLoanCategoryId, setActiveLoanCategoryId] = useState<string>(
-    content.loansSection.categories[0].id
-  );
-  const [activeDocGroupId, setActiveDocGroupId] = useState<string>(
-    content.documentsSection.groups[0].id
-  );
-
-  const activeCategory =
-    content.loansSection.categories.find(
-      (cat) => cat.id === activeLoanCategoryId
-    ) ?? content.loansSection.categories[0];
-
-  const activeDocGroup =
-    content.documentsSection.groups.find(
-      (grp) => grp.id === activeDocGroupId
-    ) ?? content.documentsSection.groups[0];
-
-  const trustIcons = [BadgeCheck, ShieldCheck, Lock, FileCheck2];
+  const [activeDirTab, setActiveDirTab] = useState<string>("personal");
+  const [activeDocTab, setActiveDocTab] = useState<string>("personal");
+  const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
+  const [isInquirySubmitted, setIsInquirySubmitted] = useState<boolean>(false);
 
   return (
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full bg-white">
-        {/* 1. Minimal Editorial Hero */}
-        <section className="bg-light-background border-b border-outline-variant">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
-            <div className="max-w-3xl flex flex-col gap-4">
-              <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-container px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-deep-brand">
-                <Building2 className="w-3.5 h-3.5 text-primary-brand" />
-                {content.hero.eyebrow}
+      <div className="finance-shell flex-1 flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+<main className="flex-1">
+      {/* Hero Section: Staggered 4-Photo Bento Mosaic */}
+      <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-section-sm lg:py-section-lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            {/* Left 5 Columns: Crisp Editorial Column + Trust Strip */}
+            <div className="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+              {/* COMPONENT: badge-status */}
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 10L12 4L21 10H3Z" fill="#003C92"></path>
+                  <rect x="5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F"></rect>
+                  <rect x="10.75" y="12" width="2.5" height="6" rx="0.5" fill="#003C92"></rect>
+                  <rect x="16.5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F"></rect>
+                  <rect x="3" y="19" width="18" height="2" rx="1" fill="#003C92"></rect>
+                </svg>
+                <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider">All Bank Support Service</span>
               </span>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-heading-text leading-[1.15]">
-                {content.hero.title}
-              </h1>
-
-              <p className="text-sm sm:text-base text-body-text leading-relaxed max-w-2xl">
-                {content.hero.description}
-              </p>
-
-              {/* Clean Highlights */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-                {content.hero.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-heading-text"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-primary-brand shrink-0" />
-                    {item}
-                  </span>
-                ))}
+              <div className="flex flex-col gap-gutter-sm">
+                <h1 data-design-text-token="display-lg" className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                  Banking &amp; Loan Support Services
+                </h1>
+                <p data-design-text-token="body-lg" className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                  Clear guidance on bank loans and financial services for individuals, salaried employees, entrepreneurs, farmers, and expatriates — from eligibility checks to document preparation.
+                </p>
               </div>
 
-              {/* Actions */}
-              <div className="flex flex-wrap items-center gap-3 pt-3">
-                <Link
-                  href={content.hero.primaryCtaHref}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary-brand px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-deep-brand transition-colors"
-                >
-                  {content.hero.primaryCtaLabel}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              {/* Compact Vertical Value Stack */}
+              <ul className="flex flex-col gap-2.5 w-full" aria-label="Core service pillars">
+                <li className="flex items-center gap-3 text-light-on-surface">
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
+                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Right Loan Matching</span>
+                </li>
+                <li className="flex items-center gap-3 text-light-on-surface">
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
+                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Document Preparation</span>
+                </li>
+                <li className="flex items-center gap-3 text-light-on-surface">
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
+                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Transparent Bank Coordination</span>
+                </li>
+              </ul>
 
-                <a
-                  href={`tel:${content.hero.phoneNumber}`}
-                  className="inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-sm font-semibold text-heading-text hover:border-primary-brand hover:text-primary-brand transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-primary-brand" />
-                  <span>
-                    {content.hero.phoneLabel}: {content.hero.phoneNumber}
-                  </span>
+              {/* Primary & Secondary Actions */}
+              <div className="flex flex-wrap items-center gap-gutter-sm pt-1">
+                {/* COMPONENT: button-primary */}
+                <a href="#contact-desk" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Contact Banking Desk</span>
+                  <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+                </a>
+
+                {/* COMPONENT: button-with-icon */}
+                <a href="tel:01704188000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <Phone className="w-[18px] h-[18px] text-light-primary" aria-hidden="true" />
+                  <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">01704188000</span>
                 </a>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* 2. Simple 4-Step Process */}
-        <section className="bg-white py-14 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                {content.stepsSection.eyebrow}
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                {content.stepsSection.title}
-              </h2>
-              <p className="text-sm text-body-text leading-relaxed">
-                {content.stepsSection.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {content.stepsSection.steps.map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-xl border border-outline-variant bg-light-background/50 p-6 flex flex-col gap-3"
-                >
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary-container text-xs font-bold text-primary-brand tabular-nums">
-                    {step.number}
-                  </span>
-                  <h3 className="font-headline text-base font-bold text-heading-text">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-body-text leading-relaxed">
-                    {step.description}
-                  </p>
+              {/* Grounded Institutional Trust Strip */}
+              <div className="w-full pt-4 border-t border-light-outline-variant grid grid-cols-3 gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy tabular-nums">7+</span>
+                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Loan Categories</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Loan & Banking Categories (Interactive Tabs — Zero Clutter) */}
-        <section
-          id="loan-categories"
-          className="bg-light-background py-14 lg:py-20 border-b border-outline-variant"
-        >
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                {content.loansSection.eyebrow}
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                {content.loansSection.title}
-              </h2>
-              <p className="text-sm text-body-text leading-relaxed">
-                {content.loansSection.subtitle}
-              </p>
-            </div>
-
-            {/* Category Tabs */}
-            <div
-              role="tablist"
-              aria-label={content.loansSection.title}
-              className="flex flex-wrap gap-2"
-            >
-              {content.loansSection.categories.map((category) => {
-                const isActive = category.id === activeCategory.id;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveLoanCategoryId(category.id)}
-                    className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-deep-brand text-white shadow-xs"
-                        : "bg-white text-heading-text border border-outline-variant hover:border-primary-brand hover:text-primary-brand"
-                    }`}
-                  >
-                    {category.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Category Panel */}
-            <div
-              role="tabpanel"
-              className="rounded-2xl border border-outline-variant bg-white p-6 sm:p-8 flex flex-col gap-6"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-outline-variant">
-                <div>
-                  <h3 className="font-headline text-lg sm:text-xl font-bold text-heading-text">
-                    {activeCategory.label}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-body-text mt-1">
-                    {activeCategory.summary}
-                  </p>
+                <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
+                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy">All Banks</span>
+                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Guidance Desk</span>
                 </div>
-                <span className="self-start sm:self-center shrink-0 rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-deep-brand tabular-nums">
-                  {activeCategory.items.length}{" "}
-                  {isBn ? "টি সেবা" : "Services"}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {activeCategory.items.map((loan) => (
-                  <div
-                    key={loan.name}
-                    className="rounded-xl border border-outline-variant/80 bg-light-background/40 p-4 flex flex-col gap-1.5 hover:border-primary-brand/60 transition-colors"
-                  >
-                    <h4 className="font-headline text-sm sm:text-base font-bold text-heading-text">
-                      {loan.name}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-body-text leading-relaxed">
-                      {loan.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Bank Policy Disclaimer */}
-              <div className="flex items-start gap-2.5 rounded-xl bg-light-background px-4 py-3 text-xs text-body-text border border-outline-variant/70">
-                <Info className="w-4 h-4 text-primary-brand shrink-0 mt-0.5" />
-                <span>{content.loansSection.disclaimer}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Required Documents Checklist */}
-        <section
-          id="document-checklist"
-          className="bg-white py-14 lg:py-20 border-b border-outline-variant"
-        >
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                {content.documentsSection.eyebrow}
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                {content.documentsSection.title}
-              </h2>
-              <p className="text-sm text-body-text leading-relaxed">
-                {content.documentsSection.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left Loan Type Selector */}
-              <div
-                role="tablist"
-                aria-label={content.documentsSection.title}
-                className="lg:col-span-4 flex flex-row lg:flex-col flex-wrap gap-2"
-              >
-                {content.documentsSection.groups.map((group) => {
-                  const isActive = group.id === activeDocGroup.id;
-                  return (
-                    <button
-                      key={group.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveDocGroupId(group.id)}
-                      className={`text-left rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
-                        isActive
-                          ? "bg-primary-container border-primary-brand text-deep-brand"
-                          : "bg-white border-outline-variant text-heading-text hover:border-primary-brand/60"
-                      }`}
-                    >
-                      {group.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right Checklist Card */}
-              <div
-                role="tabpanel"
-                className="lg:col-span-8 rounded-2xl border border-outline-variant bg-light-background/50 p-6 sm:p-8 flex flex-col gap-5"
-              >
-                <div className="flex items-center justify-between border-b border-outline-variant pb-4">
-                  <h3 className="font-headline text-lg sm:text-xl font-bold text-heading-text">
-                    {activeDocGroup.label}
-                  </h3>
-                  <span className="text-xs font-semibold text-primary-brand tabular-nums">
-                    {activeDocGroup.documents.length}{" "}
-                    {isBn ? "টি কাগজপত্র" : "Items"}
-                  </span>
+                <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
+                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy">Zero Fees</span>
+                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">For Approval</span>
                 </div>
+              </div>
+            </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {activeDocGroup.documents.map((doc) => (
-                    <li
-                      key={doc}
-                      className="flex items-start gap-2.5 rounded-lg bg-white border border-outline-variant/70 px-3.5 py-3 text-xs sm:text-sm text-heading-text"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-primary-brand shrink-0 mt-0.5" />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
-                </ul>
+            {/* Right 7 Columns: Staggered 4-Photo Bento Mosaic */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+              {/* Sub-column 1 (Tall Top + Medium Bottom) */}
+              <div className="flex flex-col gap-gutter-md">
+                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
+                  <img src="/images/finance/hero-slide-1.png" alt="Women microfinance and savings passbook support through RMKS" className="w-full h-full object-cover object-top" />
+                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">01 · Microfinance</span>
+                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Women Savings Support</span>
+                  </figcaption>
+                </figure>
 
-                <p className="text-xs text-body-text leading-relaxed pt-1">
-                  {activeDocGroup.note}
-                </p>
+                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
+                  <img src="/images/news/microfinance-sme-forum.jpg" alt="Small textile and retail entrepreneur supported by SME banking guidance" className="w-full h-full object-cover object-top" />
+                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">03 · SME &amp; Retail</span>
+                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Enterprise Financing</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              {/* Sub-column 2 (Staggered Downward: Medium Top + Tall Bottom) */}
+              <div className="flex flex-col gap-gutter-md lg:mt-8">
+                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
+                  <img src="/images/finance/hero-slide-2.png" alt="RMKS field banking officer coordinating transparent group loan disbursement" className="w-full h-full object-cover object-top" />
+                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">02 · Field Desk</span>
+                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Group Loan Guidance</span>
+                  </figcaption>
+                </figure>
+
+                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
+                  <img src="/images/news/bank-loan-advisory.jpg" alt="Authorized bank officer consulting with enterprise applicants" className="w-full h-full object-cover object-top" />
+                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">04 · Bank Desk</span>
+                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Authorized Consultation</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 5. Transparency & Ethical Standards */}
-        <section className="bg-light-background py-14 lg:py-20 border-b border-outline-variant">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                {content.trustSection.eyebrow}
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                {content.trustSection.title}
-              </h2>
-              <p className="text-sm text-body-text leading-relaxed">
-                {content.trustSection.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {content.trustSection.items.map((item, idx) => {
-                const IconComponent = trustIcons[idx % trustIcons.length];
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-outline-variant bg-white p-6 flex items-start gap-4"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
-                      <IconComponent className="w-5 h-5 text-deep-brand" />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <h3 className="font-headline text-base font-bold text-heading-text">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-body-text leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Banking Support Desk CTA */}
-        <section className="bg-white py-14 lg:py-20">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="rounded-2xl bg-deep-brand text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="max-w-2xl flex flex-col gap-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-accent-gold">
-                  {content.ctaSection.eyebrow}
-                </span>
-                <h2 className="font-headline text-xl sm:text-2xl lg:text-3xl font-bold leading-snug text-white">
-                  {content.ctaSection.quote}
-                </h2>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                  {content.ctaSection.description}
-                </p>
-                <p className="text-[11px] text-white/60 pt-1">
-                  {content.ctaSection.reference}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                <Link
-                  href={content.ctaSection.ctaHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-gold px-5 py-3 text-sm font-bold text-on-accent-gold hover:bg-light-gold transition-colors"
-                >
-                  {content.ctaSection.ctaLabel}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a
-                  href={`tel:${content.ctaSection.phoneNumber}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-accent-gold" />
-                  <span>
-                    {content.ctaSection.phoneLabel}:{" "}
-                    {content.ctaSection.phoneNumber}
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer settings={settings} />
-    </>
-  );
-}
+      {/* Section 2: How It Works (4-Step Loan Guidance) */}
