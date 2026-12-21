@@ -703,3 +703,208 @@ export function FinanceClientShell({
             </div>
 
             {/* Panel: Agriculture & Rural */}
+            <div role="tabpanel" id="dir-panel-agri" aria-labelledby="dir-tab-agri" tabIndex={0} hidden={activeDirTab !== "agri"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div className="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Agriculture &amp; Rural</h3>
+                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">Seasonal and rural enterprise credit support for farmers and agro-producers.</p>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">3 Services</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4C8 4 6 7 6 11C6 15 9 19 12 19C15 19 18 15 18 11C18 7 16 4 12 4Z" fill="#003C92"></path>
+                        <circle cx="12" cy="11" r="3" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Crop &amp; Seasonal Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Low-interest financing for seeds, fertilizer, and harvest cycles.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="9" width="16" height="10" rx="2" fill="#003C92"></rect>
+                        <path d="M8 9V6.5C8 5.1 9.8 4 12 4C14.2 4 16 5.1 16 6.5V9" fill="#F0DB3F"></path>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Dairy &amp; Livestock Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Capital support for cattle, poultry, and fisheries farms.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="5" y="7" width="12" height="7" rx="1.5" fill="#003C92"></rect>
+                        <circle cx="8" cy="16" r="3" fill="#F0DB3F"></circle>
+                        <circle cx="17" cy="16.5" r="2" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Agro-Machinery Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financing for irrigation pumps, tractors, and farm equipment.</p>
+                  </div>
+                </article>
+              </div>
+              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
+                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
+                </p>
+              </div>
+            </div>
+
+            {/* Panel: Expatriate & Special */}
+            <div role="tabpanel" id="dir-panel-expatriate" aria-labelledby="dir-tab-expatriate" tabIndex={0} hidden={activeDirTab !== "expatriate"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div className="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Expatriate &amp; Special</h3>
+                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">Dedicated banking assistance for overseas workers and remittance families.</p>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">3 Services</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8" fill="#003C92"></circle>
+                        <path d="M4 12H20" stroke="#F0DB3F" strokeWidth="2"></path>
+                        <ellipse cx="12" cy="12" rx="3.5" ry="8" stroke="#F0DB3F" strokeWidth="1.8"></ellipse>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Migration Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Verified overseas employment financing for visa and travel costs.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3L4 9.5V20H20V9.5L12 3Z" fill="#003C92"></path>
+                        <circle cx="12" cy="13" r="3" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Expatriate Housing Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Property financing tailored for non-resident Bangladeshi earners.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="5" width="16" height="14" rx="2" fill="#003C92"></rect>
+                        <circle cx="12" cy="12" r="3.5" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Rehabilitation Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Self-employment capital for returning expatriate workers.</p>
+                  </div>
+                </article>
+              </div>
+              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
+                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
+                </p>
+              </div>
+            </div>
+
+            {/* Panel: Other Banking Services */}
+            <div role="tabpanel" id="dir-panel-other" aria-labelledby="dir-tab-other" tabIndex={0} hidden={activeDirTab !== "other"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div className="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Other Banking Services</h3>
+                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">Essential account, deposit, and financial inclusion guidance.</p>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">3 Services</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="2.5" fill="#003C92"></rect>
+                        <circle cx="12" cy="10" r="2.5" fill="#F0DB3F"></circle>
+                        <rect x="8" y="14.5" width="8" height="2" rx="1" fill="#FFFFFF"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Account Opening Guidance</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Savings, current, and student account KYC file preparation.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <ellipse cx="12" cy="7" rx="7" ry="3" fill="#F0DB3F"></ellipse>
+                        <path d="M5 10.5C5 12.2 8.1 13.5 12 13.5C15.9 13.5 19 12.2 19 10.5V16.5C19 18.2 15.9 19.5 12 19.5C8.1 19.5 5 18.2 5 16.5V10.5Z" fill="#003C92"></path>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">FDR &amp; DPS Schemes</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Comparison of fixed and monthly deposit schemes across banks.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="6" width="18" height="12" rx="2" fill="#003C92"></rect>
+                        <rect x="3" y="9" width="18" height="2.5" fill="#F0DB3F"></rect>
+                        <rect x="6" y="14" width="5" height="1.8" rx="0.8" fill="#FFFFFF"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Remittance &amp; Cards</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Support for official remittance channels and debit/credit card applications.</p>
+                  </div>
+                </article>
+              </div>
+              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
+                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Document Checklist */}
