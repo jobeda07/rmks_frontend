@@ -1688,3 +1688,121 @@ export function FinanceClientShell({
         {/* Inquiry Modal */}
         <div
           id="inquiry-modal"
+          hidden={!isInquiryOpen}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="inquiry-title"
+          className="fixed inset-0 z-50 bg-navy-deep/75 flex items-center justify-center p-4"
+        >
+          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <span className="font-label text-label-md uppercase tracking-wider text-light-primary">
+                  RMKS Banking Desk
+                </span>
+                <h3
+                  id="inquiry-title"
+                  className="font-headline text-headline-md text-light-on-surface"
+                >
+                  Request Loan Guidance
+                </h3>
+              </div>
+              <button
+                id="close-inquiry-btn"
+                type="button"
+                aria-label="Close inquiry modal"
+                onClick={() => setIsInquiryOpen(false)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form
+              id="inquiry-form"
+              hidden={isInquirySubmitted}
+              onSubmit={(e) => {
+                e.preventDefault();
+                setIsInquirySubmitted(true);
+              }}
+              className="flex flex-col gap-gutter-md"
+            >
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="inq-name"
+                  className="font-label text-label-lg text-light-on-surface"
+                >
+                  Full Name
+                </label>
+                <input
+                  id="inq-name"
+                  type="text"
+                  required
+                  placeholder="Enter your full name"
+                  className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="inq-phone"
+                  className="font-label text-label-lg text-light-on-surface"
+                >
+                  Mobile Number
+                </label>
+                <input
+                  id="inq-phone"
+                  type="tel"
+                  required
+                  placeholder="01XXXXXXXXX"
+                  className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="inq-category"
+                  className="font-label text-label-lg text-light-on-surface"
+                >
+                  Loan Category
+                </label>
+                <select
+                  id="inq-category"
+                  className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
+                >
+                  <option>Personal &amp; Retail</option>
+                  <option>Home &amp; Property</option>
+                  <option>Vehicle Finance</option>
+                  <option>SME &amp; Business</option>
+                  <option>Agriculture &amp; Rural</option>
+                  <option>Expatriate &amp; Special</option>
+                  <option>Other Banking Services</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
+              >
+                <span className="font-label text-label-lg">
+                  Send Inquiry to Banking Desk
+                </span>
+              </button>
+            </form>
+
+            <div
+              id="inquiry-success"
+              hidden={!isInquirySubmitted}
+              className="p-4 rounded bg-success-container text-on-success-container flex items-center gap-3"
+            >
+              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <p className="font-body text-body-md">
+                Your inquiry has been noted. Our banking coordinator will reach
+                out shortly, or call 01704188000 directly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Footer settings={settings} />
+    </>
+  );
+}
