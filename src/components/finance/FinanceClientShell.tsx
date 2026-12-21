@@ -273,3 +273,195 @@ export function FinanceClientShell({
       </section>
 
       {/* Section 3: Loan & Banking Directory */}
+      <section id="loan-directory" className="bg-light-surface-container-lowest py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-gutter-xl">
+          <div className="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-light-primary">Loan &amp; Banking Directory</span>
+            <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Explore Banking &amp; Loan Categories
+            </h2>
+            <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Select a category below to view available loan types in a clear, organized format.
+            </p>
+          </div>
+
+          {/* COMPONENT: tabs-horizontal */}
+          <div id="directory-tabs" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" className="flex flex-col gap-gutter-lg">
+            <div role="tablist" aria-label="Banking and loan categories" className="flex flex-wrap items-center gap-2">
+              <button type="button" role="tab" id="dir-tab-personal" aria-selected={activeDirTab === "personal"} aria-controls="dir-panel-personal" tabIndex={activeDirTab === "personal" ? 0 : -1} onClick={() => setActiveDirTab("personal")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "personal" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Personal &amp; Retail</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-home" aria-selected={activeDirTab === "home"} aria-controls="dir-panel-home" tabIndex={activeDirTab === "home" ? 0 : -1} onClick={() => setActiveDirTab("home")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "home" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Home &amp; Property</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-vehicle" aria-selected={activeDirTab === "vehicle"} aria-controls="dir-panel-vehicle" tabIndex={activeDirTab === "vehicle" ? 0 : -1} onClick={() => setActiveDirTab("vehicle")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "vehicle" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Vehicle Finance</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-sme" aria-selected={activeDirTab === "sme"} aria-controls="dir-panel-sme" tabIndex={activeDirTab === "sme" ? 0 : -1} onClick={() => setActiveDirTab("sme")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "sme" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">SME &amp; Business</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-agri" aria-selected={activeDirTab === "agri"} aria-controls="dir-panel-agri" tabIndex={activeDirTab === "agri" ? 0 : -1} onClick={() => setActiveDirTab("agri")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "agri" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Agriculture &amp; Rural</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-expatriate" aria-selected={activeDirTab === "expatriate"} aria-controls="dir-panel-expatriate" tabIndex={activeDirTab === "expatriate" ? 0 : -1} onClick={() => setActiveDirTab("expatriate")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "expatriate" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Expatriate &amp; Special</span>
+              </button>
+              <button type="button" role="tab" id="dir-tab-other" aria-selected={activeDirTab === "other"} aria-controls="dir-panel-other" tabIndex={activeDirTab === "other" ? 0 : -1} onClick={() => setActiveDirTab("other")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "other" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Other Banking Services</span>
+              </button>
+            </div>
+
+            {/* Panel: Personal & Retail (Default Active) */}
+            <div role="tabpanel" id="dir-panel-personal" aria-labelledby="dir-tab-personal" tabIndex={0} hidden={activeDirTab !== "personal"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div className="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Personal &amp; Retail</h3>
+                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">
+                    Everyday financing solutions for salaried professionals, individuals, and deposit holders.
+                  </p>
+                </div>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">8 Services</span>
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="7.5" r="3.5" fill="#003C92"></circle>
+                        <path d="M5 19.5C5 15.9 8.1 13.5 12 13.5C15.9 13.5 19 15.9 19 19.5" fill="#003C92"></path>
+                        <circle cx="18" cy="17.5" r="3.5" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Personal Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Unsecured financing for urgent personal or family needs.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="6" width="18" height="13" rx="2" fill="#003C92"></rect>
+                        <rect x="3" y="9" width="18" height="3" fill="#F0DB3F"></rect>
+                        <rect x="6" y="14.5" width="6" height="2" rx="1" fill="#FFFFFF"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Salary Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Tailored loan facility for regular salaried employees.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="8" y="4" width="8" height="3" rx="1" fill="#F0DB3F"></rect>
+                        <rect x="3" y="7" width="18" height="13" rx="2" fill="#003C92"></rect>
+                        <rect x="10" y="11" width="4" height="3" rx="0.8" fill="#F0DB3F"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Professional Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Dedicated credit support for doctors, engineers, and professionals.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="4" fill="#003C92"></rect>
+                        <rect x="10.5" y="7" width="3" height="10" rx="1" fill="#F0DB3F"></rect>
+                        <rect x="7" y="10.5" width="10" height="3" rx="1" fill="#F0DB3F"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">04</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Medical Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financial assistance for planned or emergency healthcare expenses.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 4L2 9L12 14L22 9L12 4Z" fill="#003C92"></path>
+                        <path d="M6 11.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11.5L12 14.5L6 11.5Z" fill="#0D52BD"></path>
+                        <rect x="20" y="9.5" width="2" height="6" rx="1" fill="#F0DB3F"></rect>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">05</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Education Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Support for higher studies, tuition, and academic expenses.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 8H18L19.5 20H4.5L6 8Z" fill="#003C92"></path>
+                        <path d="M9 8V6.5C9 4.8 10.3 3.5 12 3.5C13.7 3.5 15 4.8 15 6.5V8" stroke="#F0DB3F" strokeWidth="2" strokeLinecap="round"></path>
+                        <circle cx="12" cy="14" r="2.2" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">06</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Consumer Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financing for household appliances and essential consumer goods.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="3" fill="#003C92"></rect>
+                        <circle cx="12" cy="12" r="4.5" fill="#F0DB3F"></circle>
+                        <circle cx="12" cy="12" r="1.8" fill="#08213E"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">07</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Loan Against FDR</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Quick liquidity backed by your Fixed Deposit Receipt.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <ellipse cx="12" cy="7" rx="7" ry="3" fill="#F0DB3F"></ellipse>
+                        <path d="M5 10.5C5 12.2 8.1 13.5 12 13.5C15.9 13.5 19 12.2 19 10.5V14.5C19 16.2 15.9 17.5 12 17.5C8.1 17.5 5 16.2 5 14.5V10.5Z" fill="#003C92"></path>
+                        <path d="M5 15.5C5 17.2 8.1 18.5 12 18.5C15.9 18.5 19 17.2 19 15.5V18.5C19 20.2 15.9 21.5 12 21.5C8.1 21.5 5 20.2 5 18.5V15.5Z" fill="#0D52BD"></path>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">08</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Loan Against DPS</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Borrow against your active Deposit Pension Scheme savings.</p>
+                  </div>
+                </article>
+              </div>
+
+              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
+                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
+                </p>
+              </div>
+            </div>
+
+            {/* Panel: Home & Property */}
