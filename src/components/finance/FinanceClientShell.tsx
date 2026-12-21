@@ -1408,3 +1408,160 @@ export function FinanceClientShell({
               </div>
 
               {/* Agriculture Loan */}
+              <div role="tabpanel" id="doc-panel-agri" aria-labelledby="doc-tab-agri" tabIndex={0} hidden={activeDocTab !== "agri"} className="doc-panel flex flex-col h-full justify-between">
+                <div>
+                  <div className="bg-light-surface-container-low px-gutter-lg lg:px-gutter-xl py-5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex items-center justify-center shrink-0">
+                        <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                          <path d="M16 26V13" stroke="#003C92" strokeWidth="2.4" strokeLinecap="round"></path>
+                          <path d="M16 15C16 9.5 21 6 26 6C26 11.5 21.5 15 16 15Z" fill="#003C92"></path>
+                          <path d="M16 18C16 13 11.5 9.5 6.5 9.5C6.5 14.5 10.5 18 16 18Z" fill="#F0DB3F"></path>
+                          <rect x="8" y="25" width="16" height="2.5" rx="1.25" fill="#0D52BD"></rect>
+                        </svg>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Agriculture Loan</h3>
+                        <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Farmer ID, land &amp; local verification papers</p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy text-on-navy">
+                      <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" className="font-mono text-label-sm">4 Items</span>
+                    </span>
+                  </div>
+
+                  <ul className="px-gutter-lg lg:px-gutter-xl py-gutter-md grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl">
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="18" rx="3" fill="#003C92"></rect><circle cx="9.5" cy="12.5" r="2.5" fill="#F0DB3F"></circle><path d="M5.5 19C5.5 17 7.3 15.5 9.5 15.5C11.7 15.5 13.5 17 13.5 19" fill="#F0DB3F"></path><rect x="15.5" y="10.5" width="6.5" height="2" rx="1" fill="#FFFFFF"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 01</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">National ID Card (NID)</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M14 23V12" stroke="#003C92" strokeWidth="2.2" strokeLinecap="round"></path><path d="M14 14C14 9.5 18 6.5 22.5 6.5C22.5 11 18.8 14 14 14Z" fill="#003C92"></path><path d="M14 16.5C14 12.2 10.2 9.2 6 9.2C6 13.5 9.5 16.5 14 16.5Z" fill="#F0DB3F"></path></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 02</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Krishi Card (if available)</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant md:border-b-0">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M6 4H17L22 9V24H6V4Z" fill="#003C92"></path><path d="M17 4V9H22" fill="#F0DB3F"></path><rect x="9.5" y="13" width="9" height="2" rx="1" fill="#FFFFFF"></rect><rect x="9.5" y="17" width="6" height="2" rx="1" fill="#F0DB3F"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 03</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Land Ownership or Lease Papers</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" fill="#003C92"></circle><circle cx="14" cy="14" r="5" fill="#F0DB3F"></circle><path d="M12 14L13.5 15.5L16.5 12.5" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 04</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Local Chairman / Union Certificate</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg lg:px-gutter-xl py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                    Additional documents may be required depending on each bank&#39;s internal checklist.
+                  </p>
+                  <a href="#contact-desk" data-design-text-token="label-md" className="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0">Contact Banking Desk</a>
+                </div>
+              </div>
+
+              {/* Expatriate Loan */}
+              <div role="tabpanel" id="doc-panel-expatriate" aria-labelledby="doc-tab-expatriate" tabIndex={0} hidden={activeDocTab !== "expatriate"} className="doc-panel flex flex-col h-full justify-between">
+                <div>
+                  <div className="bg-light-surface-container-low px-gutter-lg lg:px-gutter-xl py-5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex items-center justify-center shrink-0">
+                        <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                          <circle cx="16" cy="16" r="11" fill="#003C92"></circle>
+                          <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#F0DB3F" strokeWidth="1.6"></ellipse>
+                          <line x1="5" y1="16" x2="27" y2="16" stroke="#FFFFFF" strokeWidth="1.5"></line>
+                          <circle cx="22.5" cy="9.5" r="3" fill="#F0DB3F"></circle>
+                        </svg>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Expatriate Loan</h3>
+                        <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Passport, BMET clearance &amp; remittance records</p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy text-on-navy">
+                      <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" className="font-mono text-label-sm">5 Items</span>
+                    </span>
+                  </div>
+
+                  <ul className="px-gutter-lg lg:px-gutter-xl py-gutter-md grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl">
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="2.5" fill="#003C92"></rect><circle cx="14" cy="12" r="4" fill="#F0DB3F"></circle><rect x="9.5" y="18.5" width="9" height="2" rx="1" fill="#FFFFFF"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 01</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Valid Passport &amp; Visa Copy</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="18" rx="3" fill="#003C92"></rect><circle cx="9.5" cy="12.5" r="2.5" fill="#F0DB3F"></circle><rect x="15.5" y="10.5" width="6.5" height="2" rx="1" fill="#FFFFFF"></rect><rect x="15.5" y="14.5" width="4.5" height="2" rx="1" fill="#FFFFFF"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 02</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">BMET Smart Card / Clearance</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M6 4H17L22 9V24H6V4Z" fill="#003C92"></path><path d="M17 4V9H22" fill="#F0DB3F"></path><rect x="9.5" y="13" width="9" height="2" rx="1" fill="#FFFFFF"></rect><rect x="9.5" y="17" width="6" height="2" rx="1" fill="#F0DB3F"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 03</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Job Contract / Work Permit</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4 border-b border-light-outline-variant">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" fill="#003C92"></circle><circle cx="14" cy="14" r="5" fill="#F0DB3F"></circle><path d="M12 14L13.5 15.5L16.5 12.5" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 04</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Applicant &amp; Local Guarantor NID</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-4 py-4">
+                      <span className="w-12 h-12 rounded-md bg-light-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none"><rect x="4" y="5" width="20" height="18" rx="2.5" fill="#003C92"></rect><rect x="8" y="14" width="3" height="5" rx="1" fill="#F0DB3F"></rect><rect x="12.5" y="11" width="3" height="8" rx="1" fill="#FFFFFF"></rect><rect x="17" y="9" width="3" height="10" rx="1" fill="#F0DB3F"></rect></svg>
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">DOC 05</span>
+                        <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Remittance / Bank Account Record</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg lg:px-gutter-xl py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                    Additional documents may be required depending on each bank&#39;s internal checklist.
+                  </p>
+                  <a href="#contact-desk" data-design-text-token="label-md" className="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0">Contact Banking Desk</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Transparency & Ethics */}
