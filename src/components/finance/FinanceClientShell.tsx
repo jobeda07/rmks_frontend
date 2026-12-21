@@ -166,3 +166,110 @@ export function FinanceClientShell({
       </section>
 
       {/* Section 2: How It Works (4-Step Loan Guidance) */}
+      <section id="how-it-works" className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-gutter-xl">
+          <div className="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-light-primary">How It Works</span>
+            <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Simple 4-Step Loan Guidance
+            </h2>
+            <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              We simplify the bank application journey so you know what fits your needs before visiting a branch.
+            </p>
+          </div>
+
+          {/* Stepped Tonal Progression Stack */}
+          <div className="flex flex-col items-start">
+            {/* Step 01: Full Width (Crisp White) */}
+            <article className="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-lg py-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+              <div className="flex items-center gap-4 shrink-0">
+                <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect x="6" y="4" width="20" height="24" rx="3" fill="#003C92"></rect>
+                    <rect x="11" y="2" width="10" height="4" rx="2" fill="#F0DB3F"></rect>
+                    <rect x="10" y="11" width="12" height="2.2" rx="1.1" fill="#FFFFFF"></rect>
+                    <rect x="10" y="16" width="8" height="2.2" rx="1.1" fill="#FFFFFF"></rect>
+                    <circle cx="22" cy="22" r="5" fill="#F0DB3F"></circle>
+                    <path d="M20 22L21.4 23.4L24.2 20.6" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums">Step 01</span>
+                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">Assess Your Need</h3>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant md:text-right max-w-md text-pretty">
+                Share your loan purpose, income profile, and repayment capacity with our banking desk.
+              </p>
+            </article>
+
+            {/* Step 02: Stepped Inward (Soft Trust Blue) */}
+            <article className="w-full lg:w-11/12 bg-light-primary-soft border border-light-outline-variant rounded-lg px-gutter-lg py-5 shadow-sm -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-20">
+              <div className="flex items-center gap-4 shrink-0">
+                <div className="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 4L4 10.5V13H28V10.5L16 4Z" fill="#003C92"></path>
+                    <circle cx="16" cy="9" r="1.8" fill="#F0DB3F"></circle>
+                    <rect x="7" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
+                    <rect x="14.5" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
+                    <rect x="22" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
+                    <rect x="4" y="25" width="24" height="3" rx="1.2" fill="#003C92"></rect>
+                    <rect x="6" y="25" width="20" height="1" fill="#F0DB3F"></rect>
+                  </svg>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums">Step 02</span>
+                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-primary-soft">Match the Right Bank</h3>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-primary-soft md:text-right max-w-md text-pretty">
+                We help you understand suitable loan products across different banks based on your eligibility.
+              </p>
+            </article>
+
+            {/* Step 03: Stepped Inward (Trust Blue) */}
+            <article className="w-full lg:w-10/12 bg-light-primary text-light-on-primary rounded-lg px-gutter-lg py-5 shadow-md -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-30">
+              <div className="flex items-center gap-4 shrink-0">
+                <div className="w-14 h-14 rounded-lg bg-light-primary-container flex items-center justify-center shrink-0">
+                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M4 8C4 6.34315 5.34315 5 7 5H13L15.5 8H25C26.6569 8 28 9.34315 28 11V24C28 25.6569 26.6569 27 25 27H7C5.34315 27 4 25.6569 4 24V8Z" fill="#FFFFFF"></path>
+                    <rect x="9" y="13" width="14" height="2.2" rx="1.1" fill="#003C92"></rect>
+                    <rect x="9" y="17.5" width="9" height="2.2" rx="1.1" fill="#003C92"></rect>
+                    <circle cx="22.5" cy="21.5" r="4.5" fill="#F0DB3F"></circle>
+                    <path d="M20.8 21.5L22 22.7L24.5 20.2" stroke="#08213E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums">Step 03</span>
+                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-primary">Prepare Your File</h3>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-primary md:text-right max-w-md text-pretty">
+                Organize NID, income proof, bank statements, and property or business papers accurately.
+              </p>
+            </article>
+
+            {/* Step 04: Stepped Inward (Sovereign Navy) */}
+            <article className="w-full lg:w-9/12 bg-navy text-on-navy rounded-lg px-gutter-lg py-5 shadow-lg -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-40">
+              <div className="flex items-center gap-4 shrink-0">
+                <div className="w-14 h-14 rounded-lg bg-navy-deep border border-light-outline flex items-center justify-center shrink-0">
+                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="11" r="6" fill="#F0DB3F"></circle>
+                    <path d="M13.5 11L15.2 12.7L18.8 9.1" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
+                    <path d="M5 20C5 18.5 6.5 17.5 8 18L15 20.5H23.5C24.8807 20.5 26 21.6193 26 23C26 24.3807 24.8807 25.5 23.5 25.5H13.5L6.5 23.2C5.6 22.9 5 22 5 21V20Z" fill="#FFFFFF"></path>
+                  </svg>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums">Step 04</span>
+                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-on-navy">Coordinate &amp; Follow Up</h3>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" className="font-body text-body-md text-navy-muted md:text-right max-w-md text-pretty">
+                With your consent, we coordinate with authorized bank officers and follow up on your file.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Loan & Banking Directory */}
