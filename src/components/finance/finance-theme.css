@@ -1,0 +1,106 @@
+/* Scoped theme tokens & utilities for /finance matching rmks_banking_loan_support_services.html
+   while preserving the RMKS website's own font families (Roboto / Noto Sans Bengali / Source Code Pro). */
+
+.finance-shell {
+  --fin-navy: #08213e;
+  --fin-on-navy: #ffffff;
+  --fin-navy-muted: #b8cbe0;
+  --fin-navy-deep: #05162b;
+  --fin-on-navy-deep: #e2eaf4;
+  --fin-gold: #e0a32e;
+  --fin-on-gold: #1a1200;
+  --fin-success: #146c43;
+  --fin-on-success: #ffffff;
+  --fin-success-container: #e6f4ec;
+  --fin-on-success-container: #0e4b2e;
+  --fin-light-primary: #003c92;
+  --fin-light-on-primary: #ffffff;
+  --fin-light-primary-container: #0d52bd;
+  --fin-light-primary-soft: #eef3fc;
+  --fin-light-on-primary-soft: #002c70;
+  --fin-light-surface: #f8fafc;
+  --fin-light-surface-container-lowest: #ffffff;
+  --fin-light-surface-container-low: #f1f5f9;
+  --fin-light-on-surface: #111827;
+  --fin-light-on-surface-variant: #475569;
+  --fin-light-outline: #64748b;
+  --fin-light-outline-variant: #cbd5e1;
+}
+
+/* Colors */
+.finance-shell .bg-navy { background-color: var(--fin-navy); }
+.finance-shell .bg-navy\/90 { background-color: rgba(8, 33, 62, 0.9); }
+.finance-shell .text-navy { color: var(--fin-navy); }
+.finance-shell .border-l-navy { border-left-color: var(--fin-navy); }
+.finance-shell .text-on-navy { color: var(--fin-on-navy); }
+.finance-shell .text-navy-muted { color: var(--fin-navy-muted); }
+.finance-shell .bg-navy-deep { background-color: var(--fin-navy-deep); }
+.finance-shell .bg-navy-deep\/75 { background-color: rgba(5, 22, 43, 0.75); }
+.finance-shell .text-on-navy-deep { color: var(--fin-on-navy-deep); }
+.finance-shell .bg-gold { background-color: var(--fin-gold); }
+.finance-shell .text-gold { color: var(--fin-gold); }
+.finance-shell .border-gold { border-color: var(--fin-gold); }
+.finance-shell .text-on-gold { color: var(--fin-on-gold); }
+
+.finance-shell .bg-success-container { background-color: var(--fin-success-container); }
+.finance-shell .text-on-success-container { color: var(--fin-on-success-container); }
+
+.finance-shell .bg-light-primary { background-color: var(--fin-light-primary); }
+.finance-shell .text-light-primary { color: var(--fin-light-primary); }
+.finance-shell .border-light-primary { border-color: var(--fin-light-primary); }
+.finance-shell .border-l-light-primary { border-left-color: var(--fin-light-primary); }
+.finance-shell .text-light-on-primary { color: var(--fin-light-on-primary); }
+.finance-shell .bg-light-primary-container { background-color: var(--fin-light-primary-container); }
+.finance-shell .hover\:bg-light-primary-container:hover { background-color: var(--fin-light-primary-container); }
+.finance-shell .hover\:bg-light-primary:hover { background-color: var(--fin-light-primary); }
+.finance-shell .hover\:border-light-primary:hover { border-color: var(--fin-light-primary); }
+
+.finance-shell .bg-light-primary-soft { background-color: var(--fin-light-primary-soft); }
+.finance-shell .hover\:bg-light-primary-soft:hover { background-color: var(--fin-light-primary-soft); }
+.finance-shell .text-light-on-primary-soft { color: var(--fin-light-on-primary-soft); }
+
+.finance-shell .bg-light-surface { background-color: var(--fin-light-surface); }
+.finance-shell .bg-light-surface-container-lowest { background-color: var(--fin-light-surface-container-lowest); }
+.finance-shell .bg-light-surface-container-low { background-color: var(--fin-light-surface-container-low); }
+.finance-shell .hover\:bg-light-surface-container-low:hover { background-color: var(--fin-light-surface-container-low); }
+
+.finance-shell .text-light-on-surface { color: var(--fin-light-on-surface); }
+.finance-shell .hover\:text-light-on-surface:hover { color: var(--fin-light-on-surface); }
+.finance-shell .text-light-on-surface-variant { color: var(--fin-light-on-surface-variant); }
+.finance-shell .text-light-outline { color: var(--fin-light-outline); }
+.finance-shell .border-light-outline { border-color: var(--fin-light-outline); }
+.finance-shell .border-light-outline-variant { border-color: var(--fin-light-outline-variant); }
+
+/* Spacing */
+.finance-shell .py-section-sm { padding-top: 48px; padding-bottom: 48px; }
+@media (min-width: 1024px) {
+  .finance-shell .lg\:py-section-lg { padding-top: 72px; padding-bottom: 72px; }
+  .finance-shell .lg\:px-page-margin { padding-left: 24px; padding-right: 24px; }
+  .finance-shell .lg\:p-gutter-xl { padding: 32px; }
+}
+.finance-shell .px-gutter-md { padding-left: 16px; padding-right: 16px; }
+.finance-shell .px-gutter-lg { padding-left: 24px; padding-right: 24px; }
+.finance-shell .p-gutter-lg { padding: 24px; }
+.finance-shell .p-gutter-xl { padding: 32px; }
+.finance-shell .gap-gutter-sm { gap: 8px; }
+.finance-shell .gap-gutter-md { gap: 16px; }
+.finance-shell .gap-gutter-lg { gap: 24px; }
+.finance-shell .gap-gutter-xl { gap: 32px; }
+
+/* Website Typography Scale (preserving website's Roboto / Noto Sans Bengali fonts) */
+.finance-shell .font-title { font-family: var(--font-headline); }
+.finance-shell .text-display-lg-mobile { font-size: 32px; line-height: 38px; letter-spacing: -0.25px; font-weight: 700; }
+@media (min-width: 1024px) {
+  .finance-shell .lg\:text-display-lg { font-size: 48px; line-height: 56px; letter-spacing: -0.5px; font-weight: 700; }
+  .finance-shell .lg\:text-headline-lg { font-size: 34px; line-height: 42px; letter-spacing: -0.25px; font-weight: 700; }
+}
+.finance-shell .text-headline-lg-mobile { font-size: 26px; line-height: 32px; letter-spacing: -0.15px; font-weight: 700; }
+.finance-shell .text-headline-md { font-size: 24px; line-height: 32px; font-weight: 600; }
+.finance-shell .text-headline-sm { font-size: 18px; line-height: 26px; font-weight: 700; }
+.finance-shell .text-title-md { font-size: 16px; line-height: 24px; font-weight: 700; }
+.finance-shell .text-body-lg { font-size: 17px; line-height: 27px; font-weight: 400; }
+.finance-shell .text-body-md { font-size: 15px; line-height: 23px; font-weight: 400; }
+.finance-shell .text-body-sm { font-size: 13px; line-height: 20px; font-weight: 400; }
+.finance-shell .text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 700; }
+.finance-shell .text-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-weight: 700; }
+.finance-shell .text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-weight: 600; }
