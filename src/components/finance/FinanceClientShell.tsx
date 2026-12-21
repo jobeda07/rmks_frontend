@@ -1565,3 +1565,126 @@ export function FinanceClientShell({
       </section>
 
       {/* Section 5: Transparency & Ethics */}
+      <section id="transparency" className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-gutter-xl">
+          <div className="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-light-primary">Transparency &amp; Ethics</span>
+            <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Our Commitment to Safe Banking Support
+            </h2>
+            <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              RMKS operates with strict ethical safeguards to protect every applicant&#39;s rights, privacy, and finances.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-navy rounded-r-lg p-gutter-lg flex items-start gap-gutter-md shadow-sm">
+              <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#003C92"></path>
+                  <circle cx="12" cy="12" r="4.5" fill="#F0DB3F"></circle>
+                  <path d="M10.2 12L11.5 13.3L14.2 10.6" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
+                </svg>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary">Safeguard 01</span>
+                <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">No False Approval Guarantees</h3>
+                <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  We assist with information and file preparation, but loan approval decisions rest strictly with the respective bank.
+                </p>
+              </div>
+            </article>
+
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-navy rounded-r-lg p-gutter-lg flex items-start gap-gutter-md shadow-sm">
+              <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="#003C92"></circle>
+                  <circle cx="12" cy="12" r="5" fill="#F0DB3F"></circle>
+                  <path d="M6.5 6.5L17.5 17.5" stroke="#08213E" strokeWidth="2.2" strokeLinecap="round"></path>
+                </svg>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary">Safeguard 02</span>
+                <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">Zero Personal Fees for Approval</h3>
+                <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  No RMKS officer is permitted to accept personal money in the name of securing loan approval.
+                </p>
+              </div>
+            </article>
+
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-navy rounded-r-lg p-gutter-lg flex items-start gap-gutter-md shadow-sm">
+              <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10" stroke="#003C92" strokeWidth="2.4" strokeLinecap="round"></path>
+                  <rect x="5" y="10" width="14" height="10.5" rx="2.5" fill="#003C92"></rect>
+                  <circle cx="12" cy="15" r="2.2" fill="#F0DB3F"></circle>
+                </svg>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary">Safeguard 03</span>
+                <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">Strict Document Confidentiality</h3>
+                <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Your NID, bank statements, and financial records are handled with complete privacy and care.
+                </p>
+              </div>
+            </article>
+
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-navy rounded-r-lg p-gutter-lg flex items-start gap-gutter-md shadow-sm">
+              <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="3" width="14" height="18" rx="2" fill="#003C92"></rect>
+                  <rect x="8" y="7.5" width="8" height="2" rx="1" fill="#FFFFFF"></rect>
+                  <rect x="8" y="11.5" width="5" height="2" rx="1" fill="#FFFFFF"></rect>
+                  <circle cx="16.5" cy="16.5" r="4" fill="#F0DB3F"></circle>
+                  <path d="M15 16.5L16.1 17.6L18.2 15.5" stroke="#08213E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                </svg>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary">Safeguard 04</span>
+                <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">Authentic Information Only</h3>
+                <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  We never support forged documents or inaccurate disclosures, ensuring full compliance with banking laws.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Bottom CTA Banner */}
+      <section id="contact-desk" className="bg-light-surface-container-lowest py-section-sm lg:py-section-lg">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="bg-navy text-on-navy rounded-xl p-gutter-xl lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-lg">
+            <div className="lg:col-span-8 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-gold">
+                RMKS Banking Support Desk
+              </span>
+              <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-navy text-balance">
+                Our commitment in serving humanity: transparency and cooperation in banking services.
+              </h2>
+              <p data-design-text-token="body-md" className="font-body text-body-md text-navy-muted max-w-prose text-pretty">
+                Need help choosing the right bank loan or preparing your application file? Reach out to our trained banking coordinators.
+              </p>
+              <p data-design-text-token="label-sm" className="font-mono text-label-sm text-navy-muted pt-1">
+                Ref: RMKS/BS/2026/001 — Rupali Manab Kalyan Society (RMKS)
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col gap-gutter-md">
+              <button id="open-inquiry-btn" type="button" onClick={() => { setIsInquirySubmitted(false); setIsInquiryOpen(true); }} className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-gold text-on-gold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">Submit an Inquiry</span>
+                <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+              </button>
+
+              <a href="tel:01704188000" className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-navy-deep text-on-navy-deep border border-light-outline hover:bg-light-primary transition-colors duration-state-change">
+                <Phone className="w-[18px] h-[18px] text-gold" aria-hidden="true" />
+                <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">Direct Helpline: 01704188000</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+        {/* Inquiry Modal */}
+        <div
+          id="inquiry-modal"
