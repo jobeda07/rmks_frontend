@@ -126,7 +126,7 @@ export function FinanceClientShell({
               {/* Sub-column 1 (Tall Top + Medium Bottom) */}
               <div className="flex flex-col gap-gutter-md">
                 <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
-                  <img src="/images/finance/hero-slide-1.png" alt="Women microfinance and savings passbook support through RMKS" className="w-full h-full object-cover object-top" />
+                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-1.png`} alt="Women microfinance and savings passbook support through RMKS" className="w-full h-full object-cover object-top" />
                   <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
                     <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">01 · Microfinance</span>
                     <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Women Savings Support</span>
@@ -134,7 +134,7 @@ export function FinanceClientShell({
                 </figure>
 
                 <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                  <img src="/images/news/microfinance-sme-forum.jpg" alt="Small textile and retail entrepreneur supported by SME banking guidance" className="w-full h-full object-cover object-top" />
+                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/microfinance-sme-forum.jpg`} alt="Small textile and retail entrepreneur supported by SME banking guidance" className="w-full h-full object-cover object-top" />
                   <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
                     <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">03 · SME &amp; Retail</span>
                     <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Enterprise Financing</span>
@@ -145,7 +145,7 @@ export function FinanceClientShell({
               {/* Sub-column 2 (Staggered Downward: Medium Top + Tall Bottom) */}
               <div className="flex flex-col gap-gutter-md lg:mt-8">
                 <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                  <img src="/images/finance/hero-slide-2.png" alt="RMKS field banking officer coordinating transparent group loan disbursement" className="w-full h-full object-cover object-top" />
+                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-2.png`} alt="RMKS field banking officer coordinating transparent group loan disbursement" className="w-full h-full object-cover object-top" />
                   <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
                     <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">02 · Field Desk</span>
                     <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Group Loan Guidance</span>
@@ -153,7 +153,7 @@ export function FinanceClientShell({
                 </figure>
 
                 <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
-                  <img src="/images/news/bank-loan-advisory.jpg" alt="Authorized bank officer consulting with enterprise applicants" className="w-full h-full object-cover object-top" />
+                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/bank-loan-advisory.jpg`} alt="Authorized bank officer consulting with enterprise applicants" className="w-full h-full object-cover object-top" />
                   <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
                     <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">04 · Bank Desk</span>
                     <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Authorized Consultation</span>
