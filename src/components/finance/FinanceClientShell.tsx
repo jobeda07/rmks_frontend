@@ -549,3 +549,73 @@ export function FinanceClientShell({
             </div>
 
             {/* Panel: Vehicle Finance */}
+            <div role="tabpanel" id="dir-panel-vehicle" aria-labelledby="dir-tab-vehicle" tabIndex={0} hidden={activeDirTab !== "vehicle"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div className="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Vehicle Finance</h3>
+                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">Auto loans for personal cars, reconditioned vehicles, and commercial transport.</p>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">3 Services</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12L7 7H17L19 12V18H17V16.5H7V18H5V12Z" fill="#003C92"></path>
+                        <circle cx="8" cy="14" r="1.5" fill="#F0DB3F"></circle>
+                        <circle cx="16" cy="14" r="1.5" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">New &amp; Reconditioned Car Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Structured auto financing for salaried and self-employed buyers.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="7" cy="16" r="3" fill="#003C92"></circle>
+                        <circle cx="17" cy="16" r="3" fill="#003C92"></circle>
+                        <path d="M7 16L11 10H15L17 16" stroke="#F0DB3F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Two-Wheeler Finance</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Accessible financing for commuter motorcycles and scooters.</p>
+                  </div>
+                </article>
+                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
+                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="7" width="12" height="9" rx="1.5" fill="#003C92"></rect>
+                        <path d="M15 10H19L21 13V16H15V10Z" fill="#0D52BD"></path>
+                        <circle cx="7" cy="17" r="2" fill="#F0DB3F"></circle>
+                        <circle cx="18" cy="17" r="2" fill="#F0DB3F"></circle>
+                      </svg>
+                    </div>
+                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Commercial Vehicle Loan</h4>
+                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Fleet and transport financing for business operators.</p>
+                  </div>
+                </article>
+              </div>
+              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
+                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
+                </p>
+              </div>
+            </div>
+
+            {/* Panel: SME & Business */}
