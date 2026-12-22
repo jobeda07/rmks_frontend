@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, CheckCircle2, Info, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight, CheckCircle2, Phone, X } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LoanDirectorySection } from "@/components/finance/LoanDirectorySection";
+import { LoanEmiCalculatorSection } from "@/components/finance/LoanEmiCalculatorSection";
 import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 import "./finance-theme.css";
@@ -14,6 +16,530 @@ interface FinanceClientShellProps {
   bnSettings: SiteSettings;
   bnNavigation: NavItem[];
 }
+
+interface DocItem {
+  codeEn: string;
+  codeBn: string;
+  titleEn: string;
+  titleBn: string;
+  icon: ReactNode;
+}
+
+interface DocCategory {
+  id: string;
+  titleEn: string;
+  titleBn: string;
+  subtitleEn: string;
+  subtitleBn: string;
+  tabIcon: ReactNode;
+  panelIcon: ReactNode;
+  items: DocItem[];
+}
+
+function toBanglaDigits(value: number | string): string {
+  const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(value).replace(/\d/g, (d) => digits[Number(d)]);
+}
+
+const DOC_ICON_ID = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <rect x="3" y="5" width="22" height="18" rx="3" fill="#003C92" />
+    <circle cx="9.5" cy="12.5" r="2.5" fill="#F0DB3F" />
+    <path d="M5.5 19C5.5 17 7.3 15.5 9.5 15.5C11.7 15.5 13.5 17 13.5 19" fill="#F0DB3F" />
+    <rect x="15.5" y="10.5" width="6.5" height="2" rx="1" fill="#FFFFFF" />
+    <rect x="15.5" y="14.5" width="4.5" height="2" rx="1" fill="#FFFFFF" />
+  </svg>
+);
+
+const DOC_ICON_PHOTO = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <rect x="5" y="4" width="18" height="20" rx="2.5" fill="#003C92" />
+    <circle cx="14" cy="11.5" r="3" fill="#F0DB3F" />
+    <path d="M9 19.5C9 17 11.2 15.5 14 15.5C16.8 15.5 19 17 19 19.5" fill="#F0DB3F" />
+  </svg>
+);
+
+const DOC_ICON_BADGE = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <rect x="5" y="7" width="18" height="16" rx="2.5" fill="#003C92" />
+    <rect x="11" y="3.5" width="6" height="5" rx="1.2" fill="#F0DB3F" />
+    <rect x="8.5" y="13" width="11" height="2" rx="1" fill="#FFFFFF" />
+    <rect x="8.5" y="17" width="7" height="2" rx="1" fill="#F0DB3F" />
+  </svg>
+);
+
+const DOC_ICON_DOCUMENT = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <path d="M6 4H17L22 9V24H6V4Z" fill="#003C92" />
+    <path d="M17 4V9H22" fill="#F0DB3F" />
+    <rect x="9.5" y="13" width="9" height="2" rx="1" fill="#FFFFFF" />
+    <rect x="9.5" y="17" width="6" height="2" rx="1" fill="#F0DB3F" />
+  </svg>
+);
+
+const DOC_ICON_STATEMENT = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <rect x="4" y="5" width="20" height="18" rx="2.5" fill="#003C92" />
+    <rect x="8" y="14" width="3" height="5" rx="1" fill="#F0DB3F" />
+    <rect x="12.5" y="11" width="3" height="8" rx="1" fill="#FFFFFF" />
+    <rect x="17" y="9" width="3" height="10" rx="1" fill="#F0DB3F" />
+  </svg>
+);
+
+const DOC_ICON_LOCATION = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <path
+      d="M14 4C9.6 4 6 7.5 6 11.8C6 17.5 14 24 14 24C14 24 22 17.5 22 11.8C22 7.5 18.4 4 14 4Z"
+      fill="#003C92"
+    />
+    <circle cx="14" cy="11.5" r="3.5" fill="#F0DB3F" />
+  </svg>
+);
+
+const DOC_ICON_SEAL = (
+  <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+    <circle cx="14" cy="14" r="10" fill="#003C92" />
+    <circle cx="14" cy="14" r="5" fill="#F0DB3F" />
+    <path
+      d="M12 14L13.5 15.5L16.5 12.5"
+      stroke="#08213E"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const DOC_CHECKLIST_CATEGORIES: DocCategory[] = [
+  {
+    id: "personal",
+    titleEn: "Personal & Salary Loan",
+    titleBn: "পার্সোনাল ও স্যালারি লোন",
+    subtitleEn: "Identity, employment & income verification",
+    subtitleBn: "পরিচয়, কর্মসংস্থান ও আয় যাচাইকরণ",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="6" width="24" height="20" rx="3" fill="#08213E" />
+        <circle cx="11.5" cy="14" r="3" fill="#F0DB3F" />
+        <path d="M7 22C7 19.8 9 18 11.5 18C14 18 16 19.8 16 22" fill="#F0DB3F" />
+        <rect x="18" y="12" width="7" height="2" rx="1" fill="#FFFFFF" />
+        <rect x="18" y="16" width="5" height="2" rx="1" fill="#FFFFFF" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4" y="6" width="24" height="20" rx="3" fill="#003C92" />
+        <circle cx="11.5" cy="14" r="3" fill="#F0DB3F" />
+        <path d="M7 22C7 19.8 9 18 11.5 18C14 18 16 19.8 16 22" fill="#F0DB3F" />
+        <rect x="18" y="12" width="7" height="2" rx="1" fill="#FFFFFF" />
+        <rect x="18" y="16" width="5" height="2" rx="1" fill="#FFFFFF" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "National ID Card (NID)",
+        titleBn: "জাতীয় পরিচয়পত্র (এনআইডি)",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "Passport-size photographs",
+        titleBn: "পাসপোর্ট সাইজের ছবি",
+        icon: DOC_ICON_PHOTO,
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "Employment ID Card",
+        titleBn: "চাকরির পরিচয়পত্র (এমপ্লয়মেন্ট আইডি)",
+        icon: DOC_ICON_BADGE,
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "Salary Certificate & recent pay slips",
+        titleBn: "স্যালারি সার্টিফিকেট ও সাম্প্রতিক পে-স্লিপ",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 05",
+        codeBn: "নথি ০৫",
+        titleEn: "6–12 months Bank Statement (per bank requirement)",
+        titleBn: "৬–১২ মাসের ব্যাংক স্টেটমেন্ট (ব্যাংকের চাহিদা অনুযায়ী)",
+        icon: DOC_ICON_STATEMENT,
+      },
+      {
+        codeEn: "DOC 06",
+        codeBn: "নথি ০৬",
+        titleEn: "Proof of current address",
+        titleBn: "বর্তমান ঠিকানার প্রমাণপত্র",
+        icon: DOC_ICON_LOCATION,
+      },
+    ],
+  },
+  {
+    id: "home",
+    titleEn: "Home Loan",
+    titleBn: "হোম লোন",
+    subtitleEn: "Identity, tax, property deed & income records",
+    subtitleBn: "পরিচয়, আয়কর, জমির দলিল ও আয়ের প্রমাণপত্র",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4L4 14H8V26H24V14H28L16 4Z" fill="#0D52BD" />
+        <rect x="13.5" y="17" width="5" height="9" rx="1" fill="#F0DB3F" />
+        <rect x="10" y="12" width="3.5" height="3.5" rx="0.6" fill="#FFFFFF" />
+        <rect x="18.5" y="12" width="3.5" height="3.5" rx="0.6" fill="#FFFFFF" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 4L4 14H8V26H24V14H28L16 4Z" fill="#003C92" />
+        <rect x="13.5" y="17" width="5" height="9" rx="1" fill="#F0DB3F" />
+        <rect x="10" y="12" width="3.5" height="3.5" rx="0.6" fill="#FFFFFF" />
+        <rect x="18.5" y="12" width="3.5" height="3.5" rx="0.6" fill="#FFFFFF" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "Applicant & Co-applicant NID",
+        titleBn: "আবেদনকারী ও সহ-আবেদনকারীর এনআইডি",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "TIN Certificate & Tax Return",
+        titleBn: "টিআইএন সনদ ও আয়কর রিটার্ন",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "Title Deed, Mutation & Khatiyan",
+        titleBn: "মূল দলিল, নামজারি (মিউটেশন) ও খতিয়ান",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4L4 12H7V23H21V12H24L14 4Z" fill="#003C92" />
+            <rect x="11.5" y="15" width="5" height="8" rx="1" fill="#F0DB3F" />
+          </svg>
+        ),
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "Approved Building Plan (RAJUK / Pourashava)",
+        titleBn: "অনুমোদিত ভবন নকশা (রাজউক / পৌরসভা)",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="5" width="20" height="18" rx="2" fill="#003C92" />
+            <rect x="7" y="8" width="14" height="12" stroke="#F0DB3F" strokeWidth="1.6" />
+            <line x1="14" y1="8" x2="14" y2="20" stroke="#FFFFFF" strokeWidth="1.4" />
+            <line x1="7" y1="14" x2="21" y2="14" stroke="#FFFFFF" strokeWidth="1.4" />
+          </svg>
+        ),
+      },
+      {
+        codeEn: "DOC 05",
+        codeBn: "নথি ০৫",
+        titleEn: "12 months Bank Statement",
+        titleBn: "১২ মাসের ব্যাংক স্টেটমেন্ট",
+        icon: DOC_ICON_STATEMENT,
+      },
+      {
+        codeEn: "DOC 06",
+        codeBn: "নথি ০৬",
+        titleEn: "Income Proof (Salary / Business)",
+        titleBn: "আয়ের প্রমাণপত্র (চাকরি / ব্যবসা)",
+        icon: DOC_ICON_SEAL,
+      },
+    ],
+  },
+  {
+    id: "sme",
+    titleEn: "SME & Business Loan",
+    titleBn: "এসএমই ও বিজনেস লোন",
+    subtitleEn: "Trade license, financial & premises papers",
+    subtitleBn: "ট্রেড লাইসেন্স, আর্থিক বিবরণী ও প্রতিষ্ঠানের নথি",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="9" width="24" height="17" rx="2.5" fill="#0D52BD" />
+        <path
+          d="M11 9V7C11 5.9 11.9 5 13 5H19C20.1 5 21 5.9 21 7V9"
+          stroke="#B8CBE0"
+          strokeWidth="2.2"
+        />
+        <rect x="4" y="15" width="24" height="2.5" fill="#F0DB3F" />
+        <rect x="14" y="14" width="4" height="5" rx="1" fill="#FFFFFF" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4" y="9" width="24" height="17" rx="2.5" fill="#003C92" />
+        <path
+          d="M11 9V7C11 5.9 11.9 5 13 5H19C20.1 5 21 5.9 21 7V9"
+          stroke="#003C92"
+          strokeWidth="2.2"
+        />
+        <rect x="4" y="15" width="24" height="2.5" fill="#F0DB3F" />
+        <rect x="14" y="14" width="4" height="5" rx="1" fill="#FFFFFF" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "Valid Trade License (last 2–3 years)",
+        titleBn: "বৈধ ট্রেড লাইসেন্স (সর্বশেষ ২–৩ বছরের)",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "Owner & Guarantor NID",
+        titleBn: "মালিক ও জামিনদারের এনআইডি",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "12 months Business Bank Statement",
+        titleBn: "১২ মাসের ব্যবসায়িক ব্যাংক স্টেটমেন্ট",
+        icon: DOC_ICON_STATEMENT,
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "TIN Certificate & VAT Registration (if applicable)",
+        titleBn: "টিআইএন সনদ ও ভ্যাট নিবন্ধন (প্রযোজ্য ক্ষেত্রে)",
+        icon: DOC_ICON_SEAL,
+      },
+      {
+        codeEn: "DOC 05",
+        codeBn: "নথি ০৫",
+        titleEn: "Shop / Office Tenancy Agreement",
+        titleBn: "দোকান / অফিসের ভাড়া চুক্তিপত্র",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <path d="M5 11L7 5H21L23 11H5Z" fill="#F0DB3F" />
+            <rect x="6" y="11" width="16" height="12" rx="1.5" fill="#003C92" />
+            <rect x="11" y="15" width="6" height="8" fill="#FFFFFF" />
+          </svg>
+        ),
+      },
+      {
+        codeEn: "DOC 06",
+        codeBn: "নথি ০৬",
+        titleEn: "Stock & Sales Ledger Summary",
+        titleBn: "মজুদ (স্টক) ও বিক্রয় হিসাবের সারসংক্ষেপ",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <rect x="5" y="4" width="18" height="20" rx="2" fill="#003C92" />
+            <rect x="8.5" y="9" width="11" height="2" rx="1" fill="#F0DB3F" />
+            <rect x="8.5" y="13.5" width="11" height="2" rx="1" fill="#FFFFFF" />
+            <rect x="8.5" y="18" width="7" height="2" rx="1" fill="#FFFFFF" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: "car",
+    titleEn: "Car Loan",
+    titleBn: "কার লোন",
+    subtitleEn: "Identity, dealer quotation & income proof",
+    subtitleBn: "পরিচয়, ডিলার কোটেশন ও আয়ের প্রমাণপত্র",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <path
+          d="M7 14L9.5 8.5C10 7.5 11 7 12.2 7H19.8C21 7 22 7.5 22.5 8.5L25 14H7Z"
+          fill="#B8CBE0"
+        />
+        <rect x="4" y="14" width="24" height="8.5" rx="2.5" fill="#0D52BD" />
+        <circle cx="9" cy="18.2" r="1.8" fill="#F0DB3F" />
+        <circle cx="23" cy="18.2" r="1.8" fill="#F0DB3F" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+          d="M7 14L9.5 8.5C10 7.5 11 7 12.2 7H19.8C21 7 22 7.5 22.5 8.5L25 14H7Z"
+          fill="#0D52BD"
+        />
+        <rect x="4" y="14" width="24" height="8.5" rx="2.5" fill="#003C92" />
+        <circle cx="9" cy="18.2" r="1.8" fill="#F0DB3F" />
+        <circle cx="23" cy="18.2" r="1.8" fill="#F0DB3F" />
+        <rect x="7" y="22.5" width="3.5" height="2.5" rx="0.8" fill="#08213E" />
+        <rect x="21.5" y="22.5" width="3.5" height="2.5" rx="0.8" fill="#08213E" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "National ID Card (NID) & TIN",
+        titleBn: "জাতীয় পরিচয়পত্র (এনআইডি) ও টিআইএন",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "Vehicle Price Quotation from Dealer",
+        titleBn: "ডিলার থেকে গাড়ির মূল্য কোটেশন",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "Salary Certificate or Trade License",
+        titleBn: "স্যালারি সার্টিফিকেট অথবা ট্রেড লাইসেন্স",
+        icon: DOC_ICON_BADGE,
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "6–12 months Bank Statement",
+        titleBn: "৬–১২ মাসের ব্যাংক স্টেটমেন্ট",
+        icon: DOC_ICON_STATEMENT,
+      },
+      {
+        codeEn: "DOC 05",
+        codeBn: "নথি ০৫",
+        titleEn: "Utility Bill Copy (Current Address)",
+        titleBn: "ইউটিলিটি বিলের কপি (বর্তমান ঠিকানা)",
+        icon: DOC_ICON_LOCATION,
+      },
+    ],
+  },
+  {
+    id: "agri",
+    titleEn: "Agriculture Loan",
+    titleBn: "কৃষি লোন",
+    subtitleEn: "Farmer ID, land & local verification papers",
+    subtitleBn: "কৃষক কার্ড, জমির কাগজপত্র ও স্থানীয় প্রত্যয়ন",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <path d="M16 26V13" stroke="#B8CBE0" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M16 15C16 9.5 21 6 26 6C26 11.5 21.5 15 16 15Z" fill="#0D52BD" />
+        <path d="M16 18C16 13 11.5 9.5 6.5 9.5C6.5 14.5 10.5 18 16 18Z" fill="#F0DB3F" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 26V13" stroke="#003C92" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M16 15C16 9.5 21 6 26 6C26 11.5 21.5 15 16 15Z" fill="#003C92" />
+        <path d="M16 18C16 13 11.5 9.5 6.5 9.5C6.5 14.5 10.5 18 16 18Z" fill="#F0DB3F" />
+        <rect x="8" y="25" width="16" height="2.5" rx="1.25" fill="#0D52BD" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "National ID Card (NID)",
+        titleBn: "জাতীয় পরিচয়পত্র (এনআইডি)",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "Krishi Card (if available)",
+        titleBn: "কৃষি কার্ড (যদি থাকে)",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <path d="M14 23V12" stroke="#003C92" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M14 14C14 9.5 18 6.5 22.5 6.5C22.5 11 18.8 14 14 14Z" fill="#003C92" />
+            <path d="M14 16.5C14 12.2 10.2 9.2 6 9.2C6 13.5 9.5 16.5 14 16.5Z" fill="#F0DB3F" />
+          </svg>
+        ),
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "Land Ownership or Lease Papers",
+        titleBn: "জমির মালিকানা বা বর্গা/লিজ চুক্তির কাগজপত্র",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "Local Chairman / Union Certificate",
+        titleBn: "স্থানীয় চেয়ারম্যান / ইউনিয়ন পরিষদের প্রত্যয়নপত্র",
+        icon: DOC_ICON_SEAL,
+      },
+    ],
+  },
+  {
+    id: "expatriate",
+    titleEn: "Expatriate Loan",
+    titleBn: "প্রবাসী লোন",
+    subtitleEn: "Passport, BMET clearance & remittance records",
+    subtitleBn: "পাসপোর্ট, বিএমইটি ছাড়পত্র ও রেমিট্যান্সের তথ্য",
+    tabIcon: (
+      <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="11" fill="#0D52BD" />
+        <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#F0DB3F" strokeWidth="1.6" />
+        <line x1="5" y1="16" x2="27" y2="16" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="22.5" cy="9.5" r="3" fill="#F0DB3F" />
+      </svg>
+    ),
+    panelIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="#003C92" />
+        <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#F0DB3F" strokeWidth="1.6" />
+        <line x1="5" y1="16" x2="27" y2="16" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="22.5" cy="9.5" r="3" fill="#F0DB3F" />
+      </svg>
+    ),
+    items: [
+      {
+        codeEn: "DOC 01",
+        codeBn: "নথি ০১",
+        titleEn: "Valid Passport & Visa Copy",
+        titleBn: "বৈধ পাসপোর্ট ও ভিসার কপি",
+        icon: (
+          <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <rect x="6" y="4" width="16" height="20" rx="2.5" fill="#003C92" />
+            <circle cx="14" cy="12" r="4" fill="#F0DB3F" />
+            <rect x="9.5" y="18.5" width="9" height="2" rx="1" fill="#FFFFFF" />
+          </svg>
+        ),
+      },
+      {
+        codeEn: "DOC 02",
+        codeBn: "নথি ০২",
+        titleEn: "BMET Smart Card / Clearance",
+        titleBn: "বিএমইটি স্মার্ট কার্ড / ছাড়পত্র",
+        icon: DOC_ICON_ID,
+      },
+      {
+        codeEn: "DOC 03",
+        codeBn: "নথি ০৩",
+        titleEn: "Job Contract / Work Permit",
+        titleBn: "চাকরির চুক্তিপত্র / ওয়ার্ক পারমিট",
+        icon: DOC_ICON_DOCUMENT,
+      },
+      {
+        codeEn: "DOC 04",
+        codeBn: "নথি ০৪",
+        titleEn: "Applicant & Local Guarantor NID",
+        titleBn: "আবেদনকারী ও স্থানীয় জামিনদারের এনআইডি",
+        icon: DOC_ICON_SEAL,
+      },
+      {
+        codeEn: "DOC 05",
+        codeBn: "নথি ০৫",
+        titleEn: "Remittance / Bank Account Record",
+        titleBn: "রেমিট্যান্স / ব্যাংক হিসাবের বিবরণী",
+        icon: DOC_ICON_STATEMENT,
+      },
+    ],
+  },
+];
 
 export function FinanceClientShell({
   enSettings,
@@ -26,480 +552,419 @@ export function FinanceClientShell({
   const settings = isBn ? bnSettings : enSettings;
   const navigation = isBn ? bnNavigation : enNavigation;
 
-  const [activeDirTab, setActiveDirTab] = useState<string>("personal");
   const [activeDocTab, setActiveDocTab] = useState<string>("personal");
   const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
   const [isInquirySubmitted, setIsInquirySubmitted] = useState<boolean>(false);
+
+  const docTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isInquiryOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [isInquiryOpen]);
+
+  const selectDocTab = (tabId: string, index: number) => {
+    setActiveDocTab(tabId);
+    docTabRefs.current[index]?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+    });
+  };
+
+  const handleDocTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = DOC_CHECKLIST_CATEGORIES.length;
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextCat = DOC_CHECKLIST_CATEGORIES[nextIndex];
+      selectDocTab(nextCat.id, nextIndex);
+      docTabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const steps = [
+    {
+      badge: isBn ? "ধাপ ০১" : "Step 01",
+      title: isBn ? "আপনার প্রয়োজন যাচাই করুন" : "Assess Your Need",
+      desc: isBn
+        ? "আমাদের ব্যাংকিং ডেস্কের সাথে আপনার ঋণের উদ্দেশ্য, আয়ের ধরন এবং পরিশোধের সক্ষমতা শেয়ার করুন।"
+        : "Share your loan purpose, income profile, and repayment capacity with our banking desk.",
+      wrapperClass:
+        "w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:px-gutter-lg sm:py-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 relative z-10",
+      iconBoxClass:
+        "w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0",
+      badgeClass: "font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums",
+      titleClass: "font-title text-headline-sm text-light-on-surface",
+      descClass: "font-body text-body-md text-light-on-surface-variant md:text-right max-w-md text-pretty",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="20" height="24" rx="3" fill="#003C92" />
+          <rect x="11" y="2" width="10" height="4" rx="2" fill="#F0DB3F" />
+          <rect x="10" y="11" width="12" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <rect x="10" y="16" width="8" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <circle cx="22" cy="22" r="5" fill="#F0DB3F" />
+          <path
+            d="M20 22L21.4 23.4L24.2 20.6"
+            stroke="#08213E"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+    {
+      badge: isBn ? "ধাপ ০২" : "Step 02",
+      title: isBn ? "সঠিক ব্যাংক নির্বাচন করুন" : "Match the Right Bank",
+      desc: isBn
+        ? "আপনার যোগ্যতার ভিত্তিতে বিভিন্ন ব্যাংকের উপযুক্ত ঋণ পণ্যগুলো বুঝতে আমরা সহায়তা করি।"
+        : "We help you understand suitable loan products across different banks based on your eligibility.",
+      wrapperClass:
+        "w-full lg:w-11/12 bg-light-primary-soft border border-light-outline-variant rounded-lg p-4 sm:px-gutter-lg sm:py-5 shadow-sm -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 relative z-20",
+      iconBoxClass:
+        "w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0",
+      badgeClass: "font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums",
+      titleClass: "font-title text-headline-sm text-light-on-primary-soft",
+      descClass: "font-body text-body-md text-light-on-primary-soft md:text-right max-w-md text-pretty",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 4L4 10.5V13H28V10.5L16 4Z" fill="#003C92" />
+          <circle cx="16" cy="9" r="1.8" fill="#F0DB3F" />
+          <rect x="7" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD" />
+          <rect x="14.5" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD" />
+          <rect x="22" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD" />
+          <rect x="4" y="25" width="24" height="3" rx="1.2" fill="#003C92" />
+          <rect x="6" y="25" width="20" height="1" fill="#F0DB3F" />
+        </svg>
+      ),
+    },
+    {
+      badge: isBn ? "ধাপ ০৩" : "Step 03",
+      title: isBn ? "আপনার ফাইল প্রস্তুত করুন" : "Prepare Your File",
+      desc: isBn
+        ? "এনআইডি, আয়ের প্রমাণপত্র, ব্যাংক স্টেটমেন্ট এবং সম্পত্তি বা ব্যবসার কাগজপত্র নির্ভুলভাবে গুছিয়ে নিন।"
+        : "Organize NID, income proof, bank statements, and property or business papers accurately.",
+      wrapperClass:
+        "w-full lg:w-10/12 bg-light-primary text-light-on-primary rounded-lg p-4 sm:px-gutter-lg sm:py-5 shadow-md -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 relative z-30",
+      iconBoxClass:
+        "w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-light-primary-container flex items-center justify-center shrink-0",
+      badgeClass: "font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums",
+      titleClass: "font-title text-headline-sm text-light-on-primary",
+      descClass: "font-body text-body-md text-light-on-primary md:text-right max-w-md text-pretty",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M4 8C4 6.34315 5.34315 5 7 5H13L15.5 8H25C26.6569 8 28 9.34315 28 11V24C28 25.6569 26.6569 27 25 27H7C5.34315 27 4 25.6569 4 24V8Z"
+            fill="#FFFFFF"
+          />
+          <rect x="9" y="13" width="14" height="2.2" rx="1.1" fill="#003C92" />
+          <rect x="9" y="17.5" width="9" height="2.2" rx="1.1" fill="#003C92" />
+          <circle cx="22.5" cy="21.5" r="4.5" fill="#F0DB3F" />
+          <path
+            d="M20.8 21.5L22 22.7L24.5 20.2"
+            stroke="#08213E"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+    {
+      badge: isBn ? "ধাপ ০৪" : "Step 04",
+      title: isBn ? "সমন্বয় ও ফলো-আপ" : "Coordinate & Follow Up",
+      desc: isBn
+        ? "আপনার সম্মতিতে আমরা অনুমোদিত ব্যাংক কর্মকর্তাদের সাথে সমন্বয় করি এবং ফাইলের অগ্রগতি ফলো-আপ করি।"
+        : "With your consent, we coordinate with authorized bank officers and follow up on your file.",
+      wrapperClass:
+        "w-full lg:w-9/12 bg-navy text-on-navy rounded-lg p-4 sm:px-gutter-lg sm:py-5 shadow-lg -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 relative z-40",
+      iconBoxClass:
+        "w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-navy-deep border border-light-outline flex items-center justify-center shrink-0",
+      badgeClass: "font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums",
+      titleClass: "font-title text-headline-sm text-on-navy",
+      descClass: "font-body text-body-md text-navy-muted md:text-right max-w-md text-pretty",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="11" r="6" fill="#F0DB3F" />
+          <path
+            d="M13.5 11L15.2 12.7L18.8 9.1"
+            stroke="#08213E"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5 20C5 18.5 6.5 17.5 8 18L15 20.5H23.5C24.8807 20.5 26 21.6193 26 23C26 24.3807 24.8807 25.5 23.5 25.5H13.5L6.5 23.2C5.6 22.9 5 22 5 21V20Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      ),
+    },
+  ];
+
+  const safeguards = [
+    {
+      label: isBn ? "সুরক্ষা ০১" : "Safeguard 01",
+      title: isBn ? "মিথ্যা অনুমোদনের নিশ্চয়তা নয়" : "No False Approval Guarantees",
+      desc: isBn
+        ? "আমরা তথ্য ও ফাইল প্রস্তুতিতে সহায়তা করি, তবে ঋণ অনুমোদনের চূড়ান্ত সিদ্ধান্ত সম্পূর্ণভাবে সংশ্লিষ্ট ব্যাংকের ওপর নির্ভর করে।"
+        : "We assist with information and file preparation, but loan approval decisions rest strictly with the respective bank.",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z"
+            fill="#003C92"
+          />
+          <circle cx="12" cy="12" r="4.5" fill="#F0DB3F" />
+          <path
+            d="M10.2 12L11.5 13.3L14.2 10.6"
+            stroke="#08213E"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+    {
+      label: isBn ? "সুরক্ষা ০২" : "Safeguard 02",
+      title: isBn ? "অনুমোদনের জন্য কোনো ব্যক্তিগত ফি নয়" : "Zero Personal Fees for Approval",
+      desc: isBn
+        ? "ঋণ অনুমোদন করিয়ে দেওয়ার নামে আরএমকেএস-এর কোনো কর্মকর্তার ব্যক্তিগত অর্থ গ্রহণ করার অনুমতি নেই।"
+        : "No RMKS officer is permitted to accept personal money in the name of securing loan approval.",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="#003C92" />
+          <circle cx="12" cy="12" r="5" fill="#F0DB3F" />
+          <path d="M6.5 6.5L17.5 17.5" stroke="#08213E" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      label: isBn ? "সুরক্ষা ০৩" : "Safeguard 03",
+      title: isBn ? "নথিপত্রের কঠোর গোপনীয়তা" : "Strict Document Confidentiality",
+      desc: isBn
+        ? "আপনার এনআইডি, ব্যাংক স্টেটমেন্ট এবং আর্থিক নথিপত্র সম্পূর্ণ গোপনীয়তা ও যত্নের সাথে সংরক্ষণ করা হয়।"
+        : "Your NID, bank statements, and financial records are handled with complete privacy and care.",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10"
+            stroke="#003C92"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <rect x="5" y="10" width="14" height="10.5" rx="2.5" fill="#003C92" />
+          <circle cx="12" cy="15" r="2.2" fill="#F0DB3F" />
+        </svg>
+      ),
+    },
+    {
+      label: isBn ? "সুরক্ষা ০৪" : "Safeguard 04",
+      title: isBn ? "শুধুমাত্র সঠিক ও বৈধ তথ্য" : "Authentic Information Only",
+      desc: isBn
+        ? "আমরা কখনোই জাল নথিপত্র বা অসত্য তথ্য সমর্থন করি না, এবং ব্যাংকিং আইনের সম্পূর্ণ পরিপালন নিশ্চিত করি।"
+        : "We never support forged documents or inaccurate disclosures, ensuring full compliance with banking laws.",
+      icon: (
+        <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" rx="2" fill="#003C92" />
+          <rect x="8" y="7.5" width="8" height="2" rx="1" fill="#FFFFFF" />
+          <rect x="8" y="11.5" width="5" height="2" rx="1" fill="#FFFFFF" />
+          <circle cx="16.5" cy="16.5" r="4" fill="#F0DB3F" />
+          <path
+            d="M15 16.5L16.1 17.6L18.2 15.5"
+            stroke="#08213E"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+  ];
+
+  const inquiryCategories = isBn
+    ? [
+        "ব্যক্তিগত ও রিটেইল",
+        "হোম ও প্রপার্টি",
+        "যানবাহন অর্থায়ন",
+        "এসএমই ও ব্যবসা",
+        "কৃষি ও গ্রামীণ",
+        "প্রবাসী ও বিশেষ",
+        "অন্যান্য ব্যাংকিং সেবা",
+      ]
+    : [
+        "Personal & Retail",
+        "Home & Property",
+        "Vehicle Finance",
+        "SME & Business",
+        "Agriculture & Rural",
+        "Expatriate & Special",
+        "Other Banking Services",
+      ];
 
   return (
     <>
       <Header settings={settings} navigation={navigation} />
 
       <div className="finance-shell flex-1 flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
-<main className="flex-1">
-      {/* Hero Section: Staggered 4-Photo Bento Mosaic */}
-      <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-section-sm lg:py-section-lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            {/* Left 5 Columns: Crisp Editorial Column + Trust Strip */}
-            <div className="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
-              {/* COMPONENT: badge-status */}
-              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
-                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M3 10L12 4L21 10H3Z" fill="#003C92"></path>
-                  <rect x="5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F"></rect>
-                  <rect x="10.75" y="12" width="2.5" height="6" rx="0.5" fill="#003C92"></rect>
-                  <rect x="16.5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F"></rect>
-                  <rect x="3" y="19" width="18" height="2" rx="1" fill="#003C92"></rect>
-                </svg>
-                <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider">All Bank Support Service</span>
-              </span>
+        <main className="flex-1">
+          {/* Hero Section: Staggered 4-Photo Bento Mosaic */}
+          <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
+            <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-section-lg">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
+                {/* Left 5 Columns: Crisp Editorial Column + Trust Strip */}
+                <div className="lg:col-span-5 flex flex-col items-start gap-5 sm:gap-gutter-lg">
+                  <span
+                    data-component-id="badge-status"
+                    data-component-type="badge"
+                    data-component-variant="status"
+                    role="status"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant"
+                  >
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3 10L12 4L21 10H3Z" fill="#003C92" />
+                      <rect x="5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F" />
+                      <rect x="10.75" y="12" width="2.5" height="6" rx="0.5" fill="#003C92" />
+                      <rect x="16.5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F" />
+                      <rect x="3" y="19" width="18" height="2" rx="1" fill="#003C92" />
+                    </svg>
+                    <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider">
+                      {isBn ? "সকল ব্যাংক সহায়তা সেবা" : "All Bank Support Service"}
+                    </span>
+                  </span>
 
-              <div className="flex flex-col gap-gutter-sm">
-                <h1 data-design-text-token="display-lg" className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                  Banking &amp; Loan Support Services
-                </h1>
-                <p data-design-text-token="body-lg" className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                  Clear guidance on bank loans and financial services for individuals, salaried employees, entrepreneurs, farmers, and expatriates — from eligibility checks to document preparation.
-                </p>
-              </div>
+                  <div className="flex flex-col gap-gutter-sm">
+                    <h1
+                      data-design-text-token="display-lg"
+                      className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance"
+                    >
+                      {isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                    </h1>
+                    <p
+                      data-design-text-token="body-lg"
+                      className="font-body text-body-lg text-light-on-surface-variant text-pretty"
+                    >
+                      {isBn
+                        ? "ব্যক্তিগত আবেদনকারী, চাকরিজীবী, উদ্যোক্তা, কৃষক এবং প্রবাসীদের জন্য ব্যাংক ঋণ ও আর্থিক সেবার স্পষ্ট নির্দেশনা — যোগ্যতা যাচাই থেকে শুরু করে কাগজপত্র প্রস্তুতি পর্যন্ত।"
+                        : "Clear guidance on bank loans and financial services for individuals, salaried employees, entrepreneurs, farmers, and expatriates — from eligibility checks to document preparation."}
+                    </p>
+                  </div>
 
-              {/* Compact Vertical Value Stack */}
-              <ul className="flex flex-col gap-2.5 w-full" aria-label="Core service pillars">
-                <li className="flex items-center gap-3 text-light-on-surface">
-                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
-                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Right Loan Matching</span>
-                </li>
-                <li className="flex items-center gap-3 text-light-on-surface">
-                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
-                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Document Preparation</span>
-                </li>
-                <li className="flex items-center gap-3 text-light-on-surface">
-                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" fill="#146C43"></circle>
-                    <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Transparent Bank Coordination</span>
-                </li>
-              </ul>
-
-              {/* Primary & Secondary Actions */}
-              <div className="flex flex-wrap items-center gap-gutter-sm pt-1">
-                {/* COMPONENT: button-primary */}
-                <a href="#contact-desk" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg" className="font-label text-label-lg">Contact Banking Desk</span>
-                  <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-
-                {/* COMPONENT: button-with-icon */}
-                <a href="tel:01704188000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
-                  <Phone className="w-[18px] h-[18px] text-light-primary" aria-hidden="true" />
-                  <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">01704188000</span>
-                </a>
-              </div>
-
-              {/* Grounded Institutional Trust Strip */}
-              <div className="w-full pt-4 border-t border-light-outline-variant grid grid-cols-3 gap-3">
-                <div className="flex flex-col gap-0.5">
-                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy tabular-nums">7+</span>
-                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Loan Categories</span>
-                </div>
-                <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
-                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy">All Banks</span>
-                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Guidance Desk</span>
-                </div>
-                <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
-                  <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-navy">Zero Fees</span>
-                  <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">For Approval</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right 7 Columns: Staggered 4-Photo Bento Mosaic */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
-              {/* Sub-column 1 (Tall Top + Medium Bottom) */}
-              <div className="flex flex-col gap-gutter-md">
-                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
-                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-1.png`} alt="Women microfinance and savings passbook support through RMKS" className="w-full h-full object-cover object-top" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">01 · Microfinance</span>
-                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Women Savings Support</span>
-                  </figcaption>
-                </figure>
-
-                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/microfinance-sme-forum.jpg`} alt="Small textile and retail entrepreneur supported by SME banking guidance" className="w-full h-full object-cover object-top" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">03 · SME &amp; Retail</span>
-                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Enterprise Financing</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              {/* Sub-column 2 (Staggered Downward: Medium Top + Tall Bottom) */}
-              <div className="flex flex-col gap-gutter-md lg:mt-8">
-                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-2.png`} alt="RMKS field banking officer coordinating transparent group loan disbursement" className="w-full h-full object-cover object-top" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">02 · Field Desk</span>
-                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Group Loan Guidance</span>
-                  </figcaption>
-                </figure>
-
-                <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-64 relative">
-                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/bank-loan-advisory.jpg`} alt="Authorized bank officer consulting with enterprise applicants" className="w-full h-full object-cover object-top" />
-                  <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">04 · Bank Desk</span>
-                    <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">Authorized Consultation</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: How It Works (4-Step Loan Guidance) */}
-      <section id="how-it-works" className="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant">
-        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-light-primary">How It Works</span>
-            <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              Simple 4-Step Loan Guidance
-            </h2>
-            <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              We simplify the bank application journey so you know what fits your needs before visiting a branch.
-            </p>
-          </div>
-
-          {/* Stepped Tonal Progression Stack */}
-          <div className="flex flex-col items-start">
-            {/* Step 01: Full Width (Crisp White) */}
-            <article className="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-lg py-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="w-14 h-14 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="6" y="4" width="20" height="24" rx="3" fill="#003C92"></rect>
-                    <rect x="11" y="2" width="10" height="4" rx="2" fill="#F0DB3F"></rect>
-                    <rect x="10" y="11" width="12" height="2.2" rx="1.1" fill="#FFFFFF"></rect>
-                    <rect x="10" y="16" width="8" height="2.2" rx="1.1" fill="#FFFFFF"></rect>
-                    <circle cx="22" cy="22" r="5" fill="#F0DB3F"></circle>
-                    <path d="M20 22L21.4 23.4L24.2 20.6" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums">Step 01</span>
-                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-surface">Assess Your Need</h3>
-                </div>
-              </div>
-              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant md:text-right max-w-md text-pretty">
-                Share your loan purpose, income profile, and repayment capacity with our banking desk.
-              </p>
-            </article>
-
-            {/* Step 02: Stepped Inward (Soft Trust Blue) */}
-            <article className="w-full lg:w-11/12 bg-light-primary-soft border border-light-outline-variant rounded-lg px-gutter-lg py-5 shadow-sm -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-20">
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
-                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M16 4L4 10.5V13H28V10.5L16 4Z" fill="#003C92"></path>
-                    <circle cx="16" cy="9" r="1.8" fill="#F0DB3F"></circle>
-                    <rect x="7" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
-                    <rect x="14.5" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
-                    <rect x="22" y="14.5" width="3" height="9.5" rx="0.8" fill="#0D52BD"></rect>
-                    <rect x="4" y="25" width="24" height="3" rx="1.2" fill="#003C92"></rect>
-                    <rect x="6" y="25" width="20" height="1" fill="#F0DB3F"></rect>
-                  </svg>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-light-primary tabular-nums">Step 02</span>
-                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-primary-soft">Match the Right Bank</h3>
-                </div>
-              </div>
-              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-primary-soft md:text-right max-w-md text-pretty">
-                We help you understand suitable loan products across different banks based on your eligibility.
-              </p>
-            </article>
-
-            {/* Step 03: Stepped Inward (Trust Blue) */}
-            <article className="w-full lg:w-10/12 bg-light-primary text-light-on-primary rounded-lg px-gutter-lg py-5 shadow-md -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-30">
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="w-14 h-14 rounded-lg bg-light-primary-container flex items-center justify-center shrink-0">
-                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M4 8C4 6.34315 5.34315 5 7 5H13L15.5 8H25C26.6569 8 28 9.34315 28 11V24C28 25.6569 26.6569 27 25 27H7C5.34315 27 4 25.6569 4 24V8Z" fill="#FFFFFF"></path>
-                    <rect x="9" y="13" width="14" height="2.2" rx="1.1" fill="#003C92"></rect>
-                    <rect x="9" y="17.5" width="9" height="2.2" rx="1.1" fill="#003C92"></rect>
-                    <circle cx="22.5" cy="21.5" r="4.5" fill="#F0DB3F"></circle>
-                    <path d="M20.8 21.5L22 22.7L24.5 20.2" stroke="#08213E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"></path>
-                  </svg>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums">Step 03</span>
-                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-light-on-primary">Prepare Your File</h3>
-                </div>
-              </div>
-              <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-primary md:text-right max-w-md text-pretty">
-                Organize NID, income proof, bank statements, and property or business papers accurately.
-              </p>
-            </article>
-
-            {/* Step 04: Stepped Inward (Sovereign Navy) */}
-            <article className="w-full lg:w-9/12 bg-navy text-on-navy rounded-lg px-gutter-lg py-5 shadow-lg -mt-1 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-40">
-              <div className="flex items-center gap-4 shrink-0">
-                <div className="w-14 h-14 rounded-lg bg-navy-deep border border-light-outline flex items-center justify-center shrink-0">
-                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <circle cx="16" cy="11" r="6" fill="#F0DB3F"></circle>
-                    <path d="M13.5 11L15.2 12.7L18.8 9.1" stroke="#08213E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
-                    <path d="M5 20C5 18.5 6.5 17.5 8 18L15 20.5H23.5C24.8807 20.5 26 21.6193 26 23C26 24.3807 24.8807 25.5 23.5 25.5H13.5L6.5 23.2C5.6 22.9 5 22 5 21V20Z" fill="#FFFFFF"></path>
-                  </svg>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm uppercase tracking-wider text-gold tabular-nums">Step 04</span>
-                  <h3 data-design-text-token="headline-sm" className="font-title text-headline-sm text-on-navy">Coordinate &amp; Follow Up</h3>
-                </div>
-              </div>
-              <p data-design-text-token="body-md" className="font-body text-body-md text-navy-muted md:text-right max-w-md text-pretty">
-                With your consent, we coordinate with authorized bank officers and follow up on your file.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Loan & Banking Directory */}
-      <section id="loan-directory" className="bg-light-surface-container-lowest py-section-sm lg:py-section-lg border-b border-light-outline-variant">
-        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider text-light-primary">Loan &amp; Banking Directory</span>
-            <h2 data-design-text-token="headline-lg" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              Explore Banking &amp; Loan Categories
-            </h2>
-            <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Select a category below to view available loan types in a clear, organized format.
-            </p>
-          </div>
-
-          {/* COMPONENT: tabs-horizontal */}
-          <div id="directory-tabs" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" className="flex flex-col gap-gutter-lg">
-            <div role="tablist" aria-label="Banking and loan categories" className="flex flex-wrap items-center gap-2">
-              <button type="button" role="tab" id="dir-tab-personal" aria-selected={activeDirTab === "personal"} aria-controls="dir-panel-personal" tabIndex={activeDirTab === "personal" ? 0 : -1} onClick={() => setActiveDirTab("personal")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "personal" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Personal &amp; Retail</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-home" aria-selected={activeDirTab === "home"} aria-controls="dir-panel-home" tabIndex={activeDirTab === "home" ? 0 : -1} onClick={() => setActiveDirTab("home")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "home" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Home &amp; Property</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-vehicle" aria-selected={activeDirTab === "vehicle"} aria-controls="dir-panel-vehicle" tabIndex={activeDirTab === "vehicle" ? 0 : -1} onClick={() => setActiveDirTab("vehicle")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "vehicle" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Vehicle Finance</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-sme" aria-selected={activeDirTab === "sme"} aria-controls="dir-panel-sme" tabIndex={activeDirTab === "sme" ? 0 : -1} onClick={() => setActiveDirTab("sme")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "sme" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">SME &amp; Business</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-agri" aria-selected={activeDirTab === "agri"} aria-controls="dir-panel-agri" tabIndex={activeDirTab === "agri" ? 0 : -1} onClick={() => setActiveDirTab("agri")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "agri" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Agriculture &amp; Rural</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-expatriate" aria-selected={activeDirTab === "expatriate"} aria-controls="dir-panel-expatriate" tabIndex={activeDirTab === "expatriate" ? 0 : -1} onClick={() => setActiveDirTab("expatriate")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "expatriate" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Expatriate &amp; Special</span>
-              </button>
-              <button type="button" role="tab" id="dir-tab-other" aria-selected={activeDirTab === "other"} aria-controls="dir-panel-other" tabIndex={activeDirTab === "other" ? 0 : -1} onClick={() => setActiveDirTab("other")} className={`dir-tab px-4 py-2.5 rounded-full border transition-colors duration-state-change ease-state-change cursor-pointer ${activeDirTab === "other" ? "bg-light-primary text-light-on-primary border-light-primary" : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"}`}>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">Other Banking Services</span>
-              </button>
-            </div>
-
-            {/* Panel: Personal & Retail (Default Active) */}
-            <div role="tabpanel" id="dir-panel-personal" aria-labelledby="dir-tab-personal" tabIndex={0} hidden={activeDirTab !== "personal"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
-                <div className="flex flex-col gap-1">
-                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Personal &amp; Retail</h3>
-                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">
-                    Everyday financing solutions for salaried professionals, individuals, and deposit holders.
-                  </p>
-                </div>
-                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">8 Services</span>
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="7.5" r="3.5" fill="#003C92"></circle>
-                        <path d="M5 19.5C5 15.9 8.1 13.5 12 13.5C15.9 13.5 19 15.9 19 19.5" fill="#003C92"></path>
-                        <circle cx="18" cy="17.5" r="3.5" fill="#F0DB3F"></circle>
+                  {/* Compact Vertical Value Stack */}
+                  <ul
+                    className="flex flex-col gap-2.5 w-full"
+                    aria-label={isBn ? "মূল সেবার স্তম্ভসমূহ" : "Core service pillars"}
+                  >
+                    <li className="flex items-center gap-3 text-light-on-surface">
+                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#146C43" />
+                        <path
+                          d="M8 12.5L10.8 15.2L16.5 9.5"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
                       </svg>
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                        {isBn ? "সঠিক লোন নির্বাচন ও সমন্বয়" : "Right Loan Matching"}
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-3 text-light-on-surface">
+                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#146C43" />
+                        <path
+                          d="M8 12.5L10.8 15.2L16.5 9.5"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                        {isBn ? "নথিপত্র ও ফাইল প্রস্তুতি" : "Document Preparation"}
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-3 text-light-on-surface">
+                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#146C43" />
+                        <path
+                          d="M8 12.5L10.8 15.2L16.5 9.5"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                        {isBn ? "স্বচ্ছ ব্যাংক সমন্বয়" : "Transparent Bank Coordination"}
+                      </span>
+                    </li>
+                  </ul>
+
+                  {/* Primary & Secondary Actions */}
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-gutter-sm pt-1 w-full sm:w-auto">
+                    <a
+                      href="#contact-desk"
+                      data-component-id="button-primary"
+                      data-component-type="button"
+                      data-component-variant="primary"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+                    >
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                        {isBn ? "ব্যাংকিং ডেস্কে যোগাযোগ করুন" : "Contact Banking Desk"}
+                      </span>
+                      <ArrowRight className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+                    </a>
+
+                    <a
+                      href="tel:01704188000"
+                      data-component-id="button-with-icon"
+                      data-component-type="button"
+                      data-component-variant="with-icon"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
+                    >
+                      <Phone className="w-[18px] h-[18px] text-light-primary shrink-0" aria-hidden="true" />
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">
+                        {isBn ? "০১৭০৪১৮৮০০০" : "01704188000"}
+                      </span>
+                    </a>
+                  </div>
+
+                  {/* Grounded Institutional Trust Strip */}
+                  <div className="w-full pt-4 border-t border-light-outline-variant grid grid-cols-3 gap-2 sm:gap-3">
+                    <div className="flex flex-col gap-0.5">
+                      <span data-design-text-token="headline-sm" className="font-headline text-base sm:text-headline-sm text-navy tabular-nums">
+                        {isBn ? "৭+" : "7+"}
+                      </span>
+                      <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                        {isBn ? "লোনের ধরন" : "Loan Categories"}
+                      </span>
                     </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Personal Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Unsecured financing for urgent personal or family needs.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="3" y="6" width="18" height="13" rx="2" fill="#003C92"></rect>
-                        <rect x="3" y="9" width="18" height="3" fill="#F0DB3F"></rect>
-                        <rect x="6" y="14.5" width="6" height="2" rx="1" fill="#FFFFFF"></rect>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Salary Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Tailored loan facility for regular salaried employees.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="8" y="4" width="8" height="3" rx="1" fill="#F0DB3F"></rect>
-                        <rect x="3" y="7" width="18" height="13" rx="2" fill="#003C92"></rect>
-                        <rect x="10" y="11" width="4" height="3" rx="0.8" fill="#F0DB3F"></rect>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">03</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Professional Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Dedicated credit support for doctors, engineers, and professionals.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="4" y="4" width="16" height="16" rx="4" fill="#003C92"></rect>
-                        <rect x="10.5" y="7" width="3" height="10" rx="1" fill="#F0DB3F"></rect>
-                        <rect x="7" y="10.5" width="10" height="3" rx="1" fill="#F0DB3F"></rect>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">04</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Medical Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financial assistance for planned or emergency healthcare expenses.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M12 4L2 9L12 14L22 9L12 4Z" fill="#003C92"></path>
-                        <path d="M6 11.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11.5L12 14.5L6 11.5Z" fill="#0D52BD"></path>
-                        <rect x="20" y="9.5" width="2" height="6" rx="1" fill="#F0DB3F"></rect>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">05</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Education Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Support for higher studies, tuition, and academic expenses.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M6 8H18L19.5 20H4.5L6 8Z" fill="#003C92"></path>
-                        <path d="M9 8V6.5C9 4.8 10.3 3.5 12 3.5C13.7 3.5 15 4.8 15 6.5V8" stroke="#F0DB3F" strokeWidth="2" strokeLinecap="round"></path>
-                        <circle cx="12" cy="14" r="2.2" fill="#F0DB3F"></circle>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">06</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Consumer Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financing for household appliances and essential consumer goods.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="4" y="4" width="16" height="16" rx="3" fill="#003C92"></rect>
-                        <circle cx="12" cy="12" r="4.5" fill="#F0DB3F"></circle>
-                        <circle cx="12" cy="12" r="1.8" fill="#08213E"></circle>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">07</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Loan Against FDR</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Quick liquidity backed by your Fixed Deposit Receipt.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <ellipse cx="12" cy="7" rx="7" ry="3" fill="#F0DB3F"></ellipse>
-                        <path d="M5 10.5C5 12.2 8.1 13.5 12 13.5C15.9 13.5 19 12.2 19 10.5V14.5C19 16.2 15.9 17.5 12 17.5C8.1 17.5 5 16.2 5 14.5V10.5Z" fill="#003C92"></path>
-                        <path d="M5 15.5C5 17.2 8.1 18.5 12 18.5C15.9 18.5 19 17.2 19 15.5V18.5C19 20.2 15.9 21.5 12 21.5C8.1 21.5 5 20.2 5 18.5V15.5Z" fill="#0D52BD"></path>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">08</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Loan Against DPS</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Borrow against your active Deposit Pension Scheme savings.</p>
-                  </div>
-                </article>
-              </div>
-
-              <div className="flex items-start gap-2.5 bg-light-surface-container-low border border-light-outline-variant rounded p-4">
-                <Info className="w-[18px] h-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-                  Note: All loan products are not available at every bank. Final eligibility, interest/profit rates, loan limits, and terms are determined by each bank&#39;s own policy.
-                </p>
-              </div>
-            </div>
-
-            {/* Panel: Home & Property */}
-            <div role="tabpanel" id="dir-panel-home" aria-labelledby="dir-tab-home" tabIndex={0} hidden={activeDirTab !== "home"} className="dir-panel bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
-                <div className="flex flex-col gap-1">
-                  <h3 data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">Home &amp; Property</h3>
-                  <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">Long-term housing and real estate financing guidance across partner banks.</p>
-                </div>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant">
-                  <span data-design-text-token="label-sm" className="font-mono text-label-sm">4 Services</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="4" y="4" width="10" height="16" rx="1.5" fill="#003C92"></rect>
-                        <rect x="14" y="9" width="6" height="11" rx="1" fill="#0D52BD"></rect>
-                        <rect x="7" y="7" width="4" height="2.5" rx="0.5" fill="#F0DB3F"></rect>
-                        <rect x="7" y="11.5" width="4" height="2.5" rx="0.5" fill="#FFFFFF"></rect>
-                      </svg>
-                    </div>
-                    <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">01</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">Apartment Purchase Loan</h4>
-                    <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">Financing for ready or under-construction residential flats.</p>
-                  </div>
-                </article>
-                <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary rounded-r-md p-5 flex flex-col gap-3.5 hover:bg-light-primary-soft transition-colors duration-state-change shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-12 h-12 rounded-lg bg-light-primary-soft border border-light-outline-variant flex items-center justify-center shrink-0">
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M12 3L3 10.5H5.5V20H18.5V10.5H21L12 3Z" fill="#003C92"></path>
-                        <rect x="10" y="13" width="4" height="7" rx="0.8" fill="#F0DB3F"></rect>
-                      </svg>
+                    <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-2 sm:pl-3">
+                      <span data-design-text-token="headline-sm" className="font-headline text-base sm:text-headline-sm text-navy">
+                        {isBn ? "সকল ব্যাংক" : "All Banks"}
+                      </span>
+                      <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+                        {isBn ? "পরামর্শ ডেস্ক" : "Guidance Desk"}
+                      </span>
                     </div>
                     <span data-design-text-token="label-sm" className="font-mono text-label-sm text-light-outline tabular-nums">02</span>
                   </div>
