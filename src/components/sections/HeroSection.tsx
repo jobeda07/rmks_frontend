@@ -110,7 +110,7 @@ export function HeroSection({}: HeroSectionProps) {
     if (isPaused) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % totalSlides);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(timer);
   }, [isPaused, totalSlides]);
 
