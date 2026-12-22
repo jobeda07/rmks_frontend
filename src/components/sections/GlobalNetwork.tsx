@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { MapPin, Radio } from "lucide-react";
+import { Radio } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ASIA_JAPAN_DOTS_PATH,
@@ -269,9 +269,17 @@ export function GlobalNetwork() {
             {/* Left: Bangladesh 8 Divisions */}
             <div className="lg:col-span-4 min-w-0 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between bg-white/[0.02]">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
-                  <MapPin className="w-3.5 h-3.5 text-[#d5a52e] shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-white">
+                  <span
+                    className="inline-flex items-center justify-center w-5 h-3.5 rounded-[3px] bg-[#006A4E] border border-white/25 shadow-xs shrink-0"
+                    aria-hidden="true"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F42A41] -ml-0.5" />
+                  </span>
                   {isBn ? "বাংলাদেশ (৮টি বিভাগ)" : "Bangladesh (8 Divisions)"}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-blue-200/90 bg-blue-500/15 border border-blue-300/20 px-2 py-0.5 rounded-full">
+                  {isBn ? "৬৪ জেলা" : "64 Districts"}
                 </span>
               </div>
 
@@ -299,16 +307,24 @@ export function GlobalNetwork() {
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
+                  <radialGradient id="bd-sun-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#f42a41" stopOpacity="0.22" />
+                    <stop offset="60%" stopColor="#d5a52e" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#001d54" stopOpacity="0" />
+                  </radialGradient>
                 </defs>
 
-                {/* Natural Earth 50m Bangladesh dotted outline */}
+                {/* Subtle Bangladesh sun glow centered on Dhaka */}
+                <circle cx={133.2} cy={151.9} r={70} fill="url(#bd-sun-glow)" />
+
+                {/* Natural Earth 50m Bangladesh dotted outline in rich emerald */}
                 <path
                   d={BANGLADESH_DOTS_PATH}
                   fill="none"
-                  stroke="#93c5fd"
-                  strokeWidth="2.8"
+                  stroke="#34d399"
+                  strokeWidth="2.9"
                   strokeLinecap="round"
-                  opacity="0.35"
+                  opacity="0.6"
                 />
 
                 {/* Division-to-Dhaka curved routes & animated signals */}
@@ -334,7 +350,7 @@ export function GlobalNetwork() {
                           fill="none"
                           stroke="#60a5fa"
                           strokeWidth={isHighlighted ? 1.5 : 1.1}
-                          strokeOpacity={isHighlighted ? 0.45 : 0.22}
+                          strokeOpacity={isHighlighted ? 0.5 : 0.25}
                         />
                         <path
                           d={d}
@@ -367,7 +383,7 @@ export function GlobalNetwork() {
                     return (
                       <g
                         key={div.id}
-                        className="cursor-pointer"
+                        className="cursor-pointer focus:outline-none"
                         onMouseEnter={() => setActiveId(div.id)}
                         onFocus={() => setActiveId(div.id)}
                         onClick={() => setActiveId(div.id)}
