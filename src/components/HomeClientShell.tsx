@@ -11,7 +11,6 @@ import { SuccessStoriesSection } from "@/components/sections/SuccessStoriesSecti
 import { ImpactSection } from "@/components/sections/ImpactSection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GlobalNetwork } from "@/components/sections/GlobalNetwork";
-import { CtaContactSection } from "@/components/sections/CtaContactSection";
 import { useLanguage } from "@/context/LanguageContext";
 import type { HomePageData } from "@/types/rmks";
 
@@ -37,7 +36,6 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
         <NewsSection articles={data.news} />
         <ImpactSection metrics={data.impact} />
         <GlobalNetwork />
-        <CtaContactSection />
       </main>
       <Footer settings={data.settings} />
     </>
