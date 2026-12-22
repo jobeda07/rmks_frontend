@@ -214,8 +214,8 @@ export function HeroSection({}: HeroSectionProps) {
         <ChevronRight className="w-5 h-5" aria-hidden="true" />
       </button>
 
-      {/* Slide Content (padded away from left/right arrows) */}
-      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-14 sm:px-16 md:px-20 py-12 md:py-20 w-full">
+      {/* Slide Content (padded away from left/right arrows & bottom overlap) */}
+      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-14 sm:px-16 md:px-20 pt-12 pb-20 md:pt-20 md:pb-28 w-full">
         <div className="max-w-xl flex flex-col gap-2.5 md:gap-4">
           <div className="flex items-center gap-2">
             <span
@@ -249,7 +249,7 @@ export function HeroSection({}: HeroSectionProps) {
       </div>
 
       {/* Bottom Center Dots */}
-      <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-20 flex justify-center">
+      <div className="absolute bottom-14 md:bottom-24 left-0 right-0 z-20 flex justify-center">
         <div
           className="flex items-center gap-2"
           role="tablist"
