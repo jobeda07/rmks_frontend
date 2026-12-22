@@ -33,9 +33,9 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
         <AboutSection data={data.about} />
         <PartnersSection partners={data.partners} />
         <ProjectsSection projects={data.projects} />
-        <WhyRmksSection items={data.whyRmks} />
-        <ImpactSection metrics={data.impact} />
+        <SuccessStoriesSection />
         <NewsSection articles={data.news} />
+        <ImpactSection metrics={data.impact} />
         <GlobalNetwork />
         <CtaContactSection />
       </main>
