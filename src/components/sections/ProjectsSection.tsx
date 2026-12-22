@@ -100,40 +100,89 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     src={youthProject.image.src}
                     alt={youthProject.image.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 22vw"
                     className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
 
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-3.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                    {eyebrowTag}
-                  </span>
-
-                  <h3 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text leading-snug">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm sm:text-base text-body-text leading-relaxed max-w-xl">
-                    {project.description}
-                  </p>
-
-                  <div className="pt-1">
-                    <Link
-                      href="/our-project-and-service"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-brand hover:text-deep-brand transition-colors"
-                    >
-                      <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
-                      <ArrowRight
-                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-primary-brand">
+                      <GraduationCap
+                        className="w-4 h-4 shrink-0"
                         aria-hidden="true"
                       />
-                    </Link>
+                      <span className="text-[11px] font-bold uppercase tracking-wider">
+                        {isBn
+                          ? "যুব উন্নয়ন ও কর্মসংস্থান"
+                          : "YOUTH & EMPLOYMENT"}
+                      </span>
+                    </div>
+
+                    <h3 className="font-headline text-lg sm:text-xl font-bold text-heading-text leading-snug mt-1.5">
+                      {youthProject.title}
+                    </h3>
+
+                    <p className="text-sm text-body-text leading-relaxed mt-1.5">
+                      {youthProject.description}
+                    </p>
+                  </div>
+
+                  <div className="text-xs font-bold text-emerald-700">
+                    {isBn
+                      ? "দক্ষতা প্রশিক্ষণ ও কর্মসংস্থান সহায়তা"
+                      : "Skill Training & Job Placement"}
                   </div>
                 </div>
-              </article>
-            );
-          })}
+              </Link>
+            )}
+
+            {/* Right Bottom: Microfinance & Savings Activities */}
+            {microfinanceProject && (
+              <Link
+                href="/our-project-and-service"
+                className="group flex-1 bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-md hover:border-primary-brand/50 transition-all duration-300 grid grid-cols-1 sm:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-brand"
+              >
+                <div className="sm:col-span-5 relative h-52 sm:h-auto sm:min-h-[210px] overflow-hidden bg-surface-subtle">
+                  <Image
+                    src={microfinanceProject.image.src}
+                    alt={microfinanceProject.image.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 22vw"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-primary-brand">
+                      <Wallet
+                        className="w-4 h-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[11px] font-bold uppercase tracking-wider">
+                        {isBn ? "ক্ষুদ্রঋণ ও সঞ্চয়" : "FINANCE & SAVINGS"}
+                      </span>
+                    </div>
+
+                    <h3 className="font-headline text-lg sm:text-xl font-bold text-heading-text leading-snug mt-1.5">
+                      {microfinanceProject.title}
+                    </h3>
+
+                    <p className="text-sm text-body-text leading-relaxed mt-1.5">
+                      {microfinanceProject.description}
+                    </p>
+                  </div>
+
+                  <div className="text-xs font-bold text-heading-text">
+                    {isBn
+                      ? "কমিউনিটি সঞ্চয় ও ক্ষুদ্রঋণ কার্যক্রম"
+                      : "Community Micro-Credit & Savings"}
+                  </div>
+                </div>
+              </Link>
+            )}
+          </div>
         </div>
 
         {/* View All Button */}
