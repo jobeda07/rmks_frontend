@@ -196,65 +196,119 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
               </div>
             </div>
 
-          {/* Right: Stacked Horizontal Cards */}
-          {secondaryArticles.length > 0 && (
-            <div className="lg:col-span-6 flex flex-col gap-6">
-              {secondaryArticles.map((article) => (
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {newsItems.map((article) => (
                 <article
                   key={article.id}
-                  className="group bg-white border border-outline-variant rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch gap-5 flex-1 transition-shadow duration-200 hover:shadow-md"
+                  className="bg-white border border-outline-variant rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
                 >
-                  <div className="relative w-full sm:w-44 md:w-48 h-48 sm:h-auto sm:min-h-[170px] rounded-xl overflow-hidden bg-surface-subtle shrink-0">
+                  <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-surface-container">
                     <Image
                       src={article.image.src}
                       alt={article.image.alt}
                       fill
-                      sizes="(max-width: 640px) 100vw, 192px"
-                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
                     />
                   </div>
 
-                  <div className="flex flex-col justify-between gap-2.5 flex-1 py-0.5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                          article.categoryTone === "gold"
-                            ? "bg-light-gold text-on-light-gold"
-                            : "bg-primary-container text-on-primary-container"
-                        }`}
-                      >
-                        {article.category}
-                      </span>
-                      <span className="text-xs sm:text-sm font-medium text-body-text">
-                        {article.publishedAt}
-                      </span>
-                    </div>
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                    <span className="text-[11px] font-bold tracking-wider uppercase text-primary-brand">
+                      {article.publishedAt} &bull; {article.category}
+                    </span>
 
-                    <h3 className="font-headline text-lg font-bold text-heading-text leading-snug">
+                    <h3 className="font-headline text-lg sm:text-xl font-bold text-deep-brand mt-1.5 leading-snug">
                       {article.title}
                     </h3>
 
-                    <p className="text-sm text-body-text leading-relaxed">
+                    <p className="text-xs sm:text-sm text-body-text mt-2.5 leading-relaxed flex-1">
                       {article.excerpt}
                     </p>
 
-                    <div className="pt-1 mt-auto">
-                      <a
-                        href={article.href}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-brand hover:text-deep-brand transition-colors"
-                      >
-                        <span>{isBn ? "আরও পড়ুন" : "Read More"}</span>
-                        <ArrowRight
-                          className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
+                    <Link
+                      href={article.href || "/news"}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary-brand hover:text-deep-brand transition-colors mt-4 w-fit group focus-visible:outline-2 focus-visible:outline-primary-brand rounded"
+                    >
+                      <span>{isBn ? "বিস্তারিত পড়ুন" : "Read Update"}</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </div>
                 </article>
               ))}
             </div>
-          )}
+          </div>
+
+          {/* Right Column on Desktop (First on Mobile): Notice Board & Disclosures */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col gap-5">
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-bold tracking-wider uppercase text-primary-brand">
+                {isBn ? "বিজ্ঞপ্তি ও নথি" : "OFFICIAL UPDATES"}
+              </span>
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="font-headline text-3xl sm:text-4xl font-bold text-deep-brand">
+                  {isBn ? "নোটিশ বোর্ড" : "Notice Board"}
+                </h2>
+                <Link
+                  href="/notices"
+                  className="text-xs sm:text-sm font-semibold text-primary-brand hover:text-deep-brand transition-colors whitespace-nowrap"
+                >
+                  {isBn ? "সব দেখুন →" : "View all →"}
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex-1 bg-white border border-outline-variant rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col">
+              {/* Card Header */}
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-outline-variant">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <FileText
+                    className="w-5 h-5 text-deep-brand shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-headline text-lg sm:text-xl font-bold text-deep-brand truncate">
+                    {isBn
+                      ? "নোটিশ বোর্ড ও প্রকাশনা"
+                      : "Notice Board & Disclosures"}
+                  </h3>
+                </div>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-light-gold text-on-light-gold text-xs font-bold shrink-0">
+                  {isBn ? "২০২৬" : "2026"}
+                </span>
+              </div>
+
+              {/* Notice Items */}
+              <ul className="flex-1 flex flex-col justify-between divide-y divide-outline-variant">
+                {notices.map((notice) => {
+                  const IconComponent =
+                    notice.action === "download" ? Download : ExternalLink;
+                  return (
+                    <li key={notice.id} className="py-3.5 first:pt-4 last:pb-1">
+                      <Link
+                        href={notice.href}
+                        className="group flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-lg"
+                      >
+                        <div className="flex flex-col gap-1 min-w-0">
+                          <span className="text-[11px] font-bold tracking-wider uppercase text-primary-brand">
+                            {notice.date} &bull; {notice.type}
+                          </span>
+                          <span className="font-headline text-sm sm:text-[15px] font-bold text-heading-text group-hover:text-primary-brand transition-colors leading-snug">
+                            {notice.title}
+                          </span>
+                        </div>
+                        <IconComponent
+                          className="w-4 h-4 text-primary-brand shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
