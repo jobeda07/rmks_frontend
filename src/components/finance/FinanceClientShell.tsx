@@ -1456,27 +1456,28 @@ export function FinanceClientShell({
           ref={dialogRef}
           id="inquiry-modal"
           aria-labelledby="inquiry-title"
-          className="fixed inset-0 z-50 bg-navy-deep/75 flex items-center justify-center p-4"
+          onClose={() => setIsInquiryOpen(false)}
+          onClick={(e) => {
+            if (e.target === dialogRef.current) setIsInquiryOpen(false);
+          }}
+          className="finance-dialog m-auto bg-transparent p-4 max-w-lg w-full open:flex items-center justify-center"
         >
-          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full p-5 sm:p-gutter-xl shadow-xl flex flex-col gap-gutter-md max-h-[90dvh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <span className="font-label text-label-md uppercase tracking-wider text-light-primary">
-                  RMKS Banking Desk
+                  {isBn ? "আরএমকেএস ব্যাংকিং ডেস্ক" : "RMKS Banking Desk"}
                 </span>
-                <h3
-                  id="inquiry-title"
-                  className="font-headline text-headline-md text-light-on-surface"
-                >
-                  Request Loan Guidance
+                <h3 id="inquiry-title" className="font-headline text-headline-md text-light-on-surface">
+                  {isBn ? "লোন পরামর্শের জন্য অনুরোধ করুন" : "Request Loan Guidance"}
                 </h3>
               </div>
               <button
                 id="close-inquiry-btn"
                 type="button"
-                aria-label="Close inquiry modal"
+                aria-label={isBn ? "অনুসন্ধান ফর্ম বন্ধ করুন" : "Close inquiry modal"}
                 onClick={() => setIsInquiryOpen(false)}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -1492,53 +1493,40 @@ export function FinanceClientShell({
               className="flex flex-col gap-gutter-md"
             >
               <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="inq-name"
-                  className="font-label text-label-lg text-light-on-surface"
-                >
-                  Full Name
+                <label htmlFor="inq-name" className="font-label text-label-lg text-light-on-surface">
+                  {isBn ? "পূর্ণ নাম" : "Full Name"}
                 </label>
                 <input
                   id="inq-name"
                   type="text"
                   required
-                  placeholder="Enter your full name"
+                  placeholder={isBn ? "আপনার পূর্ণ নাম লিখুন" : "Enter your full name"}
                   className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="inq-phone"
-                  className="font-label text-label-lg text-light-on-surface"
-                >
-                  Mobile Number
+                <label htmlFor="inq-phone" className="font-label text-label-lg text-light-on-surface">
+                  {isBn ? "মোবাইল নম্বর" : "Mobile Number"}
                 </label>
                 <input
                   id="inq-phone"
                   type="tel"
                   required
-                  placeholder="01XXXXXXXXX"
+                  placeholder={isBn ? "০১XXXXXXXXX" : "01XXXXXXXXX"}
                   className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="inq-category"
-                  className="font-label text-label-lg text-light-on-surface"
-                >
-                  Loan Category
+                <label htmlFor="inq-category" className="font-label text-label-lg text-light-on-surface">
+                  {isBn ? "লোনের ধরন" : "Loan Category"}
                 </label>
                 <select
                   id="inq-category"
                   className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-on-surface focus:border-light-primary focus:outline-none"
                 >
-                  <option>Personal &amp; Retail</option>
-                  <option>Home &amp; Property</option>
-                  <option>Vehicle Finance</option>
-                  <option>SME &amp; Business</option>
-                  <option>Agriculture &amp; Rural</option>
-                  <option>Expatriate &amp; Special</option>
-                  <option>Other Banking Services</option>
+                  {inquiryCategories.map((cat) => (
+                    <option key={cat}>{cat}</option>
+                  ))}
                 </select>
               </div>
               <button
@@ -1546,7 +1534,7 @@ export function FinanceClientShell({
                 className="w-full py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
               >
                 <span className="font-label text-label-lg">
-                  Send Inquiry to Banking Desk
+                  {isBn ? "ব্যাংকিং ডেস্কে অনুরোধ পাঠান" : "Send Inquiry to Banking Desk"}
                 </span>
               </button>
             </form>
@@ -1558,12 +1546,13 @@ export function FinanceClientShell({
             >
               <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
               <p className="font-body text-body-md">
-                Your inquiry has been noted. Our banking coordinator will reach
-                out shortly, or call 01704188000 directly.
+                {isBn
+                  ? "আপনার অনুরোধটি গ্রহণ করা হয়েছে। আমাদের ব্যাংকিং সমন্বয়কারী শীঘ্রই যোগাযোগ করবেন, অথবা সরাসরি ০১৭০৪১৮৮০০০ নম্বরে কল করুন।"
+                  : "Your inquiry has been noted. Our banking coordinator will reach out shortly, or call 01704188000 directly."}
               </p>
             </div>
           </div>
-        </div>
+        </dialog>
       </div>
 
       <Footer settings={settings} />
