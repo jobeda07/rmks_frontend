@@ -29,9 +29,9 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
       <Header settings={data.settings} navigation={data.navigation} />
       <main className="flex-1 w-full">
         <HeroSection data={data.hero} />
-        <PartnersSection partners={data.partners} />
+        <ServiceQuickTabsSection />
         <AboutSection data={data.about} />
-        <FocusAreasSection items={data.focusAreas} />
+        <PartnersSection partners={data.partners} />
         <ProjectsSection projects={data.projects} />
         <WhyRmksSection items={data.whyRmks} />
         <ImpactSection metrics={data.impact} />
