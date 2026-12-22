@@ -33,9 +33,16 @@ export function AboutSection({ data }: AboutSectionProps) {
               <h2 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text text-balance">
                 {data.title}
               </h2>
-              <p className="text-base leading-relaxed text-body-text max-w-prose text-pretty">
-                {data.description}
-              </p>
+              <div className="flex flex-col gap-3 max-w-prose">
+                {data.description.split("\n\n").map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="text-base leading-relaxed text-body-text text-pretty"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
 
             <div className="flex items-center gap-4 pt-2">
