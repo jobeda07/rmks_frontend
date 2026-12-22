@@ -3,11 +3,11 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ServiceQuickTabsSection } from "@/components/sections/ServiceQuickTabsSection";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { FocusAreasSection } from "@/components/sections/FocusAreasSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { WhyRmksSection } from "@/components/sections/WhyRmksSection";
+import { SuccessStoriesSection } from "@/components/sections/SuccessStoriesSection";
 import { ImpactSection } from "@/components/sections/ImpactSection";
 import { NewsSection } from "@/components/sections/NewsSection";
 import { GlobalNetwork } from "@/components/sections/GlobalNetwork";
