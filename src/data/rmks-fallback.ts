@@ -181,9 +181,9 @@ export const rmksFallbackData: HomePageData = {
   },
   about: {
     eyebrow: "About RMKS",
-    title: "Institutional Integrity Serving Social & Economic Progress",
+    title: "Building Financial Strength. Creating Career Opportunities.",
     description:
-      "Since 2007, RMKS (Rupali Manab Kalyan Society) has been serving communities across Bangladesh as a trusted multi-sector social development and financial service organization—uplifting families through financial inclusion, quality education, accessible healthcare, housing, and legal empowerment.",
+      "Since 2007, Rupali Manab Kalyan Society (RMKS) has been working to expand financial opportunities and promote economic empowerment across Bangladesh. Through microfinance and financial services, we support individuals, families, and small entrepreneurs in accessing the financial resources they need to build better livelihoods.\n\nAlongside our financial initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting financial access with practical skills and economic opportunities, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
     image: {
       src: "/images/about_us.png",
       alt: "RMKS leadership and social development planning team",
