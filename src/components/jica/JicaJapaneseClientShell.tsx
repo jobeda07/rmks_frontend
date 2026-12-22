@@ -1,39 +1,24 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  AlertCircle,
   ArrowRight,
+  BadgeCheck,
   BookOpen,
   Building2,
-  CheckCircle2,
-  ChevronDown,
   Factory,
   HardHat,
-  Loader2,
-  MessageSquare,
+  Languages,
   Package,
-  Send,
+  Phone,
   Sprout,
   Users,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import {
-  jicaJapaneseContentBn,
-  jicaJapaneseContentEn,
-  type JapanJobSector,
-  type JicaHighlight,
-} from "@/data/jica-japanese-data";
-import { submitContactMessage } from "@/services/rmks-api";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
 interface JicaJapaneseClientShellProps {
@@ -43,30 +28,72 @@ interface JicaJapaneseClientShellProps {
   bnNavigation: NavItem[];
 }
 
-function HighlightIcon({ icon }: { icon: JicaHighlight["icon"] }) {
-  if (icon === "users") {
-    return <Users className="w-5 h-5" aria-hidden="true" />;
-  }
-  if (icon === "voice") {
-    return <MessageSquare className="w-5 h-5" aria-hidden="true" />;
-  }
-  return <BookOpen className="w-5 h-5" aria-hidden="true" />;
+interface HeroSlide {
+  src: string;
+  altEn: string;
+  altBn: string;
+  titleEn: string;
+  titleBn: string;
+  subtitleEn: string;
+  subtitleBn: string;
+  quoteEn: string;
+  quoteBn: string;
 }
 
-function SectorIcon({ icon }: { icon: JapanJobSector["icon"] }) {
-  switch (icon) {
-    case "engineering":
-      return <HardHat className="w-5 h-5" aria-hidden="true" />;
-    case "factory":
-      return <Factory className="w-5 h-5" aria-hidden="true" />;
-    case "agriculture":
-      return <Sprout className="w-5 h-5" aria-hidden="true" />;
-    case "packaging":
-      return <Package className="w-5 h-5" aria-hidden="true" />;
-    case "construction":
-      return <Building2 className="w-5 h-5" aria-hidden="true" />;
-  }
-}
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: "/images/jica_slider/jica_slider_1_caregiving_svg.svg",
+    altEn: "Farhana Akter working in caregiving in Tokyo, Japan",
+    altBn: "জাপানের টোকিওতে কেয়ারগিভিংয়ে কর্মরত ফারহানা আক্তার",
+    titleEn: "Farhana Akter • Tokyo, Japan",
+    titleBn: "ফারহানা আক্তার • টোকিও, জাপান",
+    subtitleEn: "Caregiver (Kaigo) • RMKS × JICA Batch 16",
+    subtitleBn: "কেয়ারগিভার (কাইগো) • আরএমকেএস × জাইকা ব্যাচ ১৬",
+    quoteEn:
+      "“I joined RMKS × JICA knowing zero Japanese. In 4 months I passed my test, got my legal SSW visa, and now earn a respected living in Tokyo.”",
+    quoteBn:
+      "“শূন্য জাপানি ভাষা জ্ঞান নিয়ে আমি আরএমকেএস × জাইকা-তে ভর্তি হই। ৪ মাসে পরীক্ষায় উত্তীর্ণ হয়ে বৈধ এসএসডব্লিউ ভিসা পাই এবং এখন টোকিওতে সম্মানজনকভাবে কাজ করছি।”",
+  },
+  {
+    src: "/images/jica_slider/jica_slider_2_factory_svg.svg",
+    altEn: "Tanvir Ahmed working in a precision factory in Osaka, Japan",
+    altBn: "জাপানের ওসাকায় একটি প্রিসিশন ফ্যাক্টরিতে কর্মরত তানভীর আহমেদ",
+    titleEn: "Tanvir Ahmed • Osaka, Japan",
+    titleBn: "তানভীর আহমেদ • ওসাকা, জাপান",
+    subtitleEn: "Precision Factory • RMKS × JICA Batch 14",
+    subtitleBn: "প্রিসিশন ফ্যাক্টরি • আরএমকেএস × জাইকা ব্যাচ ১৪",
+    quoteEn:
+      "“Our teachers taught us Japanese step by step from zero. Today I work safely in an Osaka factory and support my entire family in Cumilla.”",
+    quoteBn:
+      "“আমাদের শিক্ষকেরা শূন্য থেকে ধাপে ধাপে জাপানি ভাষা শিখিয়েছেন। আজ আমি ওসাকার একটি কারখানায় নিরাপদে কাজ করছি এবং কুমিল্লায় আমার পুরো পরিবারের পাশে আছি।”",
+  },
+  {
+    src: "/images/jica_slider/jica_slider_3_agriculture_svg.svg",
+    altEn: "Sohel Rana and team working in a greenhouse farm in Nagano, Japan",
+    altBn: "জাপানের নাগানোতে গ্রিনহাউস খামারে কর্মরত সোহেল রানা ও দল",
+    titleEn: "Sohel Rana & Team • Nagano, Japan",
+    titleBn: "সোহেল রানা ও দল • নাগানো, জাপান",
+    subtitleEn: "Greenhouse Agriculture • RMKS × JICA Batch 15",
+    subtitleBn: "গ্রিনহাউস কৃষি • আরএমকেএস × জাইকা ব্যাচ ১৫",
+    quoteEn:
+      "“RMKS × JICA guided us through every step—from free books and JFT-Basic practice to visa paperwork and safe arrival in Japan.”",
+    quoteBn:
+      "“বিনামূল্যে বই ও জেএফটি-বেসিক অনুশীলন থেকে শুরু করে ভিসার কাগজপত্র এবং জাপানে নিরাপদ পৌঁছানো পর্যন্ত আরএমকেএস × জাইকা প্রতিটি ধাপে আমাদের সহায়তা করেছে।”",
+  },
+  {
+    src: "/images/jica_slider/jica_slider_4_classroom_svg.svg",
+    altEn: "Bangladeshi male and female students learning Japanese at RMKS × JICA classroom",
+    altBn: "আরএমকেএস × জাইকা শ্রেণিকক্ষে জাপানি ভাষা শিখছেন বাংলাদেশি ছাত্র-ছাত্রীরা",
+    titleEn: "RMKS × JICA Classroom • Dhaka",
+    titleBn: "আরএমকেএস × জাইকা শ্রেণিকক্ষ • ঢাকা",
+    subtitleEn: "4-Month Language & Skill Batch • 800+ Placed",
+    subtitleBn: "৪ মাসের ভাষা ও দক্ষতা ব্যাচ • ৮০০+ কর্মসংস্থান",
+    quoteEn:
+      "“Open to both men and women. Learn everyday Japanese from scratch, pass your skill test with confidence, and prepare for legal jobs in Japan.”",
+    quoteBn:
+      "“ছেলে ও মেয়ে সবার জন্য উন্মুক্ত। একদম শুরু থেকে দৈনন্দিন জাপানি ভাষা শিখুন, আত্মবিশ্বাসের সাথে দক্ষতা পরীক্ষায় উত্তীর্ণ হোন এবং জাপানে বৈধ চাকরির জন্য প্রস্তুত হোন।”",
+  },
+];
 
 export function JicaJapaneseClientShell({
   enSettings,
@@ -78,640 +105,558 @@ export function JicaJapaneseClientShell({
   const isBn = language === "BN";
   const settings = isBn ? bnSettings : enSettings;
   const navigation = isBn ? bnNavigation : enNavigation;
-  const content = isBn ? jicaJapaneseContentBn : jicaJapaneseContentEn;
 
-  const [fullName, setFullName] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [gender, setGender] = useState("Male");
-  const [jobIndex, setJobIndex] = useState(0);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
-  const [liveAnnouncement, setLiveAnnouncement] = useState("");
-
-  const formRef = useRef<HTMLFormElement>(null);
-  const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const flaggedRef = useRef<WeakSet<HTMLElement>>(new WeakSet());
-  const announcedRef = useRef<WeakSet<HTMLElement>>(new WeakSet());
-
-  const activeJobOption =
-    content.applicationForm.jobOptions[jobIndex] ??
-    content.applicationForm.jobOptions[0];
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    return () => {
-      if (announceTimerRef.current) {
-        clearTimeout(announceTimerRef.current);
-      }
-    };
-  }, []);
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
-  const linkError = useCallback((el: HTMLElement, shown: boolean) => {
-    const errorId = el.dataset.error;
-    if (!errorId) return;
-    const ids = (el.getAttribute("aria-describedby") || "")
-      .split(/\s+/)
-      .filter((id) => id && id !== errorId);
-    if (shown) ids.push(errorId);
-    if (ids.length) {
-      el.setAttribute("aria-describedby", ids.join(" "));
-    } else {
-      el.removeAttribute("aria-describedby");
-    }
-  }, []);
+  const activeSlide = HERO_SLIDES[currentSlide] ?? HERO_SLIDES[0];
 
-  const announceFieldError = useCallback((el: HTMLElement) => {
-    const errorId = el.dataset.error;
-    if (!errorId) return;
-    const errorEl = document.getElementById(errorId);
-    if (!errorEl) return;
-    const labelEl = formRef.current?.querySelector(
-      `label[for="${el.id}"]`
-    ) as HTMLLabelElement | null;
-    const labelText = labelEl?.textContent?.replace(/\*/g, "").trim();
-    const errorText = errorEl.textContent?.trim() || "";
-    const message = labelText ? `${labelText}: ${errorText}` : errorText;
-
-    if (announceTimerRef.current) {
-      clearTimeout(announceTimerRef.current);
-    }
-    setLiveAnnouncement("");
-    announceTimerRef.current = setTimeout(() => {
-      setLiveAnnouncement(message);
-    }, 500);
-  }, []);
-
-  const syncAria = useCallback(
-    (el: EventTarget | null, announce = false) => {
-      if (!(el instanceof HTMLElement)) return;
-      if (!el.matches("input, select, textarea")) return;
-
-      let invalid = false;
-      try {
-        invalid = el.matches(":user-invalid");
-      } catch {
-        invalid = !(el as HTMLInputElement).checkValidity();
-      }
-
-      if (invalid) {
-        if (announce && !announcedRef.current.has(el)) {
-          announceFieldError(el);
-          announcedRef.current.add(el);
-        }
-        el.setAttribute("aria-invalid", "true");
-        linkError(el, true);
-        flaggedRef.current.add(el);
-      } else if (
-        flaggedRef.current.has(el) ||
-        el.getAttribute("aria-invalid") !== "true"
-      ) {
-        el.setAttribute("aria-invalid", "false");
-        linkError(el, false);
-        flaggedRef.current.delete(el);
-        announcedRef.current.delete(el);
-      }
+  const guarantees = [
+    {
+      icon: <Users className="w-6 h-6" aria-hidden="true" />,
+      title: isBn ? "ছেলে ও মেয়ে সবার জন্য" : "For Both Men & Women",
+      desc: isBn
+        ? "বাংলাদেশের যেকোনো প্রান্তের ছেলে ও মেয়ে শিক্ষার্থীদের জন্য আমাদের শ্রেণিকক্ষ নিরাপদ, সম্মানজনক ও বন্ধুত্বপূর্ণ।"
+        : "Our classrooms are safe, respectful, and welcoming for both male and female students from any part of Bangladesh.",
     },
-    [announceFieldError, linkError]
-  );
+    {
+      icon: <Languages className="w-6 h-6" aria-hidden="true" />,
+      title: isBn ? "ধাপে ধাপে সহজ শিক্ষাদান" : "Easy Step-by-Step Teaching",
+      desc: isBn
+        ? "ভর্তির আগে জাপানি ভাষা জানার প্রয়োজন নেই। আন্তরিক শিক্ষকেরা সহজ দৈনন্দিন পাঠের মাধ্যমে পড়া, লেখা ও বলা শেখান।"
+        : "You do not need to know Japanese before joining. Friendly teachers help you read, write, and speak in simple daily lessons.",
+    },
+    {
+      icon: <BookOpen className="w-6 h-6" aria-hidden="true" />,
+      title: isBn ? "বিনামূল্যে বই ও পরীক্ষার সহায়তা" : "Free Books & Test Help",
+      desc: isBn
+        ? "আমরা বিনামূল্যে পাঠ্যবই, দক্ষতা পরীক্ষার বিশেষ অনুশীলন এবং কোর্স শেষে স্বীকৃত সনদপত্র প্রদান করি।"
+        : "We provide free learning books, special practice for your skill test, and a recognized certificate when you finish.",
+    },
+  ];
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formEl = e.currentTarget;
+  const learningSteps = [
+    {
+      num: isBn ? "১" : "1",
+      title: isBn ? "জাপানি ভাষা প্রশিক্ষণ" : "Japanese Language Training",
+      desc: isBn
+        ? "JLPT এবং JFT-Basic পরীক্ষার জন্য দৈনন্দিন জাপানি ভাষায় কথা বলা, শোনা, পড়া ও লেখা শিখুন।"
+        : "Learn how to speak, listen, read, and write everyday Japanese for JLPT and JFT-Basic exams.",
+    },
+    {
+      num: isBn ? "২" : "2",
+      title: isBn ? "দক্ষতা পরীক্ষার প্রস্তুতি" : "Skill Test Preparation",
+      desc: isBn
+        ? "প্রকৃত পরীক্ষার প্রশ্ন ও ব্যবহারিক কাজ অনুশীলন করুন যাতে পরীক্ষার দিন পূর্ণ আত্মবিশ্বাস থাকে।"
+        : "Practice real exam questions and hands-on tasks so you feel confident on test day.",
+    },
+    {
+      num: isBn ? "৩" : "3",
+      title: isBn ? "আতিথেয়তা ও কর্মক্ষেত্রের শিষ্টাচার" : "Hospitality & Work Manners",
+      desc: isBn
+        ? "জাপানি কর্মক্ষেত্রের নিয়ম, ভদ্র সম্ভাষণ, দলগত কাজ এবং দৈনন্দিন জীবনের নিরাপত্তা অভ্যাস শিখুন।"
+        : "Learn Japanese workplace rules, polite greetings, teamwork, and safety habits for daily life.",
+    },
+    {
+      num: isBn ? "৪" : "4",
+      title: isBn ? "চাকরি ও ভিসা নির্দেশনা" : "Job & Visa Guidance",
+      desc: isBn
+        ? "SSW / JFT ভিসার কাগজপত্র, সাক্ষাৎকার এবং নতুন কর্মস্থলে মানিয়ে নেওয়ার জন্য স্পষ্ট ধাপে ধাপে সহায়তা পান।"
+        : "Get clear step-by-step help with SSW / JFT visa paperwork, interviews, and settling into your new job.",
+    },
+  ];
 
-    if (!formEl.checkValidity()) {
-      const fields = Array.from(
-        formEl.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-          "input, select"
-        )
-      );
-      const firstInvalid = fields.find((field) => !field.checkValidity());
-      if (firstInvalid) {
-        firstInvalid.focus();
-        fields.forEach((field) => {
-          if (!field.checkValidity()) {
-            field.setAttribute("aria-invalid", "true");
-            linkError(field, true);
-            flaggedRef.current.add(field);
-          }
-        });
-        announceFieldError(firstInvalid);
-      }
-      return;
-    }
+  const roadmapSteps = [
+    {
+      period: isBn ? "মাস ১ – ২" : "MONTH 1 – 2",
+      title: isBn ? "হিরাগানা ও কথোপকথন" : "Hiragana & Speaking",
+      desc: isBn
+        ? "বিনামূল্যে বইসহ একদম শুরু থেকে দৈনন্দিন জাপানি কথোপকথন, পড়া ও লেখা শিখুন।"
+        : "Learn daily Japanese conversation, reading, and writing from scratch with free books.",
+      featured: false,
+    },
+    {
+      period: isBn ? "মাস ৩" : "MONTH 3",
+      title: isBn ? "JFT-Basic ও দক্ষতা পরীক্ষা" : "JFT-Basic & Skill Test",
+      desc: isBn
+        ? "কারখানা, কেয়ারগিভিং বা কৃষি কাজের জন্য সাপ্তাহিক মক টেস্ট এবং ব্যবহারিক খাতভিত্তিক প্রশিক্ষণ।"
+        : "Weekly mock tests and practical sector training for Factory, Care, or Farm work.",
+      featured: false,
+    },
+    {
+      period: isBn ? "মাস ৪" : "MONTH 4",
+      title: isBn ? "নিয়োগকর্তার সাক্ষাৎকার" : "Employer Interview",
+      desc: isBn
+        ? "যাচাইকৃত জাপানি কোম্পানির সাথে সরাসরি ভিডিও সাক্ষাৎকার এবং SSW ভিসা প্রক্রিয়াকরণ।"
+        : "Direct video interviews with verified Japanese companies and SSW visa processing.",
+      featured: false,
+    },
+    {
+      period: isBn ? "জাপানে যাত্রা" : "ARRIVAL",
+      title: isBn ? "জাপানে কর্মজীবন শুরু" : "Start Work in Japan",
+      desc: isBn
+        ? "নিরাপদ আবাসন, পূর্ণাঙ্গ আইনি চুক্তি এবং আরএমকেএস টোকিও ডেস্ক থেকে চলমান সহায়তা।"
+        : "Safe accommodation, full legal contract, and ongoing support from RMKS Tokyo desk.",
+      featured: true,
+    },
+  ];
 
-    setIsSubmitting(true);
-    setStatus(null);
+  const jobSectors = [
+    {
+      icon: <HardHat className="w-6 h-6 text-[#004FCF]" aria-hidden="true" />,
+      title: isBn ? "সাধারণ কর্মী" : "General Worker",
+      desc: isBn
+        ? "দৈনন্দিন কর্মক্ষেত্রের সহায়তা ও দলগত কাজ।"
+        : "Daily workplace support and team tasks.",
+    },
+    {
+      icon: <Factory className="w-6 h-6 text-[#004FCF]" aria-hidden="true" />,
+      title: isBn ? "কারখানা কর্মী" : "Factory Worker",
+      desc: isBn
+        ? "পরিচ্ছন্ন আধুনিক কারখানা এবং পণ্য সংযোজন কাজ।"
+        : "Clean modern factories and product assembly.",
+    },
+    {
+      icon: <Sprout className="w-6 h-6 text-[#0F6B3E]" aria-hidden="true" />,
+      title: isBn ? "কৃষিকাজ" : "Agriculture",
+      desc: isBn
+        ? "গ্রিনহাউস চাষাবাদ, চারা রোপণ ও ফসল সংগ্রহ।"
+        : "Greenhouse farming, planting, and harvesting.",
+    },
+    {
+      icon: <Package className="w-6 h-6 text-[#004FCF]" aria-hidden="true" />,
+      title: isBn ? "প্যাকেজিং" : "Packaging",
+      desc: isBn
+        ? "খাদ্য বা পণ্য বাছাই, প্যাকিং ও মান যাচাই।"
+        : "Sorting, packing, and checking food or goods.",
+    },
+    {
+      icon: <Building2 className="w-6 h-6 text-[#00174A]" aria-hidden="true" />,
+      title: isBn ? "নির্মাণ কাজ" : "Construction",
+      desc: isBn
+        ? "ভবন নির্মাণ সহায়তা এবং প্রশিক্ষিত সাইট কাজ।"
+        : "Building support and trained site work.",
+    },
+  ];
 
-    const result = await submitContactMessage({
-      name: fullName.trim(),
-      phone: mobile.trim(),
-      email: "admissions@rmks.org.bd",
-      subject: `JICA Japanese Admissions (${gender}) — ${activeJobOption}`,
-      message: `Applicant: ${fullName.trim()}\nMobile: ${mobile.trim()}\nGender: ${gender}\nInterested Job: ${activeJobOption}`,
-    });
-
-    setIsSubmitting(false);
-
-    if (result.ok) {
-      setStatus({ type: "success", text: content.applicationForm.successMessage });
-      setFullName("");
-      setMobile("");
-      setGender("Male");
-      setJobIndex(0);
-      formEl.querySelectorAll<HTMLElement>("input, select").forEach((el) => {
-        el.setAttribute("aria-invalid", "false");
-        linkError(el, false);
-        flaggedRef.current.delete(el);
-        announcedRef.current.delete(el);
-      });
-    } else {
-      setStatus({ type: "error", text: result.message });
-    }
-  };
+  const stories = [
+    {
+      image: "/images/jica_slider/jica_slider_2_factory_svg.svg",
+      alt: isBn
+        ? "জাপানি কারখানায় কর্মরত আরএমকেএস × জাইকা প্রাক্তন শিক্ষার্থী"
+        : "RMKS × JICA graduate working in a Japanese factory",
+      tag: isBn ? "কারখানা ও কারিগরি কাজ" : "Factory & Technical Work",
+      tagClass: "text-[#004FCF]",
+      title: isBn ? "জাপানি কারখানায় কর্মরত" : "Working in Japanese Factories",
+      desc: isBn
+        ? "ওসাকার পরিচ্ছন্ন ও আধুনিক কর্মশালায় জাপানি ভাষা ও দক্ষতা প্রশিক্ষণ কাজে লাগাচ্ছেন তানভীর ও তাঁর সহপাঠীরা।"
+        : "Tanvir & batchmates using their Japanese language and skill training in clean, modern workshops in Osaka.",
+    },
+    {
+      image: "/images/jica_slider/jica_slider_1_caregiving_svg.svg",
+      alt: isBn
+        ? "জাপানে কেয়ারগিভিংয়ে কর্মরত আরএমকেএস × জাইকা প্রশিক্ষণপ্রাপ্ত নারী"
+        : "Bangladeshi woman trained at RMKS × JICA working in Japanese caregiving",
+      tag: isBn ? "কেয়ারগিভিং ও আতিথেয়তা" : "Caregiving & Hospitality",
+      tagClass: "text-[#004FCF]",
+      title: isBn ? "আত্মবিশ্বাসের সাথে নারীদের সেবা" : "Women Serving with Confidence",
+      desc: isBn
+        ? "টোকিও ও ইয়োকোহামায় পরিবার এবং কমিউনিটি কেয়ার সেন্টারগুলোতে সেবা দিচ্ছেন বাংলাদেশের নারী প্রশিক্ষণার্থীরা।"
+        : "Female trainees from Bangladesh supporting families and community care centers in Tokyo & Yokohama.",
+    },
+    {
+      image: "/images/jica_slider/jica_slider_3_agriculture_svg.svg",
+      alt: isBn
+        ? "জাপানি গ্রিনহাউস কৃষিতে কর্মরত আরএমকেএস × জাইকা শিক্ষার্থীরা"
+        : "RMKS × JICA graduates working in Japanese greenhouse agriculture",
+      tag: isBn ? "গ্রিনহাউস কৃষি" : "Greenhouse Agriculture",
+      tagClass: "text-[#0F6B3E]",
+      title: isBn ? "নিরাপদ ও আধুনিক খামার চাকরি" : "Safe & Modern Farm Jobs",
+      desc: isBn
+        ? "JFT-Basic উত্তীর্ণ হওয়ার পর জাপানের আধুনিক গ্রিনহাউস খামারে একসাথে কাজ করছেন ছেলে ও মেয়েরা।"
+        : "Men and women working together in modern Japanese greenhouse farms after passing JFT-Basic.",
+    },
+  ];
 
   return (
     <>
       <Header settings={settings} navigation={navigation} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto bg-white">
-        {/* 1. Hero Section */}
-        <section className="bg-deep-brand text-white border-b border-primary-brand/30">
-          <div className="px-6 lg:px-8 py-12 lg:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 flex flex-col gap-5">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-accent-gold text-on-accent-gold text-xs font-bold tracking-wide">
-                    {content.hero.badge}
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-light-gold">
-                    {content.hero.partnershipLabel}
-                  </span>
+      <div className="flex-1 flex flex-col bg-[#FAF8FF] text-[#191B24] antialiased">
+        <main id="top" className="flex-1">
+          {/* 1. Hero Section (Image Slider + Institutional Copy) */}
+          <section className="bg-[#FAF8FF] border-b border-[#C4C6D3] py-10 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left: Auto-Sliding Photo Card (No Arrows, Dot Indicators) */}
+              <div
+                className="lg:col-span-6 flex flex-col"
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+              >
+                <div className="rounded-xl overflow-hidden border border-[#C4C6D3] bg-white shadow-sm">
+                  <div className="relative h-64 sm:h-80 bg-[#F3F2FF] overflow-hidden">
+                    <Image
+                      key={activeSlide.src}
+                      src={activeSlide.src}
+                      alt={isBn ? activeSlide.altBn : activeSlide.altEn}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-top transition-opacity duration-500"
+                    />
+                  </div>
+                  <div className="px-5 sm:px-6 py-4 bg-[#00174A] text-white flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="font-headline text-base font-bold text-white truncate">
+                        {isBn ? activeSlide.titleBn : activeSlide.titleEn}
+                      </div>
+                      <div className="font-label text-xs font-bold text-[#D5A52E] truncate">
+                        {isBn ? activeSlide.subtitleBn : activeSlide.subtitleEn}
+                      </div>
+                    </div>
+                    <BadgeCheck className="w-6 h-6 text-[#D5A52E] shrink-0" aria-hidden="true" />
+                  </div>
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white text-balance leading-[1.15]">
-                  {content.hero.titleLine1}{" "}
-                  <span className="text-accent-gold">
-                    {content.hero.titleLine2}
-                  </span>
+                {/* Slider Dots (No Arrows) */}
+                <div
+                  className="flex items-center justify-center gap-2 mt-4"
+                  role="tablist"
+                  aria-label={isBn ? "হিরো ফটো স্লাইড" : "Hero photo slides"}
+                >
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isSelected = idx === currentSlide;
+                    return (
+                      <button
+                        key={slide.titleEn}
+                        type="button"
+                        role="tab"
+                        aria-label={
+                          isBn
+                            ? `স্লাইড ${idx + 1}: ${slide.titleBn}`
+                            : `Slide ${idx + 1}: ${slide.titleEn}`
+                        }
+                        aria-selected={isSelected}
+                        onClick={() => setCurrentSlide(idx)}
+                        className={`h-2 rounded-full transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00174A] ${
+                          isSelected
+                            ? "w-6 bg-[#00174A]"
+                            : "w-2 bg-[#C4C6D3] hover:bg-[#747682]"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right: Headline, Quote & Primary Actions */}
+              <div className="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
+                <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-[#00174A] leading-tight tracking-tight text-balance">
+                  {isBn ? (
+                    <>
+                      জাপানি ভাষা শিখুন।
+                      <br />
+                      জাপানে নিরাপদে কাজ করুন।
+                    </>
+                  ) : (
+                    <>
+                      Learn Japanese.
+                      <br />
+                      Work Safely in Japan.
+                    </>
+                  )}
                 </h1>
 
-                <p className="text-base sm:text-lg text-light-gold leading-relaxed text-pretty max-w-2xl">
-                  {content.hero.description}
+                <p className="font-body text-base text-[#444651] leading-relaxed text-pretty min-h-[4.5rem]">
+                  {isBn ? activeSlide.quoteBn : activeSlide.quoteEn}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-1">
                   <a
                     href="#apply"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-lg bg-primary-brand text-white text-sm font-semibold hover:bg-white hover:text-deep-brand transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-lg bg-[#00174A] text-white hover:bg-[#002A77] transition-colors duration-150 font-label text-sm font-bold"
                   >
-                    <span>{content.hero.primaryCta}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {isBn ? "পরবর্তী ব্যাচে আবেদন করুন" : "Apply for Next Batch"}
+                    </span>
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                   <a
-                    href="#learn-path"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-lg border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                    href="#learn"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-[#C4C6D3] bg-white text-[#00174A] hover:bg-[#F3F2FF] transition-colors duration-150 font-label text-sm font-bold"
                   >
-                    <BookOpen className="w-4 h-4" aria-hidden="true" />
-                    <span>{content.hero.secondaryCta}</span>
+                    <span>{isBn ? "কী কী শিখবেন দেখুন" : "See What You Learn"}</span>
                   </a>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 flex flex-col gap-4">
-                <div className="relative rounded-2xl overflow-hidden border border-white/20 aspect-[4/3] bg-deep-brand/60 shadow-lg">
-                  <Image
-                    src={content.hero.heroImage.src}
-                    alt={content.hero.heroImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-
-                <div className="rounded-xl bg-white px-4 py-3 flex items-center justify-between gap-4 border border-outline-variant">
-                  <Image
-                    src={settings.logoUrl}
-                    alt={settings.organizationName}
-                    width={110}
-                    height={32}
-                    className="h-7 w-auto object-contain"
-                  />
-                  <span className="text-xs font-bold text-outline" aria-hidden="true">
-                    ×
-                  </span>
-                  <Image
-                    src="/images/partners/jica-logo.png"
-                    alt="JICA — Japan International Cooperation Agency Logo"
-                    width={110}
-                    height={32}
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
-              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 2. Three Inclusive Highlights */}
-        <section className="bg-light-background py-12 lg:py-14 border-b border-outline-variant">
-          <div className="px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {content.highlights.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl bg-white border border-outline-variant p-6 flex flex-col gap-3 shadow-xs"
-              >
-                <span className="w-10 h-10 rounded-xl bg-primary-container text-primary-brand flex items-center justify-center">
-                  <HighlightIcon icon={item.icon} />
-                </span>
-                <h2 className="font-headline text-lg font-bold text-heading-text">
-                  {item.title}
-                </h2>
-                <p className="text-sm text-body-text leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Simple 4-Step Learning Path */}
-        <section
-          id="learn-path"
-          className="bg-white py-14 lg:py-16 border-b border-outline-variant scroll-mt-24"
-        >
-          <div className="px-6 lg:px-8 flex flex-col gap-10">
-            <div className="max-w-2xl flex flex-col gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                {content.learningPath.eyebrow}
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                {content.learningPath.title}
-              </h2>
-              <p className="text-sm sm:text-base text-body-text leading-relaxed">
-                {content.learningPath.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {content.learningPath.steps.map((step) => (
+          {/* 2. Three Key Guarantees */}
+          <section className="bg-[#F3F2FF] border-b border-[#C4C6D3] py-8 sm:py-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+              {guarantees.map((item) => (
                 <div
-                  key={step.step}
-                  className="rounded-2xl border border-outline-variant bg-light-background p-6 flex flex-col gap-3"
+                  key={item.title}
+                  className="bg-white border border-[#C4C6D3] rounded-xl p-5 sm:p-6 flex flex-col gap-2.5"
                 >
-                  <span className="w-9 h-9 rounded-full bg-deep-brand text-accent-gold font-display text-sm font-bold flex items-center justify-center tabular-nums">
-                    {step.step}
-                  </span>
-                  <h3 className="font-headline text-lg font-bold text-heading-text">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-body-text leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Safe Work Opportunities · SSW / JFT Visa */}
-        <section className="bg-light-background py-14 lg:py-16 border-b border-outline-variant">
-          <div className="px-6 lg:px-8 flex flex-col gap-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl flex flex-col gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                  {content.jobSectors.eyebrow}
-                </span>
-                <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                  {content.jobSectors.title}
-                </h2>
-                <p className="text-sm sm:text-base text-body-text leading-relaxed">
-                  {content.jobSectors.description}
-                </p>
-              </div>
-
-              <a
-                href="#apply"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-primary-brand text-white text-xs sm:text-sm font-semibold hover:bg-deep-brand transition-colors shrink-0 self-start md:self-auto"
-              >
-                <span>{content.jobSectors.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {content.jobSectors.items.map((sector) => (
-                <div
-                  key={sector.title}
-                  className="rounded-2xl bg-white border border-outline-variant p-5 flex flex-col gap-3 shadow-xs hover:border-primary-brand/60 transition-colors"
-                >
-                  <span className="w-10 h-10 rounded-xl bg-primary-container text-primary-brand flex items-center justify-center">
-                    <SectorIcon icon={sector.icon} />
-                  </span>
-                  <h3 className="font-headline text-base font-bold text-heading-text">
-                    {sector.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-body-text leading-relaxed">
-                    {sector.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Real Stories · Photo Gallery */}
-        <section className="bg-white py-14 lg:py-16 border-b border-outline-variant">
-          <div className="px-6 lg:px-8 flex flex-col gap-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl flex flex-col gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                  {content.gallery.eyebrow}
-                </span>
-                <h2 className="font-headline text-2xl sm:text-3xl font-bold text-heading-text">
-                  {content.gallery.title}
-                </h2>
-                <p className="text-sm sm:text-base text-body-text leading-relaxed">
-                  {content.gallery.description}
-                </p>
-              </div>
-
-              <a
-                href="#apply"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-outline-variant bg-white text-xs sm:text-sm font-semibold text-heading-text hover:border-primary-brand hover:text-primary-brand transition-colors shrink-0 self-start md:self-auto"
-              >
-                <span>{content.gallery.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {content.gallery.stories.map((story) => (
-                <article
-                  key={story.title}
-                  className="rounded-2xl border border-outline-variant bg-light-background overflow-hidden flex flex-col shadow-xs"
-                >
-                  <div className="relative h-52 w-full bg-outline-variant/30">
-                    <Image
-                      src={story.imageSrc}
-                      alt={story.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover"
-                    />
+                  <div className="w-11 h-11 rounded-lg bg-[#F3F2FF] text-[#004FCF] flex items-center justify-center shrink-0">
+                    {item.icon}
                   </div>
-                  <div className="p-6 flex flex-col gap-2 flex-1">
-                    <span className="inline-flex w-fit items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold">
-                      {story.badge}
+                  <h2 className="font-headline text-lg font-bold text-[#00174A]">
+                    {item.title}
+                  </h2>
+                  <p className="font-body text-sm text-[#444651] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 3. Simple Learning Path (4 Steps) */}
+          <section
+            id="learn"
+            className="bg-white border-b border-[#C4C6D3] py-12 sm:py-14"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-bold uppercase tracking-wider text-[#004FCF]">
+                  {isBn ? "সহজ শিক্ষণ পথ" : "SIMPLE LEARNING PATH"}
+                </span>
+                <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-[#00174A]">
+                  {isBn ? "এখানে আপনি যা শিখবেন" : "What You Will Learn Here"}
+                </h2>
+                <p className="font-body text-base text-[#444651] max-w-2xl">
+                  {isBn
+                    ? "সবকিছু সহজ ও ব্যবহারিক ধাপে শেখানো হয় যাতে ছেলে বা মেয়ে—প্রত্যেক শিক্ষার্থী সহজে বুঝতে ও সফল হতে পারেন।"
+                    : "Everything is taught in plain, practical steps so every student—male or female—can understand and succeed."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                {learningSteps.map((step) => (
+                  <div
+                    key={step.num}
+                    className="p-5 sm:p-6 rounded-xl bg-[#F3F2FF] border border-[#C4C6D3] flex flex-col gap-2.5"
+                  >
+                    <span className="w-9 h-9 rounded-lg bg-[#002A77] text-white font-mono text-base font-bold flex items-center justify-center tabular-nums">
+                      {step.num}
                     </span>
-                    <h3 className="font-headline text-lg font-bold text-heading-text mt-1">
-                      {story.title}
+                    <h3 className="font-headline text-lg font-bold text-[#00174A]">
+                      {step.title}
                     </h3>
-                    <p className="text-sm text-body-text leading-relaxed">
-                      {story.description}
+                    <p className="font-body text-sm text-[#444651] leading-relaxed">
+                      {step.desc}
                     </p>
                   </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 6. Easy Application Form */}
-        <section
-          id="apply"
-          className="bg-light-background py-14 lg:py-16 scroll-mt-24"
-        >
-          <div className="px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-outline-variant p-6 sm:p-10 shadow-xs">
-              <div className="flex flex-col gap-1.5 mb-7">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
-                  {content.applicationForm.eyebrow}
+          {/* 4. Visual 4-Step Timeline */}
+          <section className="bg-[#00174A] text-white py-12 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+              <div className="text-center flex flex-col items-center gap-1.5">
+                <span className="font-label text-xs font-bold uppercase tracking-wider text-[#D5A52E]">
+                  {isBn ? "স্পষ্ট রোডম্যাপ" : "CLEAR ROADMAP"}
                 </span>
-                <h2
-                  id="jica-apply-heading"
-                  className="font-headline text-2xl sm:text-3xl font-bold text-heading-text"
-                >
-                  {content.applicationForm.title}
+                <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                  {isBn ? "জাপানে আপনার ৪-ধাপের যাত্রা" : "Your 4-Step Journey to Japan"}
                 </h2>
-                <p className="text-sm text-body-text">
-                  {content.applicationForm.subtitle}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+                {roadmapSteps.map((item) => (
+                  <div
+                    key={item.period}
+                    className={`p-5 sm:p-6 rounded-xl bg-[#002A77] flex flex-col gap-2.5 ${
+                      item.featured
+                        ? "border-2 border-[#D5A52E]"
+                        : "border border-[#747682]"
+                    }`}
+                  >
+                    <span className="font-mono text-xs font-bold text-[#D5A52E] tracking-wider">
+                      {item.period}
+                    </span>
+                    <h3 className="font-headline text-lg font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="font-body text-sm text-[#DBE1FF] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. Jobs You Can Apply For in Japan */}
+          <section
+            id="jobs"
+            className="bg-[#F3F2FF] border-b border-[#C4C6D3] py-12 sm:py-14"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-label text-xs font-bold uppercase tracking-wider text-[#004FCF]">
+                    {isBn
+                      ? "নিরাপদ কাজের সুযোগ • SSW / JFT ভিসা"
+                      : "SAFE WORK OPPORTUNITIES • SSW / JFT VISA"}
+                  </span>
+                  <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-[#00174A]">
+                    {isBn
+                      ? "জাপানে যে চাকরিগুলোতে আবেদন করতে পারবেন"
+                      : "Jobs You Can Apply For in Japan"}
+                  </h2>
+                  <p className="font-body text-sm text-[#444651]">
+                    {isBn
+                      ? "ভাষা ও দক্ষতা প্রশিক্ষণ শেষ করার পর ছেলে ও মেয়ে উভয়ই বৈধ ও সম্মানজনক চাকরিতে আবেদন করতে পারবেন:"
+                      : "After finishing your language and skill training, both men and women can apply for legal, respected jobs:"}
+                  </p>
+                </div>
+                <a
+                  href="#apply"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#004FCF] text-white hover:bg-[#00174A] transition-colors duration-150 font-label text-sm font-bold shrink-0"
+                >
+                  <span>{isBn ? "প্রশিক্ষণের জন্য আবেদন করুন" : "Apply for Training"}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                {jobSectors.map((job) => (
+                  <div
+                    key={job.title}
+                    className="p-5 sm:p-6 rounded-xl bg-white border border-[#C4C6D3] flex flex-col gap-2.5"
+                  >
+                    {job.icon}
+                    <h3 className="font-headline text-base font-bold text-[#00174A]">
+                      {job.title}
+                    </h3>
+                    <p className="font-body text-sm text-[#444651] leading-relaxed">
+                      {job.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 6. Our Students Now Working in Japan (With Real Photos) */}
+          <section id="stories" className="bg-white py-12 sm:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-label text-xs font-bold uppercase tracking-wider text-[#004FCF]">
+                    {isBn ? "বাস্তব গল্প • ফটো গ্যালারি" : "REAL STORIES • PHOTO GALLERY"}
+                  </span>
+                  <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-[#00174A]">
+                    {isBn
+                      ? "জাপানে কর্মরত আমাদের শিক্ষার্থীরা"
+                      : "Our Students Now Working in Japan"}
+                  </h2>
+                  <p className="font-body text-sm text-[#444651]">
+                    {isBn
+                      ? "আরএমকেএস × জাইকা-তে জাপানি ভাষা শিখে এখন জাপানে নিরাপদে কাজ করছেন এমন ছেলে ও মেয়েদের দেখুন।"
+                      : "See men and women who learned Japanese at RMKS × JICA and are now working safely in Japan."}
+                  </p>
+                </div>
+                <a
+                  href="#apply"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#747682] text-[#00174A] hover:bg-[#F3F2FF] transition-colors duration-150 font-label text-sm font-bold shrink-0"
+                >
+                  <span>{isBn ? "পরবর্তী ব্যাচে যোগ দিন" : "Join the Next Batch"}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                {stories.map((story) => (
+                  <article
+                    key={story.title}
+                    className="bg-[#F3F2FF] border border-[#C4C6D3] rounded-xl overflow-hidden flex flex-col"
+                  >
+                    <div className="relative w-full h-56 bg-[#E7E7F4]">
+                      <Image
+                        src={story.image}
+                        alt={story.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-6 flex flex-col gap-2.5">
+                      <span
+                        className={`self-start px-2.5 py-1 rounded bg-white border border-[#C4C6D3] font-label text-xs font-bold ${story.tagClass}`}
+                      >
+                        {story.tag}
+                      </span>
+                      <h3 className="font-headline text-lg font-bold text-[#00174A]">
+                        {story.title}
+                      </h3>
+                      <p className="font-body text-sm text-[#444651] leading-relaxed">
+                        {story.desc}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 7. Apply / Center Contact Strip */}
+          <section
+            id="apply"
+            className="bg-[#00174A] text-white border-t-4 border-[#D5A52E] py-10 sm:py-12"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-bold uppercase tracking-wider text-[#D5A52E]">
+                  {isBn ? "ভর্তি ও পরামর্শ ডেস্ক" : "Admissions & Guidance Desk"}
+                </span>
+                <h2 className="font-headline text-xl sm:text-2xl font-bold text-white">
+                  {isBn
+                    ? "আরএমকেএস ও জাইকা জাপানি ভাষা প্রশিক্ষণ কেন্দ্র"
+                    : "RMKS & JICA Japanese Language Center"}
+                </h2>
+                <p className="font-body text-sm sm:text-base text-[#DBE1FF]">
+                  {isBn
+                    ? "মিরপুর-১০, ঢাকা-১২১৬ • হটলাইন: +৮৮ ০১৭১১-০০৪৯২০ • info@rmks.org.bd"
+                    : "Mirpur-10, Dhaka-1216 • Hotline: +88 01711-004920 • info@rmks.org.bd"}
                 </p>
               </div>
 
-              <form
-                ref={formRef}
-                aria-labelledby="jica-apply-heading"
-                onSubmit={handleSubmit}
-                onBlur={(e) => syncAria(e.target, true)}
-                onChange={(e) => syncAria(e.target, true)}
-                onInput={(e) => syncAria(e.target, false)}
-                onInvalid={(e) => syncAria(e.target, false)}
-                className="flex flex-col gap-5"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Full Name */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="jica-full-name"
-                      className="text-xs font-semibold text-heading-text"
-                    >
-                      {content.applicationForm.fullNameLabel}{" "}
-                      <span className="text-error" aria-hidden="true">
-                        *
-                      </span>
-                    </label>
-                    <input
-                      id="jica-full-name"
-                      name="name"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      enterKeyHint="next"
-                      aria-invalid="false"
-                      data-error="jica-name-error"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder={content.applicationForm.fullNamePlaceholder}
-                      className="contact-input w-full min-h-[48px] px-4 py-2.5 rounded-lg border border-outline-variant bg-light-background/50 text-base sm:text-sm text-heading-text placeholder:text-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-brand focus-visible:border-primary-brand transition-colors"
-                    />
-                    <div
-                      id="jica-name-error"
-                      className="contact-field-error items-center gap-1.5 text-xs text-error"
-                    >
-                      <AlertCircle
-                        className="w-3.5 h-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{content.applicationForm.fullNameError}</span>
-                    </div>
-                  </div>
-
-                  {/* Mobile Number */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="jica-mobile"
-                      className="text-xs font-semibold text-heading-text"
-                    >
-                      {content.applicationForm.mobileLabel}{" "}
-                      <span className="text-error" aria-hidden="true">
-                        *
-                      </span>
-                    </label>
-                    <input
-                      id="jica-mobile"
-                      name="phone"
-                      type="tel"
-                      required
-                      autoComplete="tel"
-                      inputMode="tel"
-                      enterKeyHint="next"
-                      aria-invalid="false"
-                      data-error="jica-mobile-error"
-                      value={mobile}
-                      onChange={(e) => setMobile(e.target.value)}
-                      placeholder={content.applicationForm.mobilePlaceholder}
-                      className="contact-input w-full min-h-[48px] px-4 py-2.5 rounded-lg border border-outline-variant bg-light-background/50 text-base sm:text-sm text-heading-text placeholder:text-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-brand focus-visible:border-primary-brand transition-colors"
-                    />
-                    <div
-                      id="jica-mobile-error"
-                      className="contact-field-error items-center gap-1.5 text-xs text-error"
-                    >
-                      <AlertCircle
-                        className="w-3.5 h-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{content.applicationForm.mobileError}</span>
-                    </div>
-                  </div>
-
-                  {/* Gender (Radio Buttons for 2 exclusive options) */}
-                  <fieldset className="flex flex-col gap-2">
-                    <legend className="text-xs font-semibold text-heading-text mb-1">
-                      {content.applicationForm.genderLabel}
-                    </legend>
-                    <div className="grid grid-cols-2 gap-3">
-                      {content.applicationForm.genderOptions.map((opt) => (
-                        <label
-                          key={opt.value}
-                          className={`flex items-center gap-2.5 min-h-[48px] px-4 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${
-                            gender === opt.value
-                              ? "border-primary-brand bg-primary-container/50 text-deep-brand"
-                              : "border-outline-variant bg-light-background/50 text-heading-text hover:border-primary-brand/50"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="gender"
-                            value={opt.value}
-                            checked={gender === opt.value}
-                            onChange={(e) => setGender(e.target.value)}
-                            className="accent-primary-brand w-4 h-4"
-                          />
-                          <span>{opt.label}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  {/* Job Interest Select (6 options) */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="jica-job-interest"
-                      className="text-xs font-semibold text-heading-text"
-                    >
-                      {content.applicationForm.jobInterestLabel}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="jica-job-interest"
-                        name="jobInterest"
-                        aria-invalid="false"
-                        value={activeJobOption}
-                        onChange={(e) => {
-                          const idx =
-                            content.applicationForm.jobOptions.indexOf(
-                              e.target.value
-                            );
-                          setJobIndex(idx !== -1 ? idx : 0);
-                        }}
-                        className="w-full min-h-[48px] appearance-none pl-4 pr-10 py-2.5 rounded-lg border border-outline-variant bg-light-background/50 text-base sm:text-sm text-heading-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-brand focus-visible:border-primary-brand transition-colors cursor-pointer"
-                      >
-                        {content.applicationForm.jobOptions.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown
-                        className="w-4 h-4 text-body-text pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-lg bg-primary-brand text-white text-sm font-semibold hover:bg-deep-brand transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2
-                          className="w-4 h-4 animate-spin"
-                          aria-hidden="true"
-                        />
-                        <span>{content.applicationForm.submittingLabel}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{content.applicationForm.submitLabel}</span>
-                        <Send className="w-4 h-4" aria-hidden="true" />
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-xs text-body-text">
-                    {content.applicationForm.callbackNote}
-                  </p>
-                </div>
-
-                {status && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className={`flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm ${
-                      status.type === "success"
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                        : "border-red-200 bg-red-50 text-error"
-                    }`}
-                  >
-                    {status.type === "success" ? (
-                      <CheckCircle2
-                        className="w-4 h-4 mt-0.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <AlertCircle
-                        className="w-4 h-4 mt-0.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{status.text}</span>
-                  </div>
-                )}
-              </form>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#D5A52E] text-[#261A00] hover:opacity-90 transition-opacity font-label text-sm font-bold"
+                >
+                  <span>{isBn ? "ভর্তির জন্য যোগাযোগ করুন" : "Apply / Contact Us"}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <a
+                  href="tel:+8801711004920"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#002A77] text-white border border-[#747682] hover:bg-[#004FCF] transition-colors font-label text-sm font-bold"
+                >
+                  <Phone className="w-4 h-4 text-[#D5A52E] shrink-0" aria-hidden="true" />
+                  <span className="tabular-nums">
+                    {isBn ? "০১৭১১-০০৪৯২০" : "+88 01711-004920"}
+                  </span>
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
-      </main>
-
-      <div aria-live="polite" className="visually-hidden">
-        {liveAnnouncement}
+          </section>
+        </main>
       </div>
 
       <Footer settings={settings} />
