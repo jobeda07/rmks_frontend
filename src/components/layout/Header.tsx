@@ -7,14 +7,21 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
+  Building2,
   Check,
   ChevronDown,
   ChevronRight,
   Globe,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Layers,
   Menu,
   Minus,
   Plus,
   Search,
+  Wallet,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -23,6 +30,29 @@ import type { NavItem, SiteSettings } from "@/types/rmks";
 interface HeaderProps {
   settings: SiteSettings;
   navigation: NavItem[];
+}
+
+function getProjectMenuIcon(label: string) {
+  const lower = label.toLowerCase();
+  if (lower.includes("bank") || lower.includes("ব্যাংক")) {
+    return Landmark;
+  }
+  if (lower.includes("youth") || lower.includes("যুব")) {
+    return Briefcase;
+  }
+  if (lower.includes("microfinance") || lower.includes("ক্ষুদ্র")) {
+    return Wallet;
+  }
+  if (lower.includes("school") || lower.includes("স্কুল")) {
+    return GraduationCap;
+  }
+  if (lower.includes("medical") || lower.includes("মেডিকেল")) {
+    return HeartPulse;
+  }
+  if (lower.includes("apartment") || lower.includes("real estate") || lower.includes("অ্যাপার্টমেন্ট")) {
+    return Building2;
+  }
+  return Layers;
 }
 
 export function Header({ settings, navigation }: HeaderProps) {
@@ -276,27 +306,40 @@ export function Header({ settings, navigation }: HeaderProps) {
                               <div className="col-span-9 grid grid-cols-2 gap-x-4 gap-y-1 content-center py-1">
                                 {item.megaMenu.items
                                   .slice(0, 6)
-                                  .map((subItem) => (
-                                    <Link
-                                      key={`${subItem.href}-${subItem.label}`}
-                                      href={subItem.href}
-                                      onClick={() => setOpenMegaMenuHref(null)}
-                                      className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex flex-col justify-center focus-visible:outline-2 focus-visible:outline-primary-brand"
-                                    >
-                                      <div className="flex items-center justify-between gap-2">
-                                        <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
-                                          {subItem.label}
+                                  .map((subItem) => {
+                                    const ProjectIcon = getProjectMenuIcon(
+                                      subItem.label
+                                    );
+                                    return (
+                                      <Link
+                                        key={`${subItem.href}-${subItem.label}`}
+                                        href={subItem.href}
+                                        onClick={() => setOpenMegaMenuHref(null)}
+                                        className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                      >
+                                        <span className="w-9 h-9 rounded-lg bg-light-background border border-outline-variant/60 text-primary-brand group-hover:bg-primary-brand group-hover:text-white group-hover:border-primary-brand transition-colors duration-150 flex items-center justify-center shrink-0">
+                                          <ProjectIcon
+                                            className="w-4 h-4"
+                                            aria-hidden="true"
+                                          />
                                         </span>
-                                        <ArrowRight
-                                          className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
-                                          aria-hidden="true"
-                                        />
-                                      </div>
-                                      <p className="mt-1 text-xs text-body-text leading-snug line-clamp-1">
-                                        {subItem.description}
-                                      </p>
-                                    </Link>
-                                  ))}
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex items-center justify-between gap-2">
+                                            <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors truncate">
+                                              {subItem.label}
+                                            </span>
+                                            <ArrowRight
+                                              className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                              aria-hidden="true"
+                                            />
+                                          </div>
+                                          <p className="mt-0.5 text-xs text-body-text leading-snug line-clamp-1">
+                                            {subItem.description}
+                                          </p>
+                                        </div>
+                                      </Link>
+                                    );
+                                  })}
                               </div>
                             </div>
                           ) : (
