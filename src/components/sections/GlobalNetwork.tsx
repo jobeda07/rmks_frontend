@@ -387,6 +387,12 @@ export function GlobalNetwork() {
                         onMouseEnter={() => setActiveId(div.id)}
                         onFocus={() => setActiveId(div.id)}
                         onClick={() => setActiveId(div.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setActiveId(div.id);
+                          }
+                        }}
                         tabIndex={0}
                         role="button"
                         aria-label={`${isBn ? div.nameBn : div.name} — ${
@@ -445,7 +451,7 @@ export function GlobalNetwork() {
               </svg>
             </div>
 
-            {/* Right: Bangladesh -> Japan International Corridor */}
+            {/* Right: Bangladesh -> International Corridor */}
             <div className="lg:col-span-8 min-w-0 p-4 sm:p-6 flex flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
@@ -497,7 +503,7 @@ export function GlobalNetwork() {
                   opacity="0.3"
                 />
 
-                {/* Smooth curved corridor: Bangladesh (Dhaka) -> Japan (Tokyo) */}
+                {/* Smooth curved corridor: Bangladesh (Dhaka) -> International */}
                 <path
                   d={`M ${INTERNATIONAL_CORRIDOR.fromX} ${INTERNATIONAL_CORRIDOR.fromY} Q ${INTERNATIONAL_CORRIDOR.midX} ${INTERNATIONAL_CORRIDOR.midY} ${INTERNATIONAL_CORRIDOR.toX} ${INTERNATIONAL_CORRIDOR.toY}`}
                   fill="none"
@@ -525,9 +531,16 @@ export function GlobalNetwork() {
 
                 {/* Bangladesh Origin Marker */}
                 <g
-                  className="cursor-pointer"
+                  className="cursor-pointer focus:outline-none"
                   onMouseEnter={() => setActiveId("dhaka")}
+                  onFocus={() => setActiveId("dhaka")}
                   onClick={() => setActiveId("dhaka")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveId("dhaka");
+                    }
+                  }}
                   tabIndex={0}
                   role="button"
                   aria-label={isBn ? "বাংলাদেশ (ঢাকা)" : "Bangladesh (Dhaka)"}
@@ -578,10 +591,16 @@ export function GlobalNetwork() {
 
                 {/* Japan Destination Marker */}
                 <g
-                  className="cursor-pointer"
+                  className="cursor-pointer focus:outline-none"
                   onMouseEnter={() => setActiveId("japan")}
                   onFocus={() => setActiveId("japan")}
                   onClick={() => setActiveId("japan")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveId("japan");
+                    }
+                  }}
                   tabIndex={0}
                   role="button"
                   aria-label={`${isBn ? JAPAN_NODE.nameBn : JAPAN_NODE.name} — ${
@@ -645,7 +664,7 @@ export function GlobalNetwork() {
                     key={node.id}
                     type="button"
                     onClick={() => setActiveId(node.id)}
-                    className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60a5fa] ${
                       isActive
                         ? "bg-[#2563EB] text-white shadow-sm ring-1 ring-blue-300/60"
                         : "bg-white/10 text-blue-100 border border-white/15 hover:bg-white/20 hover:text-white"
