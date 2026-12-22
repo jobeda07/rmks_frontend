@@ -104,3 +104,13 @@
 .finance-shell .text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 700; }
 .finance-shell .text-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-weight: 700; }
 .finance-shell .text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-weight: 600; }
+
+/* Native Modal Dialog overscroll & backdrop */
+.finance-dialog:modal {
+  overscroll-behavior: contain;
+}
+.finance-dialog::backdrop {
+  background-color: rgba(5, 22, 43, 0.75);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
