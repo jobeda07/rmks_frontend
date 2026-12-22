@@ -59,25 +59,6 @@ export interface JicaJapaneseContent {
     ctaLabel: string;
     stories: GalleryStory[];
   };
-  applicationForm: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    fullNameLabel: string;
-    fullNamePlaceholder: string;
-    fullNameError: string;
-    mobileLabel: string;
-    mobilePlaceholder: string;
-    mobileError: string;
-    genderLabel: string;
-    genderOptions: { value: string; label: string }[];
-    jobInterestLabel: string;
-    jobOptions: string[];
-    callbackNote: string;
-    submitLabel: string;
-    submittingLabel: string;
-    successMessage: string;
-  };
 }
 
 export const jicaJapaneseContentEn: JicaJapaneseContent = {
@@ -219,37 +200,6 @@ export const jicaJapaneseContentEn: JicaJapaneseContent = {
       },
     ],
   },
-  applicationForm: {
-    eyebrow: "Easy Application",
-    title: "Apply to Join the Next Class",
-    subtitle:
-      "Fill in your name and phone number below. Our team will call you and explain everything in simple steps.",
-    fullNameLabel: "Your Full Name",
-    fullNamePlaceholder: "Enter your full name",
-    fullNameError: "Please enter your full name.",
-    mobileLabel: "Your Mobile Number",
-    mobilePlaceholder: "+880 1XXX-XXXXXX",
-    mobileError: "Please enter your mobile number.",
-    genderLabel: "Gender (Men & Women Welcome)",
-    genderOptions: [
-      { value: "Male", label: "Male" },
-      { value: "Female", label: "Female" },
-    ],
-    jobInterestLabel: "Which Job Interests You?",
-    jobOptions: [
-      "General Worker",
-      "Factory Worker",
-      "Agriculture",
-      "Packaging",
-      "Construction",
-      "Not Sure Yet — Help Me Choose",
-    ],
-    callbackNote: "Our friendly staff will call you back within 2 days.",
-    submitLabel: "Send My Application",
-    submittingLabel: "Sending...",
-    successMessage:
-      "Thank you! We received your application and will call you soon.",
-  },
 };
 
 export const jicaJapaneseContentBn: JicaJapaneseContent = {
@@ -390,36 +340,5 @@ export const jicaJapaneseContentBn: JicaJapaneseContent = {
           "জাপানের গ্রিনহাউস কৃষিতে কর্মরত RMKS × JICA নারী ও পুরুষ স্নাতকরা",
       },
     ],
-  },
-  applicationForm: {
-    eyebrow: "সহজ আবেদন",
-    title: "পরবর্তী ক্লাসে যোগ দিতে আবেদন করুন",
-    subtitle:
-      "নিচে আপনার নাম ও মোবাইল নম্বর লিখুন। আমাদের দল আপনাকে ফোন করে সহজভাবে সবকিছু বুঝিয়ে দেবে।",
-    fullNameLabel: "আপনার পূর্ণ নাম",
-    fullNamePlaceholder: "আপনার পূর্ণ নাম লিখুন",
-    fullNameError: "অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।",
-    mobileLabel: "আপনার মোবাইল নম্বর",
-    mobilePlaceholder: "+৮৮০ ১XXX-XXXXXX",
-    mobileError: "অনুগ্রহ করে আপনার মোবাইল নম্বর লিখুন।",
-    genderLabel: "লিঙ্গ (নারী ও পুরুষ উভয়ই স্বাগতম)",
-    genderOptions: [
-      { value: "Male", label: "পুরুষ" },
-      { value: "Female", label: "নারী" },
-    ],
-    jobInterestLabel: "কোন কাজটি আপনার পছন্দ?",
-    jobOptions: [
-      "জেনারেল ওয়ার্কার",
-      "ফ্যাক্টরি ওয়ার্কার",
-      "কৃষি (Agriculture)",
-      "প্যাকেজিং",
-      "নির্মাণ (Construction)",
-      "এখনো নিশ্চিত নই — আমাকে বেছে নিতে সাহায্য করুন",
-    ],
-    callbackNote: "আমাদের বন্ধুত্বপূর্ণ কর্মীরা ২ দিনের মধ্যে আপনাকে ফোন করবেন।",
-    submitLabel: "আবেদন পাঠান",
-    submittingLabel: "পাঠানো হচ্ছে...",
-    successMessage:
-      "ধন্যবাদ! আমরা আপনার আবেদন পেয়েছি এবং শীঘ্রই আপনাকে ফোন করব।",
   },
 };
