@@ -159,7 +159,7 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: notice-marquee 36s linear infinite;
+  animation: notice-marquee 70s linear infinite;
 }
 
 .notice-marquee-container:hover .notice-marquee-track,
