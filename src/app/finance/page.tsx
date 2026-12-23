@@ -5,7 +5,7 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Finance & Bank Support Service — RMKS | Rupali Manab Kalyan Society",
+  title: "Finance & Bank Support Service — RMKS | Rupali Manab Kallyan Society",
   description:
     "All Bank Support Service by RMKS: explore Personal, Home, Vehicle, SME, Agriculture, Expatriate loans, required document checklists, and transparent banking coordination.",
 };

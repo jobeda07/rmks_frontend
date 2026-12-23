@@ -831,25 +831,6 @@ export function FinanceClientShell({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
                 {/* Left 5 Columns: Crisp Editorial Column + Trust Strip */}
                 <div className="lg:col-span-5 flex flex-col items-start gap-5 sm:gap-gutter-lg">
-                  <span
-                    data-component-id="badge-status"
-                    data-component-type="badge"
-                    data-component-variant="status"
-                    role="status"
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-primary-soft text-light-on-primary-soft border border-light-outline-variant"
-                  >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M3 10L12 4L21 10H3Z" fill="#003C92" />
-                      <rect x="5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F" />
-                      <rect x="10.75" y="12" width="2.5" height="6" rx="0.5" fill="#003C92" />
-                      <rect x="16.5" y="12" width="2.5" height="6" rx="0.5" fill="#F0DB3F" />
-                      <rect x="3" y="19" width="18" height="2" rx="1" fill="#003C92" />
-                    </svg>
-                    <span data-design-text-token="label-md" className="font-label text-label-md uppercase tracking-wider">
-                      {isBn ? "সকল ব্যাংক সহায়তা সেবা" : "All Bank Support Service"}
-                    </span>
-                  </span>
-
                   <div className="flex flex-col gap-gutter-sm">
                     <h1
                       data-design-text-token="display-lg"
@@ -1416,7 +1397,7 @@ export function FinanceClientShell({
                   <p data-design-text-token="label-sm" className="font-mono text-label-sm text-navy-muted pt-1">
                     {isBn
                       ? "সূত্র: RMKS/BS/2026/001 — রূপালী মানব কল্যাণ সোসাইটি (RMKS)"
-                      : "Ref: RMKS/BS/2026/001 — Rupali Manab Kalyan Society (RMKS)"}
+                      : "Ref: RMKS/BS/2026/001 — Rupali Manab Kallyan Society (RMKS)"}
                   </p>
                 </div>
 

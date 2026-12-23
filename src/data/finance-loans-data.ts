@@ -51,7 +51,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
         "Access structured personal credit without pledging property collateral, guided step-by-step by RMKS banking advisors.",
       overviewParagraphs: [
         "A Personal Loan is designed to help salaried professionals, regular income earners, and creditworthy individuals meet important financial commitments without liquidating long-term savings or investments. Whether you are managing family events, home furnishing, educational fees, travel, or unexpected household expenses, a structured personal loan provides predictable monthly installments over an agreed tenure.",
-        "Through RMKS (Rupali Manab Kalyan Society), applicants receive end-to-end documentation review, eligibility pre-screening, and institutional coordination across leading commercial banks in Bangladesh. Instead of navigating complex branch requirements alone, our advisory team helps you match your income profile with partner bank policies to improve approval readiness.",
+        "Through RMKS (Rupali Manab Kallyan Society), applicants receive end-to-end documentation review, eligibility pre-screening, and institutional coordination across leading commercial banks in Bangladesh. Instead of navigating complex branch requirements alone, our advisory team helps you match your income profile with partner bank policies to improve approval readiness.",
         "Repayment follows an equal monthly installment (EMI) schedule, allowing borrowers to plan their household cash flow with clarity. Depending on your employer category, net monthly income, and existing credit obligations, partner banks determine the sanctioned limit, profit or interest rate, and tenure.",
       ],
       keyHighlights: {
