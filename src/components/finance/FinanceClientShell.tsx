@@ -1169,7 +1169,7 @@ export function FinanceClientShell({
                       role="tablist"
                       aria-orientation="vertical"
                       aria-label={isBn ? "লোনের নথিপত্রের তালিকা" : "Loan document checklists"}
-                      className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1.5 lg:pb-0 -mx-1 px-1 lg:mx-0 lg:px-0 snap-x snap-proximity"
+                      className="grid grid-cols-2 lg:flex lg:flex-col gap-2"
                     >
                       {DOC_CHECKLIST_CATEGORIES.map((category, index) => {
                         const isSelected = activeDocTab === category.id;
@@ -1189,15 +1189,15 @@ export function FinanceClientShell({
                             tabIndex={isSelected ? 0 : -1}
                             onClick={() => selectDocTab(category.id, index)}
                             onKeyDown={(e) => handleDocTabKeyDown(e, index)}
-                            className={`doc-tab shrink-0 lg:shrink snap-start min-w-[210px] sm:min-w-[230px] lg:min-w-0 flex items-center justify-between gap-3 px-3.5 py-2.5 sm:py-3 rounded-md border-b-4 lg:border-b-0 lg:border-l-4 text-left transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                            className={`doc-tab w-full flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2.5 sm:py-3 rounded-md border-b-4 lg:border-b-0 lg:border-l-4 text-left transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                               isSelected
                                 ? "border-gold bg-light-primary text-light-on-primary"
                                 : "border-transparent bg-navy-deep text-navy-muted hover:text-on-navy hover:bg-light-primary-container"
                             }`}
                           >
-                            <span className="flex items-center gap-3 min-w-0">
+                            <span className="flex items-center gap-2 sm:gap-3 min-w-0">
                               <span
-                                className={`doc-tab-icon w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${
+                                className={`doc-tab-icon w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${
                                   isSelected ? "bg-light-primary-container" : "bg-navy"
                                 }`}
                                 aria-hidden="true"
@@ -1205,7 +1205,7 @@ export function FinanceClientShell({
                                 {category.tabIcon}
                               </span>
                               <span className="flex flex-col min-w-0">
-                                <span data-design-text-token="label-lg" className="font-label text-label-lg truncate">
+                                <span data-design-text-token="label-lg" className="font-label text-xs sm:text-label-lg leading-tight lg:truncate">
                                   {isBn ? category.titleBn : category.titleEn}
                                 </span>
                                 <span
