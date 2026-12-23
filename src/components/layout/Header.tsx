@@ -192,11 +192,11 @@ export function Header({ settings, navigation }: HeaderProps) {
                 priority
               />
             </span>
-            <span className="min-w-0 flex flex-col">
-              <span className="font-headline text-[11px] sm:text-base md:text-[17px] font-bold tracking-wide text-white leading-tight truncate">
+            <span className="hidden sm:flex min-w-0 flex-col">
+              <span className="font-headline text-base md:text-[17px] font-bold tracking-wide text-white leading-tight truncate">
                 {orgTitle}
               </span>
-              <span className="text-[9px] sm:text-xs text-blue-100/85 leading-tight truncate mt-0.5">
+              <span className="text-xs text-blue-100/85 leading-tight truncate mt-0.5">
                 {orgTagline}
               </span>
             </span>
@@ -271,33 +271,35 @@ export function Header({ settings, navigation }: HeaderProps) {
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center gap-1 p-1 rounded-full border border-white/25 bg-[#001d54]/70"
+              className="inline-flex items-center rounded-md border border-white/25 bg-[#0a2f6c]/80 overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => setLanguage("EN")}
                 aria-label="Switch to English"
                 aria-pressed={language === "EN"}
-                className={`w-6 h-6 rounded-full overflow-hidden transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs leading-none transition-colors cursor-pointer ${
                   language === "EN"
-                    ? "ring-2 ring-accent-gold scale-105 opacity-100"
-                    : "opacity-65 hover:opacity-100"
+                    ? "bg-accent-gold text-on-accent-gold font-bold"
+                    : "text-white/90 hover:text-white hover:bg-white/10 font-medium"
                 }`}
               >
-                <UkFlagIcon className="w-full h-full" />
+                <UkFlagIcon className="w-4 h-3" />
+                <span>EN</span>
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage("BN")}
                 aria-label="বাংলা ভাষায় পরিবর্তন করুন"
                 aria-pressed={language === "BN"}
-                className={`w-6 h-6 rounded-full overflow-hidden transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs leading-none transition-colors cursor-pointer ${
                   language === "BN"
-                    ? "ring-2 ring-accent-gold scale-105 opacity-100"
-                    : "opacity-65 hover:opacity-100"
+                    ? "bg-accent-gold text-on-accent-gold font-bold"
+                    : "text-white/90 hover:text-white hover:bg-white/10 font-medium"
                 }`}
               >
-                <BdFlagIcon className="w-full h-full" />
+                <BdFlagIcon className="w-4 h-3" />
+                <span>বাং</span>
               </button>
             </div>
           </div>
@@ -695,25 +697,59 @@ export function Header({ settings, navigation }: HeaderProps) {
                       </button>
                     </div>
 
-                    {isMegaOpen && (
-                      <div
-                        id={`dropdown-${item.href}`}
-                        className="absolute left-0 top-full pt-2 z-50"
-                      >
-                        <div className="w-52 rounded-xl bg-white border border-outline-variant border-t-[3px] border-t-primary-brand shadow-xl py-2.5 px-2 flex flex-col gap-0.5">
-                          {item.dropdownItems.map((subItem) => (
-                            <Link
-                              key={`${subItem.href}-${subItem.label}`}
-                              href={subItem.href}
-                              onClick={() => setOpenMegaMenuHref(null)}
-                              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-heading-text hover:text-primary-brand hover:bg-light-background/80 transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand"
-                            >
-                              {subItem.label}
-                            </Link>
-                          ))}
+                    {isMegaOpen &&
+                      (hasDescriptions ? (
+                        <div
+                          id={`dropdown-${item.href}`}
+                          className="absolute inset-x-0 top-full z-50 flex justify-center px-6 pt-2 pointer-events-none"
+                        >
+                          <div className="w-full max-w-5xl rounded-2xl border border-outline-variant border-t-[3px] border-t-primary-brand bg-white shadow-xl p-5 pointer-events-auto">
+                            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1">
+                              {item.dropdownItems.map((subItem) => (
+                                <Link
+                                  key={`${subItem.href}-${subItem.label}`}
+                                  href={subItem.href}
+                                  onClick={() => setOpenMegaMenuHref(null)}
+                                  className="group rounded-xl px-4 py-3 hover:bg-light-background transition-colors duration-150 flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <span className="block text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors">
+                                      {subItem.label}
+                                    </span>
+                                    {subItem.description && (
+                                      <span className="mt-0.5 block text-xs text-body-text leading-snug">
+                                        {subItem.description}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <ArrowRight
+                                    className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      ) : (
+                        <div
+                          id={`dropdown-${item.href}`}
+                          className="absolute left-0 top-full pt-2 z-50"
+                        >
+                          <div className="min-w-56 w-max max-w-xs max-h-[75vh] overflow-y-auto rounded-xl bg-white border border-outline-variant border-t-[3px] border-t-primary-brand shadow-xl py-2.5 px-2 flex flex-col gap-0.5">
+                            {item.dropdownItems.map((subItem) => (
+                              <Link
+                                key={`${subItem.href}-${subItem.label}`}
+                                href={subItem.href}
+                                onClick={() => setOpenMegaMenuHref(null)}
+                                className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-heading-text hover:text-primary-brand hover:bg-light-background/80 transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand"
+                              >
+                                {subItem.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
                   </li>
                 );
               }
@@ -791,7 +827,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                 {navigation.map((item, index) => {
                   const isActive = isNavItemActive(item, index);
                   const subItems = item.megaMenu
-                    ? item.megaMenu.items.slice(0, 6)
+                    ? item.megaMenu.items.slice(0, 10)
                     : item.dropdownItems ?? [];
                   const hasSubmenu = subItems.length > 0;
                   const isSubmenuOpen = openMobileMegaHref === item.href;
