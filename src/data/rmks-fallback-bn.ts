@@ -135,7 +135,62 @@ export const rmksFallbackDataBn: HomePageData = {
         },
       },
     },
-    { label: "ফিন্যান্স", href: "/finance" },
+    {
+      label: "ফিন্যান্স",
+      href: "/finance",
+      dropdownItems: [
+        {
+          label: "ব্যক্তিগত ঋণ (Personal Loan)",
+          description: "পারিবারিক ও জরুরি প্রয়োজনে জামানতবিহীন ঋণ",
+          href: "/finance/personal-loan",
+        },
+        {
+          label: "এসএমই ও ব্যবসা ঋণ",
+          description: "ট্রেডিং, কারখানা ও ব্যবসা সম্প্রসারণের মূলধন",
+          href: "/finance/sme-business-loan",
+        },
+        {
+          label: "গৃহ ও সম্পত্তি ঋণ",
+          description: "ফ্ল্যাট ক্রয়, বাড়ি নির্মাণ ও সংস্কার অর্থায়ন",
+          href: "/finance/home-loan",
+        },
+        {
+          label: "কৃষি ও খামার ঋণ",
+          description: "ফসল, ডেইরি, পোল্ট্রি ও মৎস্য চাষের স্বল্প সুদের ঋণ",
+          href: "/finance/agriculture-loan",
+        },
+        {
+          label: "শিক্ষা ঋণ (Education Loan)",
+          description: "দেশ ও বিদেশে উচ্চশিক্ষার টিউশন ফি সহায়তা",
+          href: "/finance/education-loan",
+        },
+        {
+          label: "নারী উদ্যোক্তা ঋণ",
+          description: "নারী পরিচালিত ব্যবসার জন্য বিশেষ স্বল্প সুদের ঋণ",
+          href: "/finance/women-entrepreneur-loan",
+        },
+        {
+          label: "গাড়ি ও যানবাহন ঋণ",
+          description: "নতুন, রিকন্ডিশন্ড ও ব্যবহৃত গাড়ির অটো ফিন্যান্স",
+          href: "/finance/car-loan",
+        },
+        {
+          label: "প্রবাসী ও অভিবাসন ঋণ",
+          description: "বৈধ ভিসা ও বিএমইটি ছাড়পত্রে নিরাপদ অভিবাসন ঋণ",
+          href: "/finance/probashi-migration-loan",
+        },
+        {
+          label: "চিকিৎসা ও স্বাস্থ্য ঋণ",
+          description: "জরুরি চিকিৎসা ও হাসপাতালের বিলের অগ্রাধিকার ঋণ",
+          href: "/finance/medical-loan",
+        },
+        {
+          label: "চলতি মূলধন ঋণ (CC/OD)",
+          description: "ব্যবসার দৈনন্দিন লেনদেনে রিভলভিং মূলধন সুবিধা",
+          href: "/finance/working-capital-loan",
+        },
+      ],
+    },
     { label: "JICA জাপানিজ", href: "/jica-japanese" },
     {
       label: "সংবাদ ও ইভেন্ট",
