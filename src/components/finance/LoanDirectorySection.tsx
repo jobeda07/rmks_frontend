@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { FINANCE_LOAN_MAP } from "@/data/finance-loans-data";
 
 interface LoanDirectoryItem {
   id: string;
@@ -802,7 +804,7 @@ export function LoanDirectorySection() {
             aria-label={
               isBn ? "ব্যাংকিং ও লোনের ক্যাটাগরি" : "Banking and loan categories"
             }
-            className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-proximity"
+            className="flex flex-wrap items-center gap-2 sm:gap-2.5"
           >
             {LOAN_CATEGORIES.map((category, index) => {
               const isSelected = category.id === activeCategory.id;
@@ -823,9 +825,9 @@ export function LoanDirectorySection() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectCategory(category.id, index)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`cat-tab shrink-0 snap-start whitespace-nowrap px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full border font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
+                  className={`cat-tab relative inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full border font-label text-sm sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                     isSelected
-                      ? "bg-light-primary text-light-on-primary border-light-primary"
+                      ? "bg-light-primary text-light-on-primary border-light-primary shadow-sm after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:border-b-2 after:border-current after:opacity-70"
                       : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"
                   }`}
                 >
@@ -877,11 +879,9 @@ export function LoanDirectorySection() {
                 const bnItem = activeBn?.items[item.id];
                 const itemTitle = isBn && bnItem ? bnItem.title : item.title;
                 const itemDesc = isBn && bnItem ? bnItem.desc : item.desc;
-                return (
-                  <article
-                    key={item.id}
-                    className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-sm hover:border-light-primary transition-colors duration-state-change"
-                  >
+                const detailSlug = FINANCE_LOAN_MAP[item.id] ? item.id : null;
+                const cardBody = (
+                  <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-sm hover:border-light-primary transition-colors duration-state-change">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         {item.icon}
@@ -906,6 +906,20 @@ export function LoanDirectorySection() {
                       {itemDesc}
                     </p>
                   </article>
+                );
+
+                return detailSlug ? (
+                  <Link
+                    key={item.id}
+                    href={`/finance/${detailSlug}`}
+                    className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                  >
+                    {cardBody}
+                  </Link>
+                ) : (
+                  <div key={item.id} className="h-full">
+                    {cardBody}
+                  </div>
                 );
               })}
             </div>
