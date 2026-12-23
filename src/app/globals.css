@@ -146,6 +146,33 @@ body {
   }
 }
 
+@keyframes notice-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.notice-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: notice-marquee 36s linear infinite;
+}
+
+.notice-marquee-container:hover .notice-marquee-track,
+.notice-marquee-container:focus-within .notice-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-marquee-track {
+    animation: none;
+  }
+}
+
 .network-signal {
   stroke-dasharray: 16 184;
   stroke-dashoffset: 100;
