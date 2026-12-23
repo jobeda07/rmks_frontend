@@ -105,13 +105,28 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/#projects" className="hover:text-accent-gold transition-colors">
+                <Link href="/finance" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "ফিন্যান্স" : "Finance"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/our-project-and-service" className="hover:text-accent-gold transition-colors">
                   {isBn ? "আমাদের প্রকল্প" : "Our Projects"}
                 </Link>
               </li>
               <li>
-                <Link href="/#focus-areas" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "আমাদের সেবাসমূহ" : "Our Services"}
+                <Link href="/jica-japanese" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "JICA জাপানিজ" : "JICA Japanese"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/notices" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "নোটিশ" : "Notice"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "গ্যালারি" : "Gallery"}
                 </Link>
               </li>
               <li>
