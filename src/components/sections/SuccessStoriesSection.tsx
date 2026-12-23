@@ -285,9 +285,9 @@ export function SuccessStoriesSection() {
         </div>
 
         {/* Featured Story Card */}
-        <article className="mt-8 rounded-2xl overflow-hidden border border-white/20 bg-primary-brand/35 shadow-xl grid grid-cols-1 lg:grid-cols-12">
+        <article className="mt-8 rounded-2xl overflow-hidden border border-white/20 bg-white shadow-xl grid grid-cols-1 lg:grid-cols-12">
           {/* Left Photo */}
-          <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] bg-deep-brand">
+          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] lg:min-h-[400px] bg-deep-brand">
             <Image
               src={activeStory.image.src}
               alt={activeStory.image.alt}
@@ -298,31 +298,35 @@ export function SuccessStoriesSection() {
           </div>
 
           {/* Right Quote & Member Details */}
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-accent-gold text-xs sm:text-sm font-semibold">
+              <div className="inline-flex items-center gap-2 text-primary-brand text-xs sm:text-sm font-semibold">
                 <Quote className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
                   {activeStory.location} &middot; {activeStory.trade}
                 </span>
               </div>
 
-              <blockquote className="font-headline text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug mt-4">
+              <blockquote className="font-headline text-xl sm:text-2xl lg:text-[26px] font-bold text-deep-brand leading-snug mt-4">
                 &ldquo;{activeStory.quote}&rdquo;
               </blockquote>
+
+              <p className="mt-3 text-sm sm:text-base text-deep-brand/80 leading-relaxed">
+                {activeStory.description}
+              </p>
             </div>
 
-            <div className="border-t border-white/15 pt-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="border-t border-deep-brand/15 pt-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-col">
-                <span className="font-headline text-base sm:text-lg font-bold text-white">
+                <span className="font-headline text-base sm:text-lg font-bold text-deep-brand">
                   {activeStory.name}
                 </span>
-                <span className="text-xs sm:text-sm text-white/70">
+                <span className="text-xs sm:text-sm text-deep-brand/70">
                   {activeStory.memberSince}
                 </span>
               </div>
 
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-accent-gold text-on-accent-gold text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-md bg-accent-gold text-on-accent-gold text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
                 {activeStory.badge}
               </span>
             </div>
