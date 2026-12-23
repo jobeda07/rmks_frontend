@@ -4,7 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -20,8 +20,57 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLanguage: () => {},
 });
 
+const STORAGE_KEY = "rmks-language";
+const LANGUAGE_EVENT = "rmks-language-change";
+
+function subscribeLanguage(callback: () => void): () => void {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) {
+      callback();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(LANGUAGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(LANGUAGE_EVENT, callback);
+  };
+}
+
+function getLanguageSnapshot(): Language {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "BN" || saved === "EN") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return "EN";
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "EN";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("EN");
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
+
+  const setLanguage = (lang: Language) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.dispatchEvent(new Event(LANGUAGE_EVENT));
+    } catch {
+      // Ignore storage access errors
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = language === "BN" ? "bn" : "en";
