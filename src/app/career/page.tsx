@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Career & Open Positions — RMKS | Rupali Manab Kalyan Society",
+  title: "Career & Open Positions — RMKS | Rupali Manab Kallyan Society",
   description:
-    "Explore open career opportunities at RMKS (Rupali Manab Kalyan Society) across microfinance, banking advisory, education, healthcare, legal aid, and youth skills training.",
+    "Explore open career opportunities at RMKS (Rupali Manab Kallyan Society) across microfinance, banking advisory, education, healthcare, legal aid, and youth skills training.",
 };
 
 async function CareerContent() {

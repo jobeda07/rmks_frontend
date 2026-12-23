@@ -5,7 +5,7 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Our Projects & Services — RMKS | Rupali Manab Kalyan Society",
+  title: "Our Projects & Services — RMKS | Rupali Manab Kallyan Society",
   description:
     "Explore all RMKS projects and services across microfinance, bank loan support, education, healthcare, real estate, legal aid, and youth employment.",
 };

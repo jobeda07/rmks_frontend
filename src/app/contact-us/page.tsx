@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Contact Us — RMKS | Rupali Manab Kalyan Society",
+  title: "Contact Us — RMKS | Rupali Manab Kallyan Society",
   description:
-    "Contact RMKS (Rupali Manab Kalyan Society) head office and program coordination desks for microfinance, education admissions, healthcare, real estate, and legal aid inquiries.",
+    "Contact RMKS (Rupali Manab Kallyan Society) head office and program coordination desks for microfinance, education admissions, healthcare, real estate, and legal aid inquiries.",
 };
 
 async function ContactUsContent() {
