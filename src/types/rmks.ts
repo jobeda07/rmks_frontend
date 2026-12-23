@@ -174,7 +174,9 @@ export interface SiteSettings {
   contact: ContactInfo;
   socialLinks: {
     facebook?: string;
+    youtube?: string;
     linkedin?: string;
+    instagram?: string;
     email?: string;
   };
 }
