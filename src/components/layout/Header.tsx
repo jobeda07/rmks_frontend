@@ -150,7 +150,7 @@ export function Header({ settings, navigation }: HeaderProps) {
       return pathname === "/jica-japanese";
     }
     if (item.href === "/finance") {
-      return pathname === "/finance";
+      return pathname === "/finance" || pathname.startsWith("/finance/");
     }
     if (item.href === "/news") {
       return (
@@ -165,12 +165,12 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const orgTitle =
     language === "BN"
-      ? "রূপালী মানব কল্যাণ সোসাইটি"
-      : "RUPALI MANAB KALYAN SOCIETY";
+      ? "রূপালী মানব কল্যাণ সোসাইটি ফাইন্যান্স"
+      : "RUPALI MANAB KALLYAN SOCIETY FINANCE";
   const orgTagline =
     language === "BN"
-      ? "সারা বাংলাদেশে জনগোষ্ঠীর ক্ষমতায়নে নিবেদিত"
-      : "Empowering Communities Across Bangladesh";
+      ? "অল ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ"
+      : "All Bank Support Service Bangladesh";
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
