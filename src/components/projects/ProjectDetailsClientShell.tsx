@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { PROJECT_DETAILS_MAP } from "@/data/project-details-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
@@ -238,9 +238,5 @@ function ProjectDetailsView({
 }
 
 export function ProjectDetailsClientShell(props: ProjectDetailsClientShellProps) {
-  return (
-    <LanguageProvider>
-      <ProjectDetailsView {...props} />
-    </LanguageProvider>
-  );
+  return <ProjectDetailsView {...props} />;
 }

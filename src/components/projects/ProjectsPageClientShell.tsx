@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
@@ -14,7 +13,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem, ProjectItem, SiteSettings } from "@/types/rmks";
 
 interface ProjectsPageClientShellProps {
@@ -206,13 +205,26 @@ function ProjectsDirectoryView({
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const meta = getProjectMeta(project.slug);
-      const sectorMatch = activeSector === "all" || meta.sector === activeSector;
-      const statusMatch =
-        activeStatus === "all" || meta.status === activeStatus;
-      return sectorMatch && statusMatch;
-    });
+    const statusPriority = (slug: string, status: Exclude<StatusKey, "all">) => {
+      if (slug === "bank-loan-support") return 0;
+      if (status === "running") return 1;
+      if (status === "upcoming") return 2;
+      return 3;
+    };
+
+    return projects
+      .filter((project) => {
+        const meta = getProjectMeta(project.slug);
+        const sectorMatch = activeSector === "all" || meta.sector === activeSector;
+        const statusMatch =
+          activeStatus === "all" || meta.status === activeStatus;
+        return sectorMatch && statusMatch;
+      })
+      .sort((a, b) => {
+        const aPriority = statusPriority(a.slug, getProjectMeta(a.slug).status);
+        const bPriority = statusPriority(b.slug, getProjectMeta(b.slug).status);
+        return aPriority - bPriority;
+      });
   }, [projects, activeSector, activeStatus]);
 
   const totalItems = filteredProjects.length;
@@ -246,14 +258,6 @@ function ProjectsDirectoryView({
         <section className="bg-[#00174A] text-white py-8 sm:py-10 border-b-4 border-[#D5A52E]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 min-w-0">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DBE1FF] hover:text-[#D5A52E] transition-colors w-fit mb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5A52E] rounded"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isBn ? "হোমে ফিরে যান" : "Back to Home"}</span>
-              </Link>
-
               <span className="font-label text-xs font-bold uppercase tracking-wider text-[#D5A52E]">
                 {isBn ? "RMKS কার্যক্রম তালিকা" : "RMKS PROGRAM DIRECTORY"}
               </span>
@@ -294,8 +298,8 @@ function ProjectsDirectoryView({
         <section id="directory" className="py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Filter Sidebar */}
-            <aside className="lg:col-span-4 flex flex-col gap-6">
-              <div className="bg-white border border-[#C4C6D3] rounded-lg p-6 flex flex-col gap-4">
+            <aside className="lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
+              <div className="hidden lg:flex bg-white border border-[#C4C6D3] rounded-lg p-6 flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-title text-lg font-bold text-[#00174A]">
                     {isBn ? "খাত অনুযায়ী ফিল্টার" : "Filter by Sector"}
@@ -465,7 +469,7 @@ function ProjectsDirectoryView({
             </aside>
 
             {/* Right Detailed Project Rows */}
-            <div className="lg:col-span-8 flex flex-col gap-6 min-w-0">
+            <div className="lg:col-span-8 flex flex-col gap-6 min-w-0 order-1 lg:order-2">
               {visibleProjects.length === 0 ? (
                 <div className="bg-white border border-[#C4C6D3] rounded-lg p-10 text-center flex flex-col items-center gap-3">
                   <p className="font-title text-lg font-bold text-[#00174A]">
@@ -489,26 +493,50 @@ function ProjectsDirectoryView({
               ) : (
                 visibleProjects.map((project) => {
                   const meta = getProjectMeta(project.slug);
+                  const isUpcoming = meta.status === "upcoming";
                   const categoryLabel = isBn ? meta.badgeBn : meta.badgeEn;
                   const footerLabel = isBn ? meta.footerNoteBn : meta.footerNoteEn;
 
                   return (
                     <article
                       key={project.id}
-                      className="bg-white border border-[#C4C6D3] rounded-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-200 hover:shadow-md hover:border-[#004FCF]/60"
+                      className={`relative rounded-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 border border-[#C4C6D3] transition-shadow duration-200 ${
+                        isUpcoming
+                          ? "bg-[#F4F5FA] cursor-not-allowed select-none"
+                          : "bg-white hover:shadow-md hover:border-[#004FCF]/60"
+                      }`}
                     >
-                      <Link
-                        href={`/our-project-and-service/${project.slug}`}
-                        className="relative sm:col-span-4 w-full aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[210px] bg-[#EEF0FF] block group"
-                      >
-                        <Image
-                          src={project.image.src}
-                          alt={project.image.alt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 280px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      {isUpcoming && (
+                        <div
+                          className="absolute inset-0 bg-[#00174A]/15 backdrop-grayscale-[30%] pointer-events-none z-10"
+                          aria-hidden="true"
                         />
-                      </Link>
+                      )}
+
+                      {isUpcoming ? (
+                        <div className="relative sm:col-span-4 w-full aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[210px] bg-[#EEF0FF] block">
+                          <Image
+                            src={project.image.src}
+                            alt={project.image.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 280px"
+                            className="object-cover opacity-80 grayscale-[35%]"
+                          />
+                        </div>
+                      ) : (
+                        <Link
+                          href={`/our-project-and-service/${project.slug}`}
+                          className="relative sm:col-span-4 w-full aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[210px] bg-[#EEF0FF] block group"
+                        >
+                          <Image
+                            src={project.image.src}
+                            alt={project.image.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 280px"
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        </Link>
+                      )}
 
                       <div className="sm:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
                         <div className="flex flex-col gap-2">
@@ -559,12 +587,16 @@ function ProjectsDirectoryView({
                           </div>
 
                           <h2 className="font-display text-xl sm:text-[22px] font-bold text-[#00174A] leading-snug">
-                            <Link
-                              href={`/our-project-and-service/${project.slug}`}
-                              className="hover:text-[#004FCF] transition-colors"
-                            >
-                              {project.title}
-                            </Link>
+                            {isUpcoming ? (
+                              <span>{project.title}</span>
+                            ) : (
+                              <Link
+                                href={`/our-project-and-service/${project.slug}`}
+                                className="hover:text-[#004FCF] transition-colors"
+                              >
+                                {project.title}
+                              </Link>
+                            )}
                           </h2>
 
                           <p className="font-body text-sm text-[#444651] leading-relaxed">
@@ -577,13 +609,23 @@ function ProjectsDirectoryView({
                             {footerLabel}
                           </span>
 
-                          <Link
-                            href={`/our-project-and-service/${project.slug}`}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#00174A] text-white hover:bg-[#002A77] transition-colors font-label text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
-                          >
-                            <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
-                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                          </Link>
+                          {isUpcoming ? (
+                            <span
+                              aria-disabled="true"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#C4C6D3]/60 text-[#444651] font-label text-xs font-bold cursor-not-allowed"
+                            >
+                              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{isBn ? "আসন্ন কার্যক্রম" : "Coming Soon"}</span>
+                            </span>
+                          ) : (
+                            <Link
+                              href={`/our-project-and-service/${project.slug}`}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#00174A] text-white hover:bg-[#002A77] transition-colors font-label text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
+                            >
+                              <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
+                              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </article>
@@ -668,9 +710,5 @@ function ProjectsDirectoryView({
 }
 
 export function ProjectsPageClientShell(props: ProjectsPageClientShellProps) {
-  return (
-    <LanguageProvider>
-      <ProjectsDirectoryView {...props} />
-    </LanguageProvider>
-  );
+  return <ProjectsDirectoryView {...props} />;
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   boardMembersContentBn,
   boardMembersContentEn,
@@ -115,9 +115,5 @@ function BoardMembersView({
 }
 
 export function BoardMembersClientShell(props: BoardMembersClientShellProps) {
-  return (
-    <LanguageProvider>
-      <BoardMembersView {...props} />
-    </LanguageProvider>
-  );
+  return <BoardMembersView {...props} />;
 }
