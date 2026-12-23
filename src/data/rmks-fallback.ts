@@ -135,7 +135,62 @@ export const rmksFallbackData: HomePageData = {
         },
       },
     },
-    { label: "Finance", href: "/finance" },
+    {
+      label: "Finance",
+      href: "/finance",
+      dropdownItems: [
+        {
+          label: "Personal Loan",
+          description: "Unsecured financing for personal & family needs",
+          href: "/finance/personal-loan",
+        },
+        {
+          label: "SME Business Loan",
+          description: "Growth capital for trading, workshops & SMEs",
+          href: "/finance/sme-business-loan",
+        },
+        {
+          label: "Home & Property Loan",
+          description: "Long-term apartment, construction & home finance",
+          href: "/finance/home-loan",
+        },
+        {
+          label: "Agriculture & Dairy Loan",
+          description: "Seasonal crops, dairy, poultry & fisheries credit",
+          href: "/finance/agriculture-loan",
+        },
+        {
+          label: "Education Loan",
+          description: "Tuition & academic support at home or abroad",
+          href: "/finance/education-loan",
+        },
+        {
+          label: "Women Entrepreneur Loan",
+          description: "Preferential low-rate credit for women-led businesses",
+          href: "/finance/women-entrepreneur-loan",
+        },
+        {
+          label: "Vehicle & Car Loan",
+          description: "Auto finance for new, reconditioned & used cars",
+          href: "/finance/car-loan",
+        },
+        {
+          label: "Probashi / Migration Loan",
+          description: "Safe overseas employment financing with BMET clearance",
+          href: "/finance/probashi-migration-loan",
+        },
+        {
+          label: "Medical & Healthcare Loan",
+          description: "Priority financing for hospital & surgical expenses",
+          href: "/finance/medical-loan",
+        },
+        {
+          label: "Working Capital Loan",
+          description: "Revolving CC & OD liquidity for daily operations",
+          href: "/finance/working-capital-loan",
+        },
+      ],
+    },
     { label: "JICA Japanese", href: "/jica-japanese" },
     {
       label: "News & Events",
