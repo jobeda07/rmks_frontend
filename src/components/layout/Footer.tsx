@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, Mail, Share2 } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { useLanguage } from "@/context/LanguageContext";
 import type { SiteSettings } from "@/types/rmks";
@@ -33,27 +32,58 @@ export function Footer({ settings }: FooterProps) {
             <p className="text-sm leading-relaxed text-light-gold max-w-sm">
               {settings.footerDescription}
             </p>
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex items-center gap-2.5 pt-1">
               <a
                 href={settings.socialLinks.facebook || "#contact"}
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-full border border-accent-gold flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold transition-colors duration-150"
+                aria-label="RMKS Facebook"
+                className="w-9 h-9 rounded-full border border-accent-gold/60 flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold hover:border-accent-gold transition-colors duration-150"
               >
-                <Globe className="w-4 h-4" aria-hidden="true" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.2-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H7.6v3h2.7v8h3.2z" />
+                </svg>
+              </a>
+              <a
+                href={settings.socialLinks.youtube || "#contact"}
+                aria-label="RMKS YouTube"
+                className="w-9 h-9 rounded-full border border-accent-gold/60 flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold hover:border-accent-gold transition-colors duration-150"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
               </a>
               <a
                 href={settings.socialLinks.linkedin || "#contact"}
-                aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full border border-accent-gold flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold transition-colors duration-150"
+                aria-label="RMKS LinkedIn"
+                className="w-9 h-9 rounded-full border border-accent-gold/60 flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold hover:border-accent-gold transition-colors duration-150"
               >
-                <Share2 className="w-4 h-4" aria-hidden="true" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13c0-3-1.6-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.5H10V19h3.3v-5.5c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V19h3.3V13z" />
+                </svg>
               </a>
               <a
-                href={settings.socialLinks.email || "#contact"}
-                aria-label="Email"
-                className="w-9 h-9 rounded-full border border-accent-gold flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold transition-colors duration-150"
+                href={settings.socialLinks.instagram || "#contact"}
+                aria-label="RMKS Instagram"
+                className="w-9 h-9 rounded-full border border-accent-gold/60 flex items-center justify-center text-accent-gold hover:bg-accent-gold hover:text-on-accent-gold hover:border-accent-gold transition-colors duration-150"
               >
-                <Mail className="w-4 h-4" aria-hidden="true" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm9.6 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                </svg>
               </a>
             </div>
           </div>
