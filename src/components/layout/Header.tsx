@@ -509,35 +509,65 @@ export function Header({ settings, navigation }: HeaderProps) {
                               <div className="col-span-9 grid grid-cols-2 gap-x-4 gap-y-1 content-center py-1">
                                 {item.megaMenu.items
                                   .slice(0, 6)
-                                  .map((subItem) => (
-                                    <Link
-                                      key={`${subItem.href}-${subItem.label}`}
-                                      href={subItem.href}
-                                      onClick={() => setOpenMegaMenuHref(null)}
-                                      className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
-                                    >
-                                      <span className="w-10 h-10 rounded-xl bg-light-background border border-outline-variant/60 text-deep-brand group-hover:bg-deep-brand group-hover:text-white group-hover:border-deep-brand transition-colors duration-150 flex items-center justify-center shrink-0">
-                                        <ProjectMenuIcon
-                                          label={subItem.label}
-                                          className="w-5 h-5"
-                                        />
-                                      </span>
-                                      <div className="min-w-0 flex-1">
-                                        <div className="flex items-center justify-between gap-2">
-                                          <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors truncate">
-                                            {subItem.label}
-                                          </span>
-                                          <ArrowRight
-                                            className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
-                                            aria-hidden="true"
+                                  .map((subItem) =>
+                                    subItem.disabled ? (
+                                      <div
+                                        key={`${subItem.href}-${subItem.label}`}
+                                        aria-disabled="true"
+                                        className="rounded-xl px-3.5 py-3 bg-light-background/50 opacity-60 cursor-not-allowed select-none flex items-center gap-3"
+                                      >
+                                        <span className="w-10 h-10 rounded-xl bg-light-background border border-outline-variant/60 text-body-text flex items-center justify-center shrink-0">
+                                          <ProjectMenuIcon
+                                            label={subItem.label}
+                                            className="w-5 h-5"
                                           />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex items-center justify-between gap-2">
+                                            <span className="text-sm font-semibold text-body-text truncate">
+                                              {subItem.label}
+                                            </span>
+                                            <span className="px-2 py-0.5 rounded bg-[#FFEFD4] text-[#261A00] text-[10px] font-bold shrink-0">
+                                              {language === "BN"
+                                                ? "আসন্ন"
+                                                : "Upcoming"}
+                                            </span>
+                                          </div>
+                                          <p className="mt-0.5 text-xs text-body-text/80 leading-snug line-clamp-1">
+                                            {subItem.description}
+                                          </p>
                                         </div>
-                                        <p className="mt-0.5 text-xs text-body-text leading-snug line-clamp-1">
-                                          {subItem.description}
-                                        </p>
                                       </div>
-                                    </Link>
-                                  ))}
+                                    ) : (
+                                      <Link
+                                        key={`${subItem.href}-${subItem.label}`}
+                                        href={subItem.href}
+                                        onClick={() => setOpenMegaMenuHref(null)}
+                                        className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                      >
+                                        <span className="w-10 h-10 rounded-xl bg-light-background border border-outline-variant/60 text-deep-brand group-hover:bg-deep-brand group-hover:text-white group-hover:border-deep-brand transition-colors duration-150 flex items-center justify-center shrink-0">
+                                          <ProjectMenuIcon
+                                            label={subItem.label}
+                                            className="w-5 h-5"
+                                          />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex items-center justify-between gap-2">
+                                            <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors truncate">
+                                              {subItem.label}
+                                            </span>
+                                            <ArrowRight
+                                              className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
+                                              aria-hidden="true"
+                                            />
+                                          </div>
+                                          <p className="mt-0.5 text-xs text-body-text leading-snug line-clamp-1">
+                                            {subItem.description}
+                                          </p>
+                                        </div>
+                                      </Link>
+                                    )
+                                  )}
                               </div>
                             </div>
                           ) : (
@@ -887,6 +917,33 @@ export function Header({ settings, navigation }: HeaderProps) {
                                 Boolean(s.imageSrc)
                               )
                             );
+                            if (subItem.disabled) {
+                              return (
+                                <div
+                                  key={`${subItem.href}-${subItem.label}`}
+                                  aria-disabled="true"
+                                  className="flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-blue-100/50 py-1.5 px-2 rounded cursor-not-allowed select-none"
+                                >
+                                  <span className="flex items-center gap-2.5 min-w-0">
+                                    {isProjectMenu && (
+                                      <span className="w-7 h-7 rounded-md bg-white/5 border border-white/10 text-blue-100/50 flex items-center justify-center shrink-0">
+                                        <ProjectMenuIcon
+                                          label={subItem.label}
+                                          className="w-4 h-4"
+                                        />
+                                      </span>
+                                    )}
+                                    <span className="leading-snug truncate">
+                                      {subItem.label}
+                                    </span>
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded bg-[#FFEFD4]/90 text-[#261A00] text-[10px] font-bold shrink-0">
+                                    {language === "BN" ? "আসন্ন" : "Upcoming"}
+                                  </span>
+                                </div>
+                              );
+                            }
+
                             return (
                               <Link
                                 key={`${subItem.href}-${subItem.label}`}

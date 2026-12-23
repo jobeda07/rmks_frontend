@@ -22,9 +22,9 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "RMKS — Rupali Manab Kalyan Society | Empowering Communities",
+  title: "RMKS — Rupali Manab Kallyan Society | Empowering Communities",
   description:
-    "RMKS (Rupali Manab Kalyan Society) is committed to creating opportunities and contributing to social and economic development through financial inclusion, education, healthcare, housing, and legal empowerment.",
+    "RMKS (Rupali Manab Kallyan Society) is committed to creating opportunities and contributing to social and economic development through financial inclusion, education, healthcare, housing, and legal empowerment.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

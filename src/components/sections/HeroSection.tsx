@@ -34,7 +34,7 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     image: "/images/banner/banner_01.svg",
-    alt: "RMKS Banner 1 — Rupali Manab Kalyan Society",
+    alt: "RMKS Banner 1 — Rupali Manab Kallyan Society",
     href: "/our-project-and-service",
     en: {
       eyebrow: "RMKS Microfinance & Community",
