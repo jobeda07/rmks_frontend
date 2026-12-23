@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none" role="img" aria-label="RMKS — Rupali Manab Kalyan Society">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none" role="img" aria-label="RMKS — Rupali Manab Kallyan Society">
   <rect x="2" y="4" width="48" height="48" rx="10" fill="#002A77" />
   <rect x="6" y="8" width="40" height="40" rx="8" stroke="#D5A52E" stroke-width="2" />
   <path d="M16 37V19H25.5C29.5 19 32 21.2 32 24.7C32 27.4 30.4 29.4 27.8 30.1L32.5 37H27.7L23.5 30.6H20.2V37H16ZM20.2 27.2H25C26.9 27.2 27.9 26.2 27.9 24.7C27.9 23.2 26.9 22.3 25 22.3H20.2V27.2Z" fill="#FFFFFF" />
   <circle cx="38" cy="20" r="3" fill="#D5A52E" />
   <text x="62" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#002A77" letter-spacing="0.5">RMKS</text>
-  <text x="62" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#5C5E68" letter-spacing="0.3">Rupali Manab Kalyan Society</text>
+  <text x="62" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#5C5E68" letter-spacing="0.3">Rupali Manab Kallyan Society</text>
 </svg>
