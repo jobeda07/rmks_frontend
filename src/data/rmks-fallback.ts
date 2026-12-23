@@ -2,12 +2,12 @@ import type { HomePageData } from "@/types/rmks";
 
 export const rmksFallbackData: HomePageData = {
   settings: {
-    organizationName: "RMKS — Rupali Manab Kalyan Society",
+    organizationName: "RMKS — Rupali Manab Kallyan Society",
     shortName: "RMKS",
     logoUrl: "/images/icon/logo_make.png",
     footerDescription:
-      "RMKS (Rupali Manab Kalyan Society) is dedicated to social welfare, financial inclusion, education, healthcare, and sustainable community development.",
-    copyrightText: "© 2026 RMKS — Rupali Manab Kalyan Society. All rights reserved.",
+      "RMKS (Rupali Manab Kallyan Society) is dedicated to social welfare, financial inclusion, education, healthcare, and sustainable community development.",
+    copyrightText: "© 2026 RMKS — Rupali Manab Kallyan Society. All rights reserved.",
     portalTagline: "Institutional & Social Development Portal",
     contact: {
       address: "Head Office Address, Dhaka, Bangladesh",
@@ -22,7 +22,7 @@ export const rmksFallbackData: HomePageData = {
     },
   },
   navigation: [
-    { label: "Home", href: "/#home" },
+    { label: "Home", href: "/" },
     {
       label: "Company",
       href: "/about-us",
@@ -79,7 +79,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Bank Loan Support & Processing",
             description: "Institutional bank financing & advisory",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/bank-loan-support",
             imageSrc:
               "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
             imageAlt: "Bank Loan Support & Processing",
@@ -87,7 +87,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Youth Development Training & Employment",
             description: "Vocational skills & career placement",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/youth-development-training",
             imageSrc:
               "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=600&q=80",
             imageAlt: "Youth Development Training & Employment",
@@ -95,7 +95,7 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "Microfinance & Savings Activities",
             description: "Community savings & small enterprise credit",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/microfinance-savings",
             imageSrc:
               "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=600&q=80",
             imageAlt: "Microfinance & Savings Activities",
@@ -103,26 +103,29 @@ export const rmksFallbackData: HomePageData = {
           {
             label: "RMKS School, College & University",
             description: "Comprehensive academic institutions",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/school-college-university",
             imageSrc:
               "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=600&q=80",
             imageAlt: "RMKS School, College & University",
+            disabled: true,
           },
           {
             label: "RMKS Medical College & Hospital",
             description: "Accessible clinical care & health services",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/medical-college-hospital",
             imageSrc:
               "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=600&q=80",
             imageAlt: "RMKS Medical College & Hospital",
+            disabled: true,
           },
           {
             label: "Apartment, Flat & Plot / Real Estate",
             description: "Planned modern residential housing",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/real-estate",
             imageSrc:
               "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=600&q=80",
             imageAlt: "Apartment, Flat & Plot / Real Estate",
+            disabled: true,
           },
         ],
         featured: {
@@ -205,11 +208,11 @@ export const rmksFallbackData: HomePageData = {
     { label: "Contact", href: "/contact-us" },
   ],
   hero: {
-    badge: "Rupali Manab Kalyan Society",
+    badge: "Rupali Manab Kallyan Society",
     titlePrefix: "Empowering Communities.",
     titleHighlight: "Building Better Futures.",
     description:
-      "RMKS Rupali Manab Kalyan Society is committed to creating opportunities and contributing to social and economic development through diverse initiatives.",
+      "RMKS Rupali Manab Kallyan Society is committed to creating opportunities and contributing to social and economic development through diverse initiatives.",
     primaryCtaLabel: "Explore Our Projects",
     primaryCtaHref: "#projects",
     secondaryCtaLabel: "Contact Us",
@@ -238,7 +241,7 @@ export const rmksFallbackData: HomePageData = {
     eyebrow: "About RMKS",
     title: "Building Financial Strength. Creating Career Opportunities.",
     description:
-      "Since 2007, Rupali Manab Kalyan Society (RMKS) has been working to expand financial opportunities and promote economic empowerment across Bangladesh. Through microfinance and financial services, we support individuals, families, and small entrepreneurs in accessing the financial resources they need to build better livelihoods.\n\nAlongside our financial initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting financial access with practical skills and economic opportunities, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
+      "Since 2007, Rupali Manab Kallyan Society (RMKS) has been working to expand financial opportunities and promote economic empowerment across Bangladesh. Through microfinance and financial services, we support individuals, families, and small entrepreneurs in accessing the financial resources they need to build better livelihoods.\n\nAlongside our financial initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting financial access with practical skills and economic opportunities, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
     image: {
       src: "/images/about_us.png",
       alt: "RMKS leadership and social development planning team",

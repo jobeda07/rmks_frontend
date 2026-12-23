@@ -61,7 +61,7 @@ export const ceoProfileContentEn: CeoProfileContent = {
   message: {
     title: "Message from the Chief Executive Officer",
     paragraphs: [
-      "“When we founded Rupali Manab Kalyan Society (RMKS) in 2007, our goal was simple: to stand beside communities with practical tools for self-reliance—whether through fair microfinance, accessible schooling and healthcare, or legal protection for women and children.”",
+      "“When we founded Rupali Manab Kallyan Society (RMKS) in 2007, our goal was simple: to stand beside communities with practical tools for self-reliance—whether through fair microfinance, accessible schooling and healthcare, or legal protection for women and children.”",
       "“Today, alongside our national development programs, we are proud to partner with JICA through our Creative Learning Centre and Japan Language Center, empowering young people with the language skills and discipline needed to succeed globally.”",
     ],
     signatureName: "Robiul Alam",

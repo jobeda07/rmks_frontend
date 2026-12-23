@@ -21,6 +21,7 @@ export interface NavSubItem {
   href: string;
   imageSrc?: string;
   imageAlt?: string;
+  disabled?: boolean;
 }
 
 export interface NavMegaMenu {
@@ -41,6 +42,7 @@ export interface NavDropdownItem {
   label: string;
   href: string;
   description?: string;
+  disabled?: boolean;
 }
 
 export interface NavItem {

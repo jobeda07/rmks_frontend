@@ -22,7 +22,7 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   },
   navigation: [
-    { label: "হোম", href: "/#home" },
+    { label: "হোম", href: "/" },
     {
       label: "কোম্পানি",
       href: "/about-us",
@@ -79,7 +79,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
             description: "প্রাতিষ্ঠানিক ব্যাংক অর্থায়ন ও পরামর্শ",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/bank-loan-support",
             imageSrc:
               "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
             imageAlt: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
@@ -87,7 +87,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "যুব উন্নয়ন প্রশিক্ষণ ও কর্মসংস্থান",
             description: "কারিগরি দক্ষতা ও ক্যারিয়ার সহায়তা",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/youth-development-training",
             imageSrc:
               "https://images.unsplash.com/photo-1719159381981-1327b22aff9b?auto=format&fit=crop&w=600&q=80",
             imageAlt: "যুব উন্নয়ন প্রশিক্ষণ ও কর্মসংস্থান",
@@ -95,7 +95,7 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "ক্ষুদ্র ঋণ ও সঞ্চয় কার্যক্রম",
             description: "কমিউনিটি সঞ্চয় ও ক্ষুদ্র উদ্যোক্তা সহায়তা",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/microfinance-savings",
             imageSrc:
               "https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=600&q=80",
             imageAlt: "ক্ষুদ্র ঋণ ও সঞ্চয় কার্যক্রম",
@@ -103,26 +103,29 @@ export const rmksFallbackDataBn: HomePageData = {
           {
             label: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়",
             description: "সমন্বিত আধুনিক শিক্ষাপ্রতিষ্ঠান",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/school-college-university",
             imageSrc:
               "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=600&q=80",
             imageAlt: "RMKS স্কুল, কলেজ ও বিশ্ববিদ্যালয়",
+            disabled: true,
           },
           {
             label: "RMKS মেডিকেল কলেজ ও হাসপাতাল",
             description: "সহজলভ্য ক্লিনিক্যাল ও স্বাস্থ্যসেবা",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/medical-college-hospital",
             imageSrc:
               "https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=600&q=80",
             imageAlt: "RMKS মেডিকেল কলেজ ও হাসপাতাল",
+            disabled: true,
           },
           {
             label: "অ্যাপার্টমেন্ট, ফ্ল্যাট ও প্লট / রিয়েল এস্টেট",
             description: "পরিকল্পিত আধুনিক আবাসন প্রকল্প",
-            href: "/our-project-and-service",
+            href: "/our-project-and-service/real-estate",
             imageSrc:
               "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=600&q=80",
             imageAlt: "অ্যাপার্টমেন্ট, ফ্ল্যাট ও প্লট / রিয়েল এস্টেট",
+            disabled: true,
           },
         ],
         featured: {

@@ -115,11 +115,11 @@ export interface AboutUsPageContent {
 
 export const aboutUsContentEn: AboutUsPageContent = {
   hero: {
-    eyebrow: "About Rupali Manab Kalyan Society",
+    eyebrow: "About Rupali Manab Kallyan Society",
     titlePrefix: "Serving Communities With Integrity",
     titleHighlight: "Since 2007",
     description:
-      "RMKS (Rupali Manab Kalyan Society) is a multi-sector social development, financial inclusion, educational, healthcare, and community welfare organization dedicated to building resilient, self-reliant futures across Bangladesh.",
+      "RMKS (Rupali Manab Kallyan Society) is a multi-sector social development, financial inclusion, educational, healthcare, and community welfare organization dedicated to building resilient, self-reliant futures across Bangladesh.",
     anchors: [
       { label: "Vision & Mission", href: "#vision-mission" },
       { label: "Core Objectives", href: "#objectives" },
@@ -142,7 +142,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
   profile: {
     eyebrow: "Company Profile",
     title: "Who We Are",
-    lead: "Founded in 2007, Rupali Manab Kalyan Society (RMKS) operates at the intersection of social responsibility and institutional professionalism—combining grassroots financial empowerment with modern education, healthcare, housing, and legal protection.",
+    lead: "Founded in 2007, Rupali Manab Kallyan Society (RMKS) operates at the intersection of social responsibility and institutional professionalism—combining grassroots financial empowerment with modern education, healthcare, housing, and legal protection.",
     body: "Rather than addressing community challenges in isolation, RMKS connects households to an integrated ecosystem: responsible micro-credit and bank loan advisory to grow livelihoods, accredited schools, colleges, and medical hospitals to build human capital, vocational training to equip youth for employment, and legal aid to protect women and children.",
     stats: [
       { value: "2007", label: "Year Founded" },
