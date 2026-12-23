@@ -5,7 +5,7 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Events — RMKS | Rupali Manab Kalyan Society",
+  title: "Events — RMKS | Rupali Manab Kallyan Society",
   description:
     "Explore upcoming workshops, medical screening camps, seminars, and orientation sessions organized by RMKS.",
 };

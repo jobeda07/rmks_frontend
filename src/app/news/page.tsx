@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "News, Events, Notices & Gallery — RMKS | Rupali Manab Kalyan Society",
+  title: "News, Events, Notices & Gallery — RMKS | Rupali Manab Kallyan Society",
   description:
-    "Explore the latest news articles, upcoming community events, official notices, and photo gallery from RMKS (Rupali Manab Kalyan Society).",
+    "Explore the latest news articles, upcoming community events, official notices, and photo gallery from RMKS (Rupali Manab Kallyan Society).",
 };
 
 async function NewsPageContent() {
