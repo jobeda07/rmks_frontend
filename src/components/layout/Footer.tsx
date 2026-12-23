@@ -166,10 +166,10 @@ export function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact Information */}
+          {/* Corporate Office */}
           <div className="md:col-span-3 flex flex-col gap-3">
             <h3 className="font-headline text-lg font-semibold text-accent-gold">
-              {isBn ? "যোগাযোগের তথ্য" : "Contact Information"}
+              {isBn ? "কর্পোরেট অফিস" : "Corporate Office"}
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm text-white">
               <li className="flex items-start gap-2.5">
@@ -186,13 +186,6 @@ export function Footer({ settings }: FooterProps) {
               <li className="flex items-center gap-2.5">
                 <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
                 <span>{settings.contact.email}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Icon
-                  name="language"
-                  className="w-4 h-4 text-accent-gold shrink-0"
-                />
-                <span>{settings.contact.website}</span>
               </li>
             </ul>
           </div>
