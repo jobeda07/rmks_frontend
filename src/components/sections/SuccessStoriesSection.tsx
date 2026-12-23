@@ -13,6 +13,7 @@ interface StoryMember {
   shortMeta: string;
   memberSince: string;
   quote: string;
+  description: string;
   badge: string;
   image: {
     src: string;
@@ -28,8 +29,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "Tailoring Workshop",
     shortMeta: "Rajshahi · 6 Employees",
     memberSince: "RMKS Member Since 2021",
-    quote:
-      "One ৳25,000 RMKS loan helped me buy my first sewing machine. Today 6 women from my village earn a living in my shop.",
+    quote: "From one sewing machine to empowering six village women.",
+    description:
+      "Starting with a ৳25,000 RMKS microfinance loan in 2021, Nasima built a thriving tailoring workshop in Rajshahi that now provides steady income for six women in her community.",
     badge: "৳25,000 → ৳2,50,000",
     image: {
       src: "/images/news/youth-digital-skills.jpg",
@@ -43,8 +45,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "Agro-Input & Trade",
     shortMeta: "Rangpur · +140% Sales",
     memberSince: "RMKS Member Since 2020",
-    quote:
-      "Timely SME working capital and business advisory from RMKS allowed me to expand my agricultural supply store across three local markets.",
+    quote: "Expanding my agro-input business across three local markets.",
+    description:
+      "With timely SME working capital and business advisory from RMKS, Rafiqul scaled his agricultural supply store in Rangpur and achieved 140% growth in annual sales.",
     badge: "Sales +140% Growth",
     image: {
       src: "/images/news/bank-loan-advisory.jpg",
@@ -58,8 +61,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "Microfinance & Savings",
     shortMeta: "Dhaka · ৳2,000/mo Saved",
     memberSince: "RMKS Member Since 2022",
-    quote:
-      "Weekly savings discipline and low-interest microfinance gave our family financial security and funded my daughter's college education.",
+    quote: "Weekly savings built financial security for my family.",
+    description:
+      "Through disciplined weekly savings and low-interest microfinance with RMKS, Salma secured her household finances in Dhaka and funded her daughter's college education.",
     badge: "৳2,000/mo Regular Savings",
     image: {
       src: "/images/news/microfinance-sme-forum.jpg",
@@ -73,8 +77,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "JICA Skills & Japan Placement",
     shortMeta: "Gazipur · JLPT N4 Certified",
     memberSince: "RMKS Trainee Since 2023",
-    quote:
-      "Completing Japanese language training and 5S workplace orientation at RMKS Creative Learning Center opened the door to my technical career in Japan.",
+    quote: "Japanese language training opened my career path in Tokyo.",
+    description:
+      "After completing JLPT-oriented Japanese language classes and 5S workplace training at RMKS Creative Learning Center in Gazipur, Tariqul earned a technical placement in Japan.",
     badge: "Placed in Tokyo, Japan",
     image: {
       src: "/images/news/jica-japanese-language.jpg",
@@ -88,8 +93,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "Dairy & Poultry Enterprise",
     shortMeta: "Cumilla · 4 Dairy Cows",
     memberSince: "RMKS Member Since 2019",
-    quote:
-      "Starting with a single livestock loan and veterinary guidance from RMKS, my family now supplies fresh milk daily to our local cooperative.",
+    quote: "A single livestock loan tripled our family's farm income.",
+    description:
+      "Beginning with one RMKS livestock loan and veterinary guidance in Cumilla, Farhana now manages four dairy cows and supplies fresh milk daily to the local cooperative.",
     badge: "Income ×3 in 4 Years",
     image: {
       src: "/images/news/maternal-child-nutrition.jpg",
@@ -103,8 +109,9 @@ const STORIES_EN: StoryMember[] = [
     trade: "Handicrafts & Women's Co-op",
     shortMeta: "Bogura · 12 Artisans",
     memberSince: "RMKS Member Since 2018",
-    quote:
-      "RMKS SME financing and market-linkage workshops helped our 12-member women's craft collective reach buyers in Dhaka and Chattogram.",
+    quote: "Connecting twelve rural artisans to national craft markets.",
+    description:
+      "RMKS SME financing and market-linkage workshops helped Rahima's women-led handicraft collective in Bogura deliver products directly to buyers in Dhaka and Chattogram.",
     badge: "12 Women Employed",
     image: {
       src: "/images/news/women-legal-aid-clinic.jpg",
