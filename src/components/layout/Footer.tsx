@@ -142,36 +142,26 @@ export function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Our Projects */}
+          {/* Head Office */}
           <div className="md:col-span-3 flex flex-col gap-3">
             <h3 className="font-headline text-lg font-semibold text-accent-gold">
-              {isBn ? "আমাদের প্রকল্প" : "Our Projects"}
+              {isBn ? "প্রধান কার্যালয়" : "Head Office"}
             </h3>
-            <ul className="flex flex-col gap-1.5 text-sm text-white">
-              <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "ক্ষুদ্র ঋণ ও সঞ্চয়" : "Microfinance & Savings"}
-                </a>
+            <ul className="flex flex-col gap-2.5 text-sm text-white">
+              <li className="flex items-start gap-2.5">
+                <Icon
+                  name="location_on"
+                  className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
+                />
+                <span>{settings.contact.address}</span>
               </li>
-              <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "স্কুল, কলেজ ও বিশ্ববিদ্যালয়" : "School, College & University"}
-                </a>
+              <li className="flex items-center gap-2.5">
+                <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />
+                <span>{settings.contact.phone}</span>
               </li>
-              <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "মেডিকেল কলেজ ও হাসপাতাল" : "Medical College & Hospital"}
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "রিয়েল এস্টেট ও ব্যাংক লোন সহায়তা" : "Real Estate & Bank Loan Support"}
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "নারী ও শিশু আইনি সহায়তা" : "Women & Child Legal Aid"}
-                </a>
+              <li className="flex items-center gap-2.5">
+                <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
+                <span>{settings.contact.email}</span>
               </li>
             </ul>
           </div>
