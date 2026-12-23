@@ -1,30 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
-  Building2,
-  Check,
   ChevronDown,
   ChevronRight,
-  Globe,
-  GraduationCap,
-  HeartPulse,
-  Landmark,
-  Layers,
+  Megaphone,
   Menu,
   Minus,
   Plus,
-  Search,
-  Wallet,
   X,
 } from "lucide-react";
+import { ProjectMenuIcon } from "@/components/layout/ProjectMenuIcon";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  newsPageContentBn,
+  newsPageContentEn,
+} from "@/data/news-page-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 
 interface HeaderProps {
@@ -32,27 +28,35 @@ interface HeaderProps {
   navigation: NavItem[];
 }
 
-function getProjectMenuIcon(label: string) {
-  const lower = label.toLowerCase();
-  if (lower.includes("bank") || lower.includes("ব্যাংক")) {
-    return Landmark;
-  }
-  if (lower.includes("youth") || lower.includes("যুব")) {
-    return Briefcase;
-  }
-  if (lower.includes("microfinance") || lower.includes("ক্ষুদ্র")) {
-    return Wallet;
-  }
-  if (lower.includes("school") || lower.includes("স্কুল")) {
-    return GraduationCap;
-  }
-  if (lower.includes("medical") || lower.includes("মেডিকেল")) {
-    return HeartPulse;
-  }
-  if (lower.includes("apartment") || lower.includes("real estate") || lower.includes("অ্যাপার্টমেন্ট")) {
-    return Building2;
-  }
-  return Layers;
+function UkFlagIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
+      <clipPath id="rmks-uk-clip">
+        <circle cx="30" cy="30" r="30" />
+      </clipPath>
+      <g clipPath="url(#rmks-uk-clip)">
+        <rect width="60" height="60" fill="#012169" />
+        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#FFFFFF" strokeWidth="10" />
+        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#C8102E" strokeWidth="6" />
+        <path d="M30,0 V60 M0,30 H60" stroke="#FFFFFF" strokeWidth="16" />
+        <path d="M30,0 V60 M0,30 H60" stroke="#C8102E" strokeWidth="10" />
+      </g>
+    </svg>
+  );
+}
+
+function BdFlagIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
+      <clipPath id="rmks-bd-clip">
+        <circle cx="30" cy="30" r="30" />
+      </clipPath>
+      <g clipPath="url(#rmks-bd-clip)">
+        <rect width="60" height="60" fill="#006A4E" />
+        <circle cx="27" cy="30" r="14" fill="#F42A41" />
+      </g>
+    </svg>
+  );
 }
 
 export function Header({ settings, navigation }: HeaderProps) {
@@ -62,47 +66,30 @@ export function Header({ settings, navigation }: HeaderProps) {
   const [openMobileMegaHref, setOpenMobileMegaHref] = useState<string | null>(
     null
   );
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isLangOpen, setIsLangOpen] = useState(false);
   const [openMegaMenuHref, setOpenMegaMenuHref] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const langMenuRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const notices = useMemo(() => {
+    return language === "BN"
+      ? newsPageContentBn.noticesSection.items
+      : newsPageContentEn.noticesSection.items;
+  }, [language]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsDrawerOpen(false);
-        setIsSearchOpen(false);
-        setIsLangOpen(false);
         setOpenMegaMenuHref(null);
       }
     };
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        langMenuRef.current &&
-        !langMenuRef.current.contains(event.target as Node)
-      ) {
-        setIsLangOpen(false);
-      }
-    };
     window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClickOutside);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClickOutside);
       if (closeTimeoutRef.current) {
         clearTimeout(closeTimeoutRef.current);
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (isSearchOpen) {
-      searchInputRef.current?.focus();
-    }
-  }, [isSearchOpen]);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -116,11 +103,6 @@ export function Header({ settings, navigation }: HeaderProps) {
   const closeDrawer = () => {
     setIsDrawerOpen(false);
     setOpenMobileMegaHref(null);
-  };
-
-  const selectLanguage = (next: "EN" | "BN") => {
-    setLanguage(next);
-    setIsLangOpen(false);
   };
 
   const handleMegaMenuEnter = (href: string, pointerType: string) => {
@@ -180,35 +162,239 @@ export function Header({ settings, navigation }: HeaderProps) {
     return pathname === "/" && index === 0;
   };
 
-  const filteredNavItems = searchQuery.trim()
-    ? navigation.filter((item) =>
-        item.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
-      )
-    : navigation;
+  const orgTitle =
+    language === "BN"
+      ? "রূপালী মানব কল্যাণ সোসাইটি"
+      : "RUPALI MANAB KALYAN SOCIETY";
+  const orgTagline =
+    language === "BN"
+      ? "সারা বাংলাদেশে জনগোষ্ঠীর ক্ষমতায়নে নিবেদিত"
+      : "Empowering Communities Across Bangladesh";
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-outline-variant">
-      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6 relative">
-        <Link
-          href="/"
-          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm"
-          aria-label={`${settings.shortName} Home`}
-        >
-          <Image
-            src={settings.logoUrl}
-            alt={settings.organizationName}
-            width={190}
-            height={48}
-            className="h-12 w-auto object-contain"
-            priority
-          />
-        </Link>
+    <header className="sticky top-0 z-40 w-full shadow-xs">
+      {/* Row 1: Top Navy Brand Bar */}
+      <div className="bg-deep-brand text-white">
+        <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-2 focus-visible:outline-accent-gold rounded-lg"
+            aria-label={`${settings.shortName} Home`}
+          >
+            <span className="bg-white rounded-lg px-2 py-1 sm:px-2.5 sm:py-1.5 shadow-xs shrink-0 flex items-center justify-center">
+              <Image
+                src={settings.logoUrl}
+                alt={settings.organizationName}
+                width={150}
+                height={40}
+                className="h-7 sm:h-9 w-auto object-contain"
+                priority
+              />
+            </span>
+            <span className="min-w-0 flex flex-col">
+              <span className="font-headline text-[11px] sm:text-base md:text-[17px] font-bold tracking-wide text-white leading-tight truncate">
+                {orgTitle}
+              </span>
+              <span className="text-[9px] sm:text-xs text-blue-100/85 leading-tight truncate mt-0.5">
+                {orgTagline}
+              </span>
+            </span>
+          </Link>
 
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Social Icons (Desktop) */}
+            <div className="hidden md:flex items-center gap-1.5 mr-1">
+              <a
+                href="#contact"
+                aria-label="RMKS YouTube"
+                className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+              </a>
+              <a
+                href={settings.socialLinks?.facebook || "#contact"}
+                aria-label="RMKS Facebook"
+                className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.2-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H7.6v3h2.7v8h3.2z" />
+                </svg>
+              </a>
+              <a
+                href={settings.socialLinks?.linkedin || "#contact"}
+                aria-label="RMKS LinkedIn"
+                className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13c0-3-1.6-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.5H10V19h3.3v-5.5c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V19h3.3V13z" />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                aria-label="RMKS Instagram"
+                className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm9.6 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                </svg>
+              </a>
+            </div>
+
+            {/* Career Button */}
+            <Link
+              href="/career"
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+            >
+              {language === "BN" ? "ক্যারিয়ার" : "Career"}
+            </Link>
+
+            {/* Dual-Flag Language Toggle */}
+            <div
+              role="group"
+              aria-label="Language switcher"
+              className="inline-flex items-center gap-1 p-1 rounded-full border border-white/25 bg-[#001d54]/70"
+            >
+              <button
+                type="button"
+                onClick={() => setLanguage("EN")}
+                aria-label="Switch to English"
+                aria-pressed={language === "EN"}
+                className={`w-6 h-6 rounded-full overflow-hidden transition-all cursor-pointer ${
+                  language === "EN"
+                    ? "ring-2 ring-accent-gold scale-105 opacity-100"
+                    : "opacity-65 hover:opacity-100"
+                }`}
+              >
+                <UkFlagIcon className="w-full h-full" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage("BN")}
+                aria-label="বাংলা ভাষায় পরিবর্তন করুন"
+                aria-pressed={language === "BN"}
+                className={`w-6 h-6 rounded-full overflow-hidden transition-all cursor-pointer ${
+                  language === "BN"
+                    ? "ring-2 ring-accent-gold scale-105 opacity-100"
+                    : "opacity-65 hover:opacity-100"
+                }`}
+              >
+                <BdFlagIcon className="w-full h-full" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: Continuous Right-to-Left Notice Ticker */}
+      {notices.length > 0 && (
+        <div className="bg-[#FAF0D7] border-b border-amber-200/80">
+          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+              <Link
+                href="/notices"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-md bg-accent-gold hover:bg-[#d8b14e] text-deep-brand text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase shrink-0 shadow-2xs transition-colors"
+              >
+                <Megaphone
+                  className="w-3.5 h-3.5 stroke-[2.25] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{language === "BN" ? "নোটিশ" : "NOTICE"}</span>
+              </Link>
+
+              <div className="min-w-0 flex-1 overflow-hidden notice-marquee-container">
+                <div className="notice-marquee-track">
+                  {[0, 1].map((copyIndex) => (
+                    <div
+                      key={`${language}-notice-track-${copyIndex}`}
+                      aria-hidden={copyIndex === 1}
+                      className="flex items-center shrink-0 gap-6 pr-6"
+                    >
+                      {notices.map((notice) => (
+                        <Link
+                          key={`${copyIndex}-${notice.id}`}
+                          href="/notices"
+                          tabIndex={copyIndex === 1 ? -1 : undefined}
+                          className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-heading-text hover:text-primary-brand whitespace-nowrap transition-colors"
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-accent-gold shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{notice.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+              <span
+                className="h-4 w-px bg-amber-300/80"
+                aria-hidden="true"
+              />
+
+              <Link
+                href="/notices"
+                className="inline-flex items-center gap-1 text-xs font-bold text-deep-brand hover:text-primary-brand whitespace-nowrap transition-colors"
+              >
+                <span>
+                  {language === "BN" ? "সকল নোটিশ" : "All Notices"}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Row 3 (Mobile): Menu Bar below Notice */}
+      <div className="xl:hidden bg-deep-brand border-b border-white/15">
+        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-end">
+          <button
+            type="button"
+            onClick={() => setIsDrawerOpen((prev) => !prev)}
+            aria-label={
+              isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={isDrawerOpen}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer"
+          >
+            {isDrawerOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Row 3: White Navigation Bar (Desktop) */}
+      <div className="hidden xl:block bg-white border-b border-outline-variant relative">
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-5 2xl:gap-6"
+          className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-stretch gap-1">
             {navigation.map((item, index) => {
               const isActive = isNavItemActive(item, index);
               const isMegaOpen = openMegaMenuHref === item.href;
@@ -217,7 +403,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                 return (
                   <li
                     key={item.href}
-                    className="relative"
+                    className="flex items-stretch"
                     onPointerEnter={(e) =>
                       handleMegaMenuEnter(item.href, e.pointerType)
                     }
@@ -228,16 +414,20 @@ export function Header({ settings, navigation }: HeaderProps) {
                       }
                     }}
                   >
-                    <div className="inline-flex items-center gap-1">
+                    <div
+                      className={`inline-flex items-center transition-colors duration-150 ${
+                        isActive
+                          ? "bg-deep-brand text-accent-gold"
+                          : isMegaOpen
+                          ? "bg-light-background text-primary-brand"
+                          : "text-heading-text hover:text-primary-brand hover:bg-light-background/70"
+                      }`}
+                    >
                       <Link
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpenMegaMenuHref(null)}
-                        className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
-                          isActive || isMegaOpen
-                            ? "text-primary-brand hover:text-deep-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
+                        className="inline-flex items-center text-xs font-bold tracking-wider uppercase whitespace-nowrap pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
                       >
                         <span>{item.label}</span>
                       </Link>
@@ -245,17 +435,13 @@ export function Header({ settings, navigation }: HeaderProps) {
                         type="button"
                         aria-label={`Toggle ${item.label} submenu`}
                         aria-expanded={isMegaOpen}
-                        aria-controls="company-mega-menu"
+                        aria-controls={`mega-menu-${item.href}`}
                         onClick={() =>
                           setOpenMegaMenuHref((prev) =>
                             prev === item.href ? null : item.href
                           )
                         }
-                        className={`p-0.5 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand ${
-                          isActive || isMegaOpen
-                            ? "text-primary-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
+                        className="pr-3 pl-0.5 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand cursor-pointer"
                       >
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -269,10 +455,12 @@ export function Header({ settings, navigation }: HeaderProps) {
                     {isMegaOpen && (
                       <div
                         id={`mega-menu-${item.href}`}
-                        className="fixed inset-x-0 top-20 z-50 flex justify-center px-6 pt-3 pointer-events-none"
+                        className="absolute inset-x-0 top-full z-50 flex justify-center px-6 pt-2 pointer-events-none"
                       >
                         <div className="w-full max-w-5xl rounded-2xl border border-outline-variant bg-white shadow-xl p-5 pointer-events-auto">
-                          {item.megaMenu.items.some((s) => Boolean(s.imageSrc)) ? (
+                          {item.megaMenu.items.some((s) =>
+                            Boolean(s.imageSrc)
+                          ) ? (
                             <div className="grid grid-cols-12 gap-5 items-stretch">
                               {/* Left Intro */}
                               <div className="col-span-3 rounded-xl bg-light-background p-5 flex flex-col justify-between border border-outline-variant/60">
@@ -306,40 +494,35 @@ export function Header({ settings, navigation }: HeaderProps) {
                               <div className="col-span-9 grid grid-cols-2 gap-x-4 gap-y-1 content-center py-1">
                                 {item.megaMenu.items
                                   .slice(0, 6)
-                                  .map((subItem) => {
-                                    const ProjectIcon = getProjectMenuIcon(
-                                      subItem.label
-                                    );
-                                    return (
-                                      <Link
-                                        key={`${subItem.href}-${subItem.label}`}
-                                        href={subItem.href}
-                                        onClick={() => setOpenMegaMenuHref(null)}
-                                        className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
-                                      >
-                                        <span className="w-9 h-9 rounded-lg bg-light-background border border-outline-variant/60 text-primary-brand group-hover:bg-primary-brand group-hover:text-white group-hover:border-primary-brand transition-colors duration-150 flex items-center justify-center shrink-0">
-                                          <ProjectIcon
-                                            className="w-4 h-4"
+                                  .map((subItem) => (
+                                    <Link
+                                      key={`${subItem.href}-${subItem.label}`}
+                                      href={subItem.href}
+                                      onClick={() => setOpenMegaMenuHref(null)}
+                                      className="group rounded-xl px-3.5 py-3 hover:bg-light-background transition-colors duration-150 flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                                    >
+                                      <span className="w-10 h-10 rounded-xl bg-light-background border border-outline-variant/60 text-deep-brand group-hover:bg-deep-brand group-hover:text-white group-hover:border-deep-brand transition-colors duration-150 flex items-center justify-center shrink-0">
+                                        <ProjectMenuIcon
+                                          label={subItem.label}
+                                          className="w-5 h-5"
+                                        />
+                                      </span>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center justify-between gap-2">
+                                          <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors truncate">
+                                            {subItem.label}
+                                          </span>
+                                          <ArrowRight
+                                            className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
                                             aria-hidden="true"
                                           />
-                                        </span>
-                                        <div className="min-w-0 flex-1">
-                                          <div className="flex items-center justify-between gap-2">
-                                            <span className="text-sm font-semibold text-heading-text group-hover:text-primary-brand transition-colors truncate">
-                                              {subItem.label}
-                                            </span>
-                                            <ArrowRight
-                                              className="w-3.5 h-3.5 text-primary-brand opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0"
-                                              aria-hidden="true"
-                                            />
-                                          </div>
-                                          <p className="mt-0.5 text-xs text-body-text leading-snug line-clamp-1">
-                                            {subItem.description}
-                                          </p>
                                         </div>
-                                      </Link>
-                                    );
-                                  })}
+                                        <p className="mt-0.5 text-xs text-body-text leading-snug line-clamp-1">
+                                          {subItem.description}
+                                        </p>
+                                      </div>
+                                    </Link>
+                                  ))}
                               </div>
                             </div>
                           ) : (
@@ -443,7 +626,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                 return (
                   <li
                     key={item.href}
-                    className="relative"
+                    className="relative flex items-stretch"
                     onPointerEnter={(e) =>
                       handleMegaMenuEnter(item.href, e.pointerType)
                     }
@@ -454,16 +637,20 @@ export function Header({ settings, navigation }: HeaderProps) {
                       }
                     }}
                   >
-                    <div className="inline-flex items-center gap-1">
+                    <div
+                      className={`inline-flex items-center transition-colors duration-150 ${
+                        isActive
+                          ? "bg-deep-brand text-accent-gold"
+                          : isMegaOpen
+                          ? "bg-light-background text-primary-brand"
+                          : "text-heading-text hover:text-primary-brand hover:bg-light-background/70"
+                      }`}
+                    >
                       <Link
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpenMegaMenuHref(null)}
-                        className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
-                          isActive || isMegaOpen
-                            ? "text-primary-brand hover:text-deep-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
+                        className="inline-flex items-center text-xs font-bold tracking-wider uppercase whitespace-nowrap pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
                       >
                         <span>{item.label}</span>
                       </Link>
@@ -477,11 +664,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                             prev === item.href ? null : item.href
                           )
                         }
-                        className={`p-0.5 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary-brand ${
-                          isActive || isMegaOpen
-                            ? "text-primary-brand"
-                            : "text-heading-text hover:text-primary-brand"
-                        }`}
+                        className="pr-3 pl-0.5 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand cursor-pointer"
                       >
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -495,7 +678,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                     {isMegaOpen && (
                       <div
                         id={`dropdown-${item.href}`}
-                        className="absolute left-0 top-full pt-3 z-50"
+                        className="absolute left-0 top-full pt-2 z-50"
                       >
                         <div className="w-52 rounded-xl bg-white border border-outline-variant border-t-[3px] border-t-primary-brand shadow-xl py-2.5 px-2 flex flex-col gap-0.5">
                           {item.dropdownItems.map((subItem) => (
@@ -516,14 +699,14 @@ export function Header({ settings, navigation }: HeaderProps) {
               }
 
               return (
-                <li key={item.href}>
+                <li key={item.href} className="flex items-stretch">
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-sm ${
+                    className={`inline-flex items-center px-4 py-3.5 text-xs font-bold tracking-wider uppercase whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand ${
                       isActive
-                        ? "text-primary-brand hover:text-deep-brand"
-                        : "text-heading-text hover:text-primary-brand"
+                        ? "bg-deep-brand text-accent-gold"
+                        : "text-heading-text hover:text-primary-brand hover:bg-light-background/70"
                     }`}
                   >
                     {item.label}
@@ -533,150 +716,9 @@ export function Header({ settings, navigation }: HeaderProps) {
             })}
           </ul>
         </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsSearchOpen((prev) => !prev)}
-            aria-label={isSearchOpen ? "Close search" : "Open search"}
-            aria-expanded={isSearchOpen}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-heading-text hover:text-primary-brand hover:bg-light-background transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand"
-          >
-            <Search className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
-          </button>
-
-          <div ref={langMenuRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setIsLangOpen((prev) => !prev)}
-              aria-label={`Select language (current: ${language})`}
-              aria-expanded={isLangOpen}
-              aria-haspopup="menu"
-              className="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-lg text-heading-text hover:text-primary-brand hover:bg-light-background transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand"
-            >
-              <Globe className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
-              <span className="text-xs font-bold tracking-wide">{language}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                  isLangOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-
-            {isLangOpen && (
-              <div
-                role="menu"
-                aria-label="Language options"
-                className="absolute right-0 mt-2 w-40 rounded-lg border border-outline-variant bg-white shadow-lg py-1.5 z-50"
-              >
-                {[
-                  { code: "EN" as const, label: "English" },
-                  { code: "BN" as const, label: "বাংলা (Bangla)" },
-                ].map((option) => {
-                  const isActive = language === option.code;
-                  return (
-                    <button
-                      key={option.code}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={isActive}
-                      onClick={() => selectLanguage(option.code)}
-                      className={`w-full flex items-center justify-between px-3.5 py-2 text-sm text-left transition-colors ${
-                        isActive
-                          ? "bg-light-background text-primary-brand font-semibold"
-                          : "text-heading-text hover:bg-light-background"
-                      }`}
-                    >
-                      <span>{option.label}</span>
-                      {isActive && (
-                        <Check
-                          className="w-4 h-4 text-primary-brand"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsDrawerOpen((prev) => !prev)}
-            aria-label={
-              isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={isDrawerOpen}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-white text-heading-text hover:bg-light-background transition-colors"
-          >
-            {isDrawerOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
       </div>
 
-      {isSearchOpen && (
-        <div className="border-t border-outline-variant bg-white px-6 lg:px-8 py-4">
-          <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col gap-3">
-            <div className="relative flex items-center">
-              <Search
-                className="w-4 h-4 text-muted-text absolute left-3.5 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  language === "BN"
-                    ? "সেকশন খুঁজুন (যেমন: কোম্পানি, প্রকল্প, সংবাদ, যোগাযোগ)..."
-                    : "Search sections (e.g., Company, Projects, News, Contact)..."
-                }
-                aria-label="Search site sections"
-                className="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border border-outline-variant bg-light-background text-heading-text placeholder:text-muted-text focus:outline-none focus:border-primary-brand"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSearchOpen(false);
-                  setSearchQuery("");
-                }}
-                aria-label="Close search bar"
-                className="absolute right-2.5 p-1 text-muted-text hover:text-heading-text rounded"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {filteredNavItems.length > 0 ? (
-                filteredNavItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setIsSearchOpen(false)}
-                    className="text-xs font-medium px-3 py-1.5 rounded-full bg-light-background text-heading-text hover:bg-primary-brand hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))
-              ) : (
-                <span className="text-xs text-muted-text">
-                  {language === "BN"
-                    ? "কোনো সেকশন পাওয়া যায়নি।"
-                    : "No matching sections found."}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
+      {/* Mobile Navigation Left Sidebar */}
       {isDrawerOpen && (
         <div
           className="fixed inset-0 z-50 xl:hidden flex"
@@ -782,17 +824,34 @@ export function Header({ settings, navigation }: HeaderProps) {
                       </div>
 
                       {hasSubmenu && isSubmenuOpen && (
-                        <div className="mx-3 mb-3 pl-4 border-l-2 border-accent-gold bg-[#001d54]/65 rounded-r-lg py-2 flex flex-col gap-1">
-                          {subItems.map((subItem) => (
-                            <Link
-                              key={`${subItem.href}-${subItem.label}`}
-                              href={subItem.href}
-                              onClick={closeDrawer}
-                              className="text-xs sm:text-sm font-medium text-blue-100 hover:text-accent-gold py-1.5 px-2 rounded transition-colors"
-                            >
-                              {subItem.label}
-                            </Link>
-                          ))}
+                        <div className="mx-3 mb-3 pl-3 pr-2 border-l-2 border-accent-gold bg-[#001d54]/65 rounded-r-lg py-2 flex flex-col gap-1">
+                          {subItems.map((subItem) => {
+                            const isProjectMenu = Boolean(
+                              item.megaMenu?.items.some((s) =>
+                                Boolean(s.imageSrc)
+                              )
+                            );
+                            return (
+                              <Link
+                                key={`${subItem.href}-${subItem.label}`}
+                                href={subItem.href}
+                                onClick={closeDrawer}
+                                className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-blue-100 hover:text-accent-gold py-1.5 px-2 rounded transition-colors"
+                              >
+                                {isProjectMenu && (
+                                  <span className="w-7 h-7 rounded-md bg-white/10 border border-white/15 text-white flex items-center justify-center shrink-0">
+                                    <ProjectMenuIcon
+                                      label={subItem.label}
+                                      className="w-4 h-4"
+                                    />
+                                  </span>
+                                )}
+                                <span className="leading-snug">
+                                  {subItem.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
                           {item.megaMenu?.ctaLabel && (
                             <Link
                               href={item.href}
@@ -809,6 +868,76 @@ export function Header({ settings, navigation }: HeaderProps) {
                 })}
               </ul>
             </nav>
+
+            {/* Bottom Social Icons & Career in Mobile Sidebar */}
+            <div className="border-t border-white/15 px-4 py-4 shrink-0 bg-[#001d54]/45 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <a
+                  href="#contact"
+                  onClick={closeDrawer}
+                  aria-label="RMKS YouTube"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                  </svg>
+                </a>
+                <a
+                  href={settings.socialLinks?.facebook || "#contact"}
+                  onClick={closeDrawer}
+                  aria-label="RMKS Facebook"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.2-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H7.6v3h2.7v8h3.2z" />
+                  </svg>
+                </a>
+                <a
+                  href={settings.socialLinks?.linkedin || "#contact"}
+                  onClick={closeDrawer}
+                  aria-label="RMKS LinkedIn"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13c0-3-1.6-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.5H10V19h3.3v-5.5c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V19h3.3V13z" />
+                  </svg>
+                </a>
+                <a
+                  href="#contact"
+                  onClick={closeDrawer}
+                  aria-label="RMKS Instagram"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm9.6 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                  </svg>
+                </a>
+              </div>
+
+              <Link
+                href="/career"
+                onClick={closeDrawer}
+                className="inline-flex items-center px-3 py-1.5 rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors shrink-0"
+              >
+                {language === "BN" ? "ক্যারিয়ার" : "Career"}
+              </Link>
+            </div>
           </aside>
         </div>
       )}
