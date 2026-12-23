@@ -24,12 +24,13 @@
   --color-error: #ba1a1a;
 
   /* Typography */
-  --font-sans: var(--font-roboto), var(--font-noto-bengali), sans-serif;
-  --font-display: var(--font-roboto), var(--font-noto-bengali), sans-serif;
-  --font-headline: var(--font-roboto), var(--font-noto-bengali), sans-serif;
-  --font-body: var(--font-roboto), var(--font-noto-bengali), sans-serif;
-  --font-label: var(--font-roboto), var(--font-noto-bengali), sans-serif;
-  --font-bengali: var(--font-noto-bengali), var(--font-roboto), sans-serif;
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), sans-serif;
+  --font-display: var(--font-inter), var(--font-hind-siliguri), sans-serif;
+  --font-headline: var(--font-inter), var(--font-hind-siliguri), sans-serif;
+  --font-body: var(--font-inter), var(--font-hind-siliguri), sans-serif;
+  --font-label: var(--font-inter), var(--font-hind-siliguri), sans-serif;
+  --font-bengali: var(--font-hind-siliguri), var(--font-inter), sans-serif;
+  --font-numeric: var(--font-inter), sans-serif;
   --font-mono: var(--font-source-code-pro), monospace;
 
   /* Spacing & Layout */
@@ -45,6 +46,41 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
+  font-weight: 400;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-headline);
+    font-weight: 600;
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  nav {
+    font-family: var(--font-label);
+    font-weight: 500;
+  }
+
+  button,
+  [role="button"] {
+    font-family: var(--font-label);
+    font-weight: 600;
+  }
+}
+
+.tabular-nums,
+.font-numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Horizontal Row Drift keyframes (GPU-composited, subpixel-exact) */
