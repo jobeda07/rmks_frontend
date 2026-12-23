@@ -8,7 +8,7 @@ export const rmksFallbackDataBn: HomePageData = {
     footerDescription:
       "RMKS (রূপালী মানব কল্যাণ সোসাইটি) সমাজকল্যাণ, আর্থিক অন্তর্ভুক্তি, শিক্ষা, স্বাস্থ্যসেবা এবং টেকসই কমিউনিটি উন্নয়নে নিবেদিত।",
     copyrightText: "© ২০২৬ RMKS — রূপালী মানব কল্যাণ সোসাইটি। সর্বস্বত্ব সংরক্ষিত।",
-    portalTagline: "প্রাতিষ্ঠানিক ও সামাজিক উন্নয়ন পোর্টাল",
+    portalTagline: "অল ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ",
     contact: {
       address: "প্রধান কার্যালয়, ঢাকা, বাংলাদেশ",
       phone: "+৮৮০ ১XXX-XXXXXX",
