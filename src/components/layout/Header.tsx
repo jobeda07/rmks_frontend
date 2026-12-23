@@ -28,33 +28,31 @@ interface HeaderProps {
   navigation: NavItem[];
 }
 
-function UkFlagIcon({ className = "w-6 h-6" }: { className?: string }) {
+function UkFlagIcon({ className = "w-4 h-3" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
-      <clipPath id="rmks-uk-clip">
-        <circle cx="30" cy="30" r="30" />
-      </clipPath>
-      <g clipPath="url(#rmks-uk-clip)">
-        <rect width="60" height="60" fill="#012169" />
-        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#FFFFFF" strokeWidth="10" />
-        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#C8102E" strokeWidth="6" />
-        <path d="M30,0 V60 M0,30 H60" stroke="#FFFFFF" strokeWidth="16" />
-        <path d="M30,0 V60 M0,30 H60" stroke="#C8102E" strokeWidth="10" />
-      </g>
+    <svg
+      viewBox="0 0 30 20"
+      className={`${className} rounded-[2px] shrink-0`}
+      aria-hidden="true"
+    >
+      <rect width="30" height="20" fill="#012169" />
+      <path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" strokeWidth="4" />
+      <path d="M0,0 L30,20 M30,0 L0,20" stroke="#C8102E" strokeWidth="2.2" />
+      <path d="M15,0 V20 M0,10 H30" stroke="#FFFFFF" strokeWidth="6" />
+      <path d="M15,0 V20 M0,10 H30" stroke="#C8102E" strokeWidth="3.6" />
     </svg>
   );
 }
 
-function BdFlagIcon({ className = "w-6 h-6" }: { className?: string }) {
+function BdFlagIcon({ className = "w-4 h-3" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
-      <clipPath id="rmks-bd-clip">
-        <circle cx="30" cy="30" r="30" />
-      </clipPath>
-      <g clipPath="url(#rmks-bd-clip)">
-        <rect width="60" height="60" fill="#006A4E" />
-        <circle cx="27" cy="30" r="14" fill="#F42A41" />
-      </g>
+    <svg
+      viewBox="0 0 30 20"
+      className={`${className} rounded-[2px] shrink-0`}
+      aria-hidden="true"
+    >
+      <rect width="30" height="20" fill="#006A4E" />
+      <circle cx="13.5" cy="10" r="5.5" fill="#F42A41" />
     </svg>
   );
 }
@@ -140,7 +138,10 @@ export function Header({ settings, navigation }: HeaderProps) {
       );
     }
     if (item.href === "/our-project-and-service") {
-      return pathname === "/our-project-and-service";
+      return (
+        pathname === "/our-project-and-service" ||
+        pathname.startsWith("/our-project-and-service/")
+      );
     }
     if (item.href === "/contact-us") {
       return pathname === "/contact-us";
@@ -369,7 +370,19 @@ export function Header({ settings, navigation }: HeaderProps) {
 
       {/* Row 3 (Mobile): Menu Bar below Notice */}
       <div className="xl:hidden bg-deep-brand border-b border-white/15">
-        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-end">
+        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="sm:hidden min-w-0 flex flex-col focus-visible:outline-2 focus-visible:outline-accent-gold rounded-md"
+            aria-label={`${settings.shortName} Home`}
+          >
+            <span className="font-headline text-xs font-bold tracking-wide text-white leading-tight truncate">
+              {orgTitle}
+            </span>
+            <span className="text-[10px] text-blue-100/85 leading-tight truncate mt-0.5">
+              {orgTagline}
+            </span>
+          </Link>
           <button
             type="button"
             onClick={() => setIsDrawerOpen((prev) => !prev)}
@@ -377,7 +390,7 @@ export function Header({ settings, navigation }: HeaderProps) {
               isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={isDrawerOpen}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer"
+            className="ml-auto inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer"
           >
             {isDrawerOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -623,10 +636,17 @@ export function Header({ settings, navigation }: HeaderProps) {
               }
 
               if (item.dropdownItems && item.dropdownItems.length > 0) {
+                const hasDescriptions = item.dropdownItems.some((s) =>
+                  Boolean(s.description)
+                );
                 return (
                   <li
                     key={item.href}
-                    className="relative flex items-stretch"
+                    className={
+                      hasDescriptions
+                        ? "flex items-stretch"
+                        : "relative flex items-stretch"
+                    }
                     onPointerEnter={(e) =>
                       handleMegaMenuEnter(item.href, e.pointerType)
                     }
