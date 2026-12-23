@@ -8,7 +8,7 @@ export const rmksFallbackData: HomePageData = {
     footerDescription:
       "RMKS (Rupali Manab Kallyan Society) is dedicated to social welfare, financial inclusion, education, healthcare, and sustainable community development.",
     copyrightText: "© 2026 RMKS — Rupali Manab Kallyan Society. All rights reserved.",
-    portalTagline: "Institutional & Social Development Portal",
+    portalTagline: "All Bank Support Service Bangladesh",
     contact: {
       address: "Head Office Address, Dhaka, Bangladesh",
       phone: "+880 1XXX-XXXXXX",
