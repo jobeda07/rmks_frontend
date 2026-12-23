@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "CEO Profile — RMKS | Rupali Manab Kalyan Society",
+  title: "CEO Profile — RMKS | Rupali Manab Kallyan Society",
   description:
-    "Meet the Chief Executive Officer of RMKS (Rupali Manab Kalyan Society), guiding multi-sector community development, financial inclusion, education, healthcare, and JICA partnerships since 2007.",
+    "Meet the Chief Executive Officer of RMKS (Rupali Manab Kallyan Society), guiding multi-sector community development, financial inclusion, education, healthcare, and JICA partnerships since 2007.",
 };
 
 async function CeoProfileContent() {

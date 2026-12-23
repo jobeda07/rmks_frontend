@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "About Us — RMKS | Rupali Manab Kalyan Society (Since 2007)",
+  title: "About Us — RMKS | Rupali Manab Kallyan Society (Since 2007)",
   description:
-    "Learn about RMKS (Rupali Manab Kalyan Society), serving communities with integrity since 2007 across financial inclusion, education, healthcare, housing, and social welfare.",
+    "Learn about RMKS (Rupali Manab Kallyan Society), serving communities with integrity since 2007 across financial inclusion, education, healthcare, housing, and social welfare.",
 };
 
 async function AboutUsContent() {

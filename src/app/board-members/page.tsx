@@ -5,9 +5,9 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Board Members — RMKS | Rupali Manab Kalyan Society",
+  title: "Board Members — RMKS | Rupali Manab Kallyan Society",
   description:
-    "Meet the governing Board of Directors providing strategic oversight and fiduciary accountability at RMKS (Rupali Manab Kalyan Society) since 2007.",
+    "Meet the governing Board of Directors providing strategic oversight and fiduciary accountability at RMKS (Rupali Manab Kallyan Society) since 2007.",
 };
 
 async function BoardMembersContent() {

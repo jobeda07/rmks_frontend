@@ -5,7 +5,7 @@ import { rmksFallbackDataBn } from "@/data/rmks-fallback-bn";
 import { getHomePageData } from "@/services/rmks-api";
 
 export const metadata: Metadata = {
-  title: "Departments — RMKS | Rupali Manab Kalyan Society",
+  title: "Departments — RMKS | Rupali Manab Kallyan Society",
   description:
     "Explore RMKS's seven operational departments under the Executive Director: Administration, HR, Finance & Accounts, Project Management, Training & Education, Marketing, and IT.",
 };
