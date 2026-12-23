@@ -497,15 +497,18 @@ function ProjectsDirectoryView({
                       key={project.id}
                       className="bg-white border border-[#C4C6D3] rounded-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-200 hover:shadow-md hover:border-[#004FCF]/60"
                     >
-                      <div className="relative sm:col-span-4 w-full aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[210px] bg-[#EEF0FF]">
+                      <Link
+                        href={`/our-project-and-service/${project.slug}`}
+                        className="relative sm:col-span-4 w-full aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[210px] bg-[#EEF0FF] block group"
+                      >
                         <Image
                           src={project.image.src}
                           alt={project.image.alt}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 280px"
-                          className="object-cover"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
-                      </div>
+                      </Link>
 
                       <div className="sm:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
                         <div className="flex flex-col gap-2">
@@ -556,7 +559,12 @@ function ProjectsDirectoryView({
                           </div>
 
                           <h2 className="font-display text-xl sm:text-[22px] font-bold text-[#00174A] leading-snug">
-                            {project.title}
+                            <Link
+                              href={`/our-project-and-service/${project.slug}`}
+                              className="hover:text-[#004FCF] transition-colors"
+                            >
+                              {project.title}
+                            </Link>
                           </h2>
 
                           <p className="font-body text-sm text-[#444651] leading-relaxed">
@@ -570,10 +578,10 @@ function ProjectsDirectoryView({
                           </span>
 
                           <Link
-                            href="/contact-us"
+                            href={`/our-project-and-service/${project.slug}`}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#00174A] text-white hover:bg-[#002A77] transition-colors font-label text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
                           >
-                            <span>{isBn ? "যোগাযোগ করুন" : "Inquire Now"}</span>
+                            <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
                             <ArrowRight className="w-4 h-4" aria-hidden="true" />
                           </Link>
                         </div>
