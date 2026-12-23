@@ -233,7 +233,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-light-gold">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-light-gold">
           <p>{settings.copyrightText}</p>
           <p>{settings.portalTagline}</p>
         </div>
