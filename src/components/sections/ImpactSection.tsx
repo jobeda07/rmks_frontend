@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, Boxes, GraduationCap, Users } from "lucide-react";
+import Image from "next/image";
+import { BadgeCheck, GraduationCap, Share2, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { ImpactMetric } from "@/types/rmks";
 
@@ -8,20 +9,20 @@ interface ImpactSectionProps {
   metrics: ImpactMetric[];
 }
 
-const METRIC_ICONS = [Boxes, Users, GraduationCap, BadgeCheck];
+const METRIC_ICONS = [Share2, Users, GraduationCap, BadgeCheck];
 
-const DEFAULT_DESCRIPTIONS_EN = [
-  "Multi-sector initiatives across Bangladesh",
-  "Individuals & families empowered",
-  "Skill, IT & JICA language courses",
-  "Trusted community service since 2007",
+const CARD_EYEBROWS_EN = [
+  "INITIATIVES",
+  "COMMUNITY",
+  "CAPACITY BUILDING",
+  "TRACK RECORD",
 ];
 
-const DEFAULT_DESCRIPTIONS_BN = [
-  "সারা বাংলাদেশে বহুমুখী উন্নয়ন উদ্যোগ",
-  "ক্ষমতায়িত ব্যক্তি ও পরিবারসমূহ",
-  "দক্ষতা, আইটি ও JICA ভাষা কোর্স",
-  "২০০৭ সাল থেকে বিশ্বস্ত কমিউনিটি সেবা",
+const CARD_EYEBROWS_BN = [
+  "উদ্যোগসমূহ",
+  "কমিউনিটি",
+  "দক্ষতা উন্নয়ন",
+  "অভিজ্ঞতা",
 ];
 
 export function ImpactSection({ metrics }: ImpactSectionProps) {
@@ -29,66 +30,112 @@ export function ImpactSection({ metrics }: ImpactSectionProps) {
   const isBn = language === "BN";
 
   return (
-    <section id="impact" className="bg-deep-brand text-white py-16 sm:py-20">
-      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/15">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2.5">
-              <span
-                className="w-6 h-[2px] bg-accent-gold rounded-full"
-                aria-hidden="true"
-              />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-accent-gold">
-                {isBn ? "পরিমাপযোগ্য প্রভাব" : "Measurable Reach"}
-              </span>
-            </div>
-            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              {isBn ? "আমাদের প্রভাব" : "Our Impact"}
+    <section
+      id="impact"
+      className="bg-white py-14 sm:py-18 lg:py-20 border-t border-outline-variant/50"
+    >
+      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Title, Description & Community Photo */}
+          <div className="lg:col-span-5 flex flex-col">
+            <span className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-primary-brand">
+              {isBn ? "পরিমাপযোগ্য প্রভাব" : "MEASURABLE REACH"}
+            </span>
+
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-deep-brand tracking-tight leading-[1.15] mt-2.5">
+              {isBn ? (
+                <>
+                  সারা বাংলাদেশে
+                  <br />
+                  আমাদের প্রভাব
+                </>
+              ) : (
+                <>
+                  Our Impact
+                  <br />
+                  Across Bangladesh
+                </>
+              )}
             </h2>
+
+            <p className="font-body text-sm sm:text-[15px] text-body-text leading-relaxed mt-3.5 max-w-md">
+              {isBn
+                ? "আমাদের বহুমুখী উন্নয়ন, শিক্ষা, স্বাস্থ্যসেবা এবং আর্থিক অন্তর্ভুক্তি কর্মসূচির মাধ্যমে যাচাইকৃত কমিউনিটি অর্জন।"
+                : "Verified community reach across our multi-sector development, education, healthcare, and financial inclusion programs."}
+            </p>
+
+            <div className="relative mt-6 w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,42,119,0.10)] border border-outline-variant/60">
+              <Image
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/community-medical-camp.jpg`}
+                alt={
+                  isBn
+                    ? "বাংলাদেশে আরএমকেএস কমিউনিটি উন্নয়ন ও সহায়তা কার্যক্রম"
+                    : "RMKS community development and outreach program across Bangladesh"
+                }
+                fill
+                unoptimized
+                className="object-cover object-center"
+              />
+            </div>
           </div>
 
-          <p className="text-sm sm:text-[15px] text-white/80 max-w-sm leading-relaxed">
-            {isBn
-              ? "আমাদের বহুমুখী উন্নয়ন কর্মসূচির মাধ্যমে যাচাইকৃত কমিউনিটি অর্জন।"
-              : "Verified community reach across our multi-sector development programs."}
-          </p>
-        </div>
+          {/* Right Column: 2x2 Impact Metric Cards */}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {metrics.slice(0, 4).map((metric, idx) => {
+                const Icon = METRIC_ICONS[idx % METRIC_ICONS.length];
+                const isFeatured = idx === 1;
+                const eyebrow = isBn
+                  ? CARD_EYEBROWS_BN[idx % CARD_EYEBROWS_BN.length]
+                  : CARD_EYEBROWS_EN[idx % CARD_EYEBROWS_EN.length];
 
-        {/* 4-Column Impact Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mt-8 sm:mt-10">
-          {metrics.map((metric, idx) => {
-            const Icon = METRIC_ICONS[idx % METRIC_ICONS.length];
-            const fallbackDesc = isBn
-              ? DEFAULT_DESCRIPTIONS_BN[idx % DEFAULT_DESCRIPTIONS_BN.length]
-              : DEFAULT_DESCRIPTIONS_EN[idx % DEFAULT_DESCRIPTIONS_EN.length];
-            const description = metric.description || fallbackDesc;
+                return (
+                  <div
+                    key={metric.id}
+                    className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[168px] sm:min-h-[184px] transition-all duration-200 ${
+                      isFeatured
+                        ? "bg-deep-brand border border-deep-brand text-white shadow-[0_14px_34px_rgba(0,42,119,0.22)]"
+                        : "bg-white border border-outline-variant/60 text-deep-brand shadow-[0_10px_30px_rgba(0,42,119,0.06)] hover:shadow-[0_14px_34px_rgba(0,42,119,0.10)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`font-label text-[11px] font-bold uppercase tracking-[0.12em] ${
+                          isFeatured ? "text-white/85" : "text-primary-brand"
+                        }`}
+                      >
+                        {eyebrow}
+                      </span>
+                      <Icon
+                        className={`w-5 h-5 shrink-0 ${
+                          isFeatured ? "text-accent-gold" : "text-primary-brand"
+                        }`}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </div>
 
-            return (
-              <div
-                key={metric.id}
-                className="group rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/25 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-accent-gold transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-
-                <div className="mt-7 sm:mt-8 flex flex-col">
-                  <span className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-accent-gold tabular-nums tracking-tight leading-none">
-                    {metric.value}
-                  </span>
-                  <span className="text-base sm:text-lg font-bold text-white mt-3">
-                    {metric.label}
-                  </span>
-                  {description && (
-                    <p className="text-xs sm:text-sm text-white/70 mt-1.5 leading-relaxed">
-                      {description}
-                    </p>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+                    <div className="mt-6 sm:mt-7 flex flex-col">
+                      <span
+                        className={`font-display text-4xl sm:text-[42px] font-bold tabular-nums tracking-tight leading-none ${
+                          isFeatured ? "text-accent-gold" : "text-deep-brand"
+                        }`}
+                      >
+                        {metric.value}
+                      </span>
+                      <span
+                        className={`font-headline text-sm sm:text-[15px] font-semibold mt-3 ${
+                          isFeatured ? "text-white" : "text-deep-brand"
+                        }`}
+                      >
+                        {metric.label}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
