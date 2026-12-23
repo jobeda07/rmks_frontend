@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Roboto, Noto_Sans_Bengali, Source_Code_Pro } from "next/font/google";
+import { Inter, Hind_Siliguri, Source_Code_Pro } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const notoSansBengali = Noto_Sans_Bengali({
-  variable: "--font-noto-bengali",
-  subsets: ["bengali"],
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${notoSansBengali.variable} ${sourceCodePro.variable} h-full antialiased`}
+      className={`${inter.variable} ${hindSiliguri.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-white text-heading-text font-body overflow-x-hidden">
         <Providers>{children}</Providers>
