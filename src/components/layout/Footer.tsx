@@ -142,52 +142,94 @@ export function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Head Office */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-headline text-lg font-semibold text-accent-gold">
-              {isBn ? "প্রধান কার্যালয়" : "Head Office"}
-            </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-white">
-              <li className="flex items-start gap-2.5">
-                <Icon
-                  name="location_on"
-                  className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
-                />
-                <span>{settings.contact.address}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />
-                <span>{settings.contact.phone}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
-                <span>{settings.contact.email}</span>
-              </li>
-            </ul>
-          </div>
+          {/* Offices & License */}
+          <div className="md:col-span-6 flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              {/* Head Office */}
+              <div className="flex flex-col gap-3">
+                <h3 className="font-headline text-lg font-semibold text-accent-gold">
+                  {isBn ? "প্রধান কার্যালয়" : "Head Office"}
+                </h3>
+                <ul className="flex flex-col gap-2.5 text-sm text-white">
+                  <li className="flex items-start gap-2.5">
+                    <Icon
+                      name="location_on"
+                      className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
+                    />
+                    <span>{settings.contact.address}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />
+                    <span>{settings.contact.phone}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
+                    <span>{settings.contact.email}</span>
+                  </li>
+                </ul>
+              </div>
 
-          {/* Corporate Office */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-headline text-lg font-semibold text-accent-gold">
-              {isBn ? "কর্পোরেট অফিস" : "Corporate Office"}
-            </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-white">
-              <li className="flex items-start gap-2.5">
-                <Icon
-                  name="location_on"
-                  className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
-                />
-                <span>{settings.contact.address}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />
-                <span>{settings.contact.phone}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
-                <span>{settings.contact.email}</span>
-              </li>
-            </ul>
+              {/* Corporate Office */}
+              <div className="flex flex-col gap-3">
+                <h3 className="font-headline text-lg font-semibold text-accent-gold">
+                  {isBn ? "কর্পোরেট অফিস" : "Corporate Office"}
+                </h3>
+                <ul className="flex flex-col gap-2.5 text-sm text-white">
+                  <li className="flex items-start gap-2.5">
+                    <Icon
+                      name="location_on"
+                      className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
+                    />
+                    <span>{settings.contact.address}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />
+                    <span>{settings.contact.phone}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Icon name="mail" className="w-4 h-4 text-accent-gold shrink-0" />
+                    <span>{settings.contact.email}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* License Certificates */}
+            <div className="pt-4 border-t border-primary-brand/40 flex flex-col sm:flex-row sm:items-center gap-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-accent-gold shrink-0">
+                {isBn ? "নিবন্ধন ও লাইসেন্স:" : "Licensed & Registered:"}
+              </span>
+              <div className="flex items-center gap-4">
+                <div className="bg-white rounded-md p-1.5 shadow-sm select-none">
+                  <Image
+                    src="/images/licence_organize/certificate2.jpeg"
+                    alt={
+                      isBn
+                        ? "সংস্থার নিবন্ধন সনদ ১"
+                        : "Organization License Certificate 1"
+                    }
+                    width={140}
+                    height={100}
+                    draggable={false}
+                    className="h-20 sm:h-24 w-auto object-contain pointer-events-none select-none"
+                  />
+                </div>
+                <div className="bg-white rounded-md p-1.5 shadow-sm select-none">
+                  <Image
+                    src="/images/licence_organize/certificate3.jpeg"
+                    alt={
+                      isBn
+                        ? "সংস্থার নিবন্ধন সনদ ২"
+                        : "Organization License Certificate 2"
+                    }
+                    width={140}
+                    height={100}
+                    draggable={false}
+                    className="h-20 sm:h-24 w-auto object-contain pointer-events-none select-none"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
