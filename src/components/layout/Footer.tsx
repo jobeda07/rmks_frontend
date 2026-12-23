@@ -65,7 +65,7 @@ export function Footer({ settings }: FooterProps) {
             </h3>
             <ul className="flex flex-col gap-1.5 text-sm text-white">
               <li>
-                <Link href="/#home" className="hover:text-accent-gold transition-colors">
+                <Link href="/" className="hover:text-accent-gold transition-colors">
                   {isBn ? "হোম" : "Home"}
                 </Link>
               </li>
@@ -87,6 +87,11 @@ export function Footer({ settings }: FooterProps) {
               <li>
                 <Link href="/news" className="hover:text-accent-gold transition-colors">
                   {isBn ? "সংবাদ ও ইভেন্ট" : "News & Events"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "সচরাচর জিজ্ঞাসা (FAQ)" : "FAQ"}
                 </Link>
               </li>
             </ul>
