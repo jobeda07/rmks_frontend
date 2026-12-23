@@ -443,18 +443,18 @@ export function ServiceQuickTabsSection() {
               {isBn ? "সেবাসমূহ" : "SERVICES"}
             </span>
             <h2 className="font-display text-3xl xl:text-[34px] leading-tight font-bold text-deep-brand mt-2">
-              {isBn ? "আমাদের সেবাসমূহ" : "Our expertise"}
+              {isBn ? "আর্থিক সমাধান ও সেবাসমূহ" : "Financial Solutions & Services"}
             </h2>
             <p className="font-body text-sm text-body-text mt-3 leading-relaxed">
               {isBn
-                ? "২০০৭ সাল থেকে আরএমকেএস বাংলাদেশ জুড়ে সহজলভ্য ক্ষুদ্রঋণ, ব্যাংক ঋণ সহায়তা এবং কর্মসংস্থানমুখী যুব প্রশিক্ষণ সেবা প্রদান করে আসছে।"
-                : "Since 2007, RMKS has delivered accessible microfinance, bank loan facilitation, and career-focused youth training across Bangladesh."}
+                ? "আরএমকেএস বাংলাদেশ জুড়ে ব্যক্তি, উদ্যোক্তা ও জনগোষ্ঠীর ক্ষমতায়নে সহজলভ্য আর্থিক সেবা, ক্ষুদ্রঋণ, ব্যাংকিং সহায়তা এবং উন্নয়নমূলক সুযোগ প্রদান করে আসছে।"
+                : "RMKS provides accessible financial services, microfinance, banking support and development opportunities to empower individuals, entrepreneurs and communities across Bangladesh."}
             </p>
             <Link
               href="/our-project-and-service"
               className="mt-6 inline-flex items-center justify-center px-7 py-3 rounded-full bg-accent-gold text-on-accent-gold font-label text-sm font-bold shadow-[0_6px_18px_rgba(213,165,46,0.32)] hover:bg-light-gold transition-all duration-150"
             >
-              {isBn ? "সব সেবা দেখুন" : "View all services"}
+              {isBn ? "আরও জানুন" : "Discover More"}
             </Link>
           </div>
 
@@ -483,7 +483,7 @@ export function ServiceQuickTabsSection() {
                 href="/our-project-and-service"
                 className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-accent-gold text-on-accent-gold font-label text-sm font-bold shadow-[0_6px_18px_rgba(213,165,46,0.32)] hover:bg-light-gold transition-all duration-150"
               >
-                {isBn ? "সব সেবা দেখুন" : "View all services"}
+                {isBn ? "আরও জানুন" : "Discover More"}
               </Link>
             </div>
           </div>
