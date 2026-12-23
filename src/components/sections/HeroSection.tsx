@@ -157,7 +157,7 @@ export function HeroSection({}: HeroSectionProps) {
         touchStartX.current = null;
         setIsPaused(false);
       }}
-      className="relative w-full min-h-[440px] md:min-h-[580px] overflow-hidden bg-deep-brand flex items-center border-b-4 border-accent-gold"
+      className="relative w-full min-h-[400px] md:min-h-[500px] overflow-hidden bg-deep-brand flex items-center border-b-4 border-accent-gold"
     >
       {/* Background Banner Images */}
       {HERO_SLIDES.map((slide, idx) => {
@@ -215,7 +215,7 @@ export function HeroSection({}: HeroSectionProps) {
       </button>
 
       {/* Slide Content (padded away from left/right arrows & bottom overlap) */}
-      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-14 sm:px-16 md:px-20 pt-12 pb-20 md:pt-20 md:pb-28 w-full">
+      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-14 sm:px-16 md:px-20 pt-10 pb-18 md:pt-14 md:pb-24 w-full">
         <div className="max-w-xl flex flex-col gap-2.5 md:gap-4">
           <div className="flex items-center gap-2">
             <span
