@@ -40,6 +40,7 @@ export interface NavMegaMenu {
 export interface NavDropdownItem {
   label: string;
   href: string;
+  description?: string;
 }
 
 export interface NavItem {
