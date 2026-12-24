@@ -143,6 +143,11 @@ export const rmksFallbackDataBn: HomePageData = {
       href: "/finance",
       dropdownItems: [
         {
+          label: "কর্পোরেট ঋণ (Corporate Loan)",
+          description: "বৃহৎ শিল্প, বাণিজ্যিক, সিন্ডিকেট ও প্রকল্প অর্থায়ন",
+          href: "/finance/corporate-loan",
+        },
+        {
           label: "ব্যক্তিগত ঋণ (Personal Loan)",
           description: "পারিবারিক ও জরুরি প্রয়োজনে জামানতবিহীন ঋণ",
           href: "/finance/personal-loan",

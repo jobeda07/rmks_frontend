@@ -143,6 +143,11 @@ export const rmksFallbackData: HomePageData = {
       href: "/finance",
       dropdownItems: [
         {
+          label: "Corporate Loan",
+          description: "Large commercial, industrial, syndicated & project financing",
+          href: "/finance/corporate-loan",
+        },
+        {
           label: "Personal Loan",
           description: "Unsecured financing for personal & family needs",
           href: "/finance/personal-loan",
