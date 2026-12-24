@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import "./finance-theme.css";
 
 interface LoanPreset {
   id: string;
@@ -81,10 +82,11 @@ export function LoanEmiCalculatorSection() {
   const interestPct = Math.max(0, 100 - principalPct);
 
   return (
-    <section
-      id="emi-calculator"
-      className="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
-    >
+    <div className="finance-shell font-body antialiased">
+      <section
+        id="emi-calculator"
+        className="scroll-mt-24 bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant"
+      >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl shadow-sm p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left 7 Columns: Controls */}
@@ -271,6 +273,7 @@ export function LoanEmiCalculatorSection() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   );
 }
