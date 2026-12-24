@@ -78,7 +78,7 @@ export const rmksFallbackDataBn: HomePageData = {
         items: [
           {
             label: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
-            description: "প্রাতিষ্ঠানিক ব্যাংক অর্থায়ন ও পরামর্শ",
+            description: "ছোট থেকে বৃহৎ সকল ব্যাংক ঋণ সহায়তা",
             href: "/our-project-and-service/bank-loan-support",
             imageSrc:
               "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
@@ -382,7 +382,7 @@ export const rmksFallbackDataBn: HomePageData = {
       title: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
       bengaliTitle: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
       description:
-        "ব্যক্তি ও ব্যবসা প্রতিষ্ঠানকে প্রাতিষ্ঠানিক ব্যাংক অর্থায়ন পেতে সুসংগঠিত পরামর্শ ও ডকুমেন্টেশন সহায়তা।",
+        "ছোট, মাঝারি ও বৃহৎ বাণিজ্যিক বা শিল্প ঋণসহ সকল ব্যাংকের লোন প্রাপ্তিতে সুসংগঠিত পরামর্শ, প্রজেক্ট প্রোফাইল ও ডকুমেন্টেশন সহায়তা।",
       image: {
         src: "/images/projects/project_6_bank_loan_support_svg.svg",
         alt: "ব্যাংক লোন সহায়তা পর্যালোচনাকারী আর্থিক উপদেষ্টা",

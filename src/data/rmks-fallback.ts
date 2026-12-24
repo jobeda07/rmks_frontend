@@ -78,7 +78,7 @@ export const rmksFallbackData: HomePageData = {
         items: [
           {
             label: "Bank Loan Support & Processing",
-            description: "Institutional bank financing & advisory",
+            description: "All-bank financing for small to large loans",
             href: "/our-project-and-service/bank-loan-support",
             imageSrc:
               "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80",
@@ -382,7 +382,7 @@ export const rmksFallbackData: HomePageData = {
       title: "Bank Loan Support & Processing",
       bengaliTitle: "ব্যাংক লোন সাপোর্ট ও প্রসেসিং",
       description:
-        "Structured advisory and documentation assistance helping individuals and businesses navigate institutional bank financing.",
+        "All-bank advisory, project profiling, and documentation support for small, SME, and large-scale commercial, industrial, and personal loans.",
       image: {
         src: "/images/projects/project_6_bank_loan_support_svg.svg",
         alt: "Financial advisor reviewing bank loan support",
