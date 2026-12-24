@@ -16,7 +16,7 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  language: "EN",
+  language: "BN",
   setLanguage: () => {},
 });
 
@@ -49,11 +49,11 @@ function getLanguageSnapshot(): Language {
   } catch {
     // Ignore storage access errors
   }
-  return "EN";
+  return "BN";
 }
 
 function getServerLanguageSnapshot(): Language {
-  return "EN";
+  return "BN";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

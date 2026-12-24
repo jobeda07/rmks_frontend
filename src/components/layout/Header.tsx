@@ -165,12 +165,12 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const orgTitle =
     language === "BN"
-      ? "রূপালী মানব কল্যাণ সোসাইটি ফাইন্যান্স"
-      : "RUPALI MANAB KALLYAN SOCIETY FINANCE";
+      ? "অল ব্যাংক সাপোর্ট সার্ভিস"
+      : "All Bank Support Service";
   const orgTagline =
     language === "BN"
-      ? "অল ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ"
-      : "All Bank Support Service Bangladesh";
+      ? "আরএমকেএস ফাইন্যান্স"
+      : "RMKS Finance";
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
@@ -442,7 +442,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpenMegaMenuHref(null)}
-                        className="inline-flex items-center text-xs font-bold tracking-wider uppercase whitespace-nowrap pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                        className="inline-flex items-center text-sm font-bold tracking-wider uppercase whitespace-nowrap pl-3 lg:pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
                       >
                         <span>{item.label}</span>
                       </Link>
@@ -702,7 +702,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpenMegaMenuHref(null)}
-                        className="inline-flex items-center text-xs font-bold tracking-wider uppercase whitespace-nowrap pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
+                        className="inline-flex items-center text-sm font-bold tracking-wider uppercase whitespace-nowrap pl-3 lg:pl-4 pr-1 py-3.5 focus-visible:outline-2 focus-visible:outline-primary-brand"
                       >
                         <span>{item.label}</span>
                       </Link>
@@ -789,7 +789,7 @@ export function Header({ settings, navigation }: HeaderProps) {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-flex items-center px-4 py-3.5 text-xs font-bold tracking-wider uppercase whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand ${
+                    className={`inline-flex items-center px-3 lg:px-4 py-3.5 text-sm font-bold tracking-wider uppercase whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary-brand ${
                       isActive
                         ? "bg-deep-brand text-accent-gold"
                         : "text-heading-text hover:text-primary-brand hover:bg-light-background/70"
