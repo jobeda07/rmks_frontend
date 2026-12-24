@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LoanEmiCalculatorSection } from "@/components/finance/LoanEmiCalculatorSection";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   FINANCE_LOANS_DATA,
@@ -95,10 +96,20 @@ export function LoanDetailClientShell({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-8">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-accent-gold font-label text-xs font-bold uppercase tracking-wider">
-                  <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  {detail.category}
-                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-accent-gold font-label text-xs font-bold uppercase tracking-wider">
+                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    {detail.category}
+                  </span>
+                  {loan.slug === "corporate-loan" && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-gold text-deep-brand font-label text-xs font-extrabold uppercase tracking-wider shadow-sm">
+                      <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      {isBn
+                        ? "বৃহৎ কর্পোরেট ও সিন্ডিকেট ঋণ · ৫০ লক্ষ – ১০০ কোটি+"
+                        : "Large-Scale & Syndicated · BDT 50L – 100Cr+"}
+                    </span>
+                  )}
+                </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-tight mt-4 text-white">
                   {detail.title}
@@ -124,15 +135,15 @@ export function LoanDetailClientShell({
                         : "Request Consultation"}
                     </span>
                   </Link>
-                  <Link
-                    href="/finance#emi-calculator"
+                  <a
+                    href="#emi-calculator"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white/15 border border-white/30 text-white font-label text-sm font-semibold hover:bg-white/25 transition-colors"
                   >
                     <Calculator className="w-4 h-4" aria-hidden="true" />
                     <span>
                       {isBn ? "ইএমআই ক্যালকুলেটর" : "EMI Calculator"}
                     </span>
-                  </Link>
+                  </a>
                 </div>
               </div>
 
@@ -471,6 +482,8 @@ export function LoanDetailClientShell({
             </div>
           </div>
         </section>
+
+        <LoanEmiCalculatorSection />
       </main>
 
       <Footer settings={settings} />
