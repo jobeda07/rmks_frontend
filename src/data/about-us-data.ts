@@ -119,7 +119,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
     titlePrefix: "Serving Communities With Integrity",
     titleHighlight: "Since 2007",
     description:
-      "RMKS (Rupali Manab Kallyan Society) is a multi-sector social development, financial inclusion, educational, healthcare, and community welfare organization dedicated to building resilient, self-reliant futures across Bangladesh.",
+      "RMKS (Rupali Manab Kallyan Society) is a multi-sector development and financial support organization providing all-bank support services and comprehensive loan solutions—from small personal and SME financing to large enterprise loans—alongside education, healthcare, housing, and community welfare across Bangladesh.",
     anchors: [
       { label: "Vision & Mission", href: "#vision-mission" },
       { label: "Core Objectives", href: "#objectives" },
@@ -136,14 +136,14 @@ export const aboutUsContentEn: AboutUsPageContent = {
       year: "2007",
       title: "19+ Years of Institutional Service",
       description:
-        "Started in 2007 with grassroots microfinance and expanded into 8 core development sectors.",
+        "Started in 2007 with community financial services and expanded into all-bank support, small-to-large loan solutions, and 8 core development sectors.",
     },
   },
   profile: {
     eyebrow: "Company Profile",
     title: "Who We Are",
-    lead: "Founded in 2007, Rupali Manab Kallyan Society (RMKS) operates at the intersection of social responsibility and institutional professionalism—combining grassroots financial empowerment with modern education, healthcare, housing, and legal protection.",
-    body: "Rather than addressing community challenges in isolation, RMKS connects households to an integrated ecosystem: responsible micro-credit and bank loan advisory to grow livelihoods, accredited schools, colleges, and medical hospitals to build human capital, vocational training to equip youth for employment, and legal aid to protect women and children.",
+    lead: "Founded in 2007, Rupali Manab Kallyan Society (RMKS) operates at the intersection of social responsibility and institutional professionalism—combining all-bank support services and small-to-large financing solutions with modern education, healthcare, housing, and legal protection.",
+    body: "Rather than addressing community challenges in isolation, RMKS connects individuals, entrepreneurs, and businesses to an integrated ecosystem: all-bank support services and end-to-end loan facilitation covering small personal, agricultural, SME, housing, and large commercial loans, alongside accredited schools, colleges, and medical hospitals, vocational training for youth employment, and legal aid to protect women and children.",
     stats: [
       { value: "2007", label: "Year Founded" },
       { value: "08", label: "Core Sectors" },
@@ -162,7 +162,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
       eyebrow: "Our Mission",
       title: "Transparent, Multi-Sector Community Empowerment",
       description:
-        "To deliver accountable microfinance, institutional education, clinical healthcare, housing development, and protective social welfare programs that create measurable, lasting progress.",
+        "To deliver transparent all-bank support services and accessible small-to-large loan solutions alongside institutional education, clinical healthcare, housing development, and protective social welfare programs that create measurable, lasting progress.",
     },
     objectivesEyebrow: "Strategic Mandate",
     objectivesTitle: "Core Objectives",
@@ -171,9 +171,9 @@ export const aboutUsContentEn: AboutUsPageContent = {
     objectives: [
       {
         number: "01",
-        title: "Financial Inclusion & Livelihood Growth",
+        title: "All-Bank Support & Comprehensive Loan Solutions",
         description:
-          "Expand access to ethical microfinance, savings habits, and institutional bank loan advisory for small entrepreneurs and households.",
+          "Deliver end-to-end banking assistance and loan facilitation across all tiers—from small personal, agricultural, and SME loans to large-scale commercial and project financing.",
       },
       {
         number: "02",
@@ -208,9 +208,9 @@ export const aboutUsContentEn: AboutUsPageContent = {
     milestones: [
       {
         year: "2007",
-        title: "Foundation & Microfinance",
+        title: "Foundation & Financial Empowerment",
         description:
-          "RMKS was established in 2007 with a mission to support rural and semi-urban families through community savings and responsible micro-credit.",
+          "RMKS was established in 2007 with a mission to support rural and semi-urban families and emerging entrepreneurs through community savings and accessible financing.",
       },
       {
         year: "2012",
@@ -220,9 +220,9 @@ export const aboutUsContentEn: AboutUsPageContent = {
       },
       {
         year: "2017",
-        title: "Healthcare, Legal & Banking",
+        title: "All-Bank Support, Healthcare & Legal",
         description:
-          "Launched community medical outreach, women and child legal assistance clinics, and institutional bank loan processing advisory.",
+          "Launched all-bank support and multi-tier loan advisory (small to large financing), alongside community medical outreach and women and child legal assistance clinics.",
       },
       {
         year: "2022–26",
@@ -252,9 +252,9 @@ export const aboutUsContentEn: AboutUsPageContent = {
     directorates: [
       {
         code: "Directorate 01",
-        title: "Finance & Microfinance",
+        title: "Finance & All-Bank Support",
         description:
-          "Micro-credit operations, savings mobilization, and bank loan processing desks.",
+          "All-bank support desks, small-to-large loan processing (personal, SME, agricultural & corporate), and savings programs.",
       },
       {
         code: "Directorate 02",
@@ -295,7 +295,7 @@ export const aboutUsContentEn: AboutUsPageContent = {
         title: "National Social Welfare & Community Impact Award",
         issuer: "Social Development & Welfare Council",
         description:
-          "Recognized for sustained multi-sector contributions in grassroots microfinance, women's empowerment, and rural healthcare outreach.",
+          "Recognized for sustained multi-sector contributions in inclusive financial & banking support, women's empowerment, and rural healthcare outreach.",
         image: {
           src: "/images/awards/social-welfare-award.jpg",
           alt: "Crystal and gold social welfare award trophy on pedestal",
@@ -305,10 +305,10 @@ export const aboutUsContentEn: AboutUsPageContent = {
         id: "accreditation-certificate",
         kind: "Certificate",
         year: "2023",
-        title: "Institutional Governance & Microfinance Compliance Certificate",
+        title: "Institutional Governance & Financial Compliance Certificate",
         issuer: "National Regulatory & Audit Authority",
         description:
-          "Certified for transparent financial reporting, ethical lending practices, and accountable institutional governance across all regional branches.",
+          "Certified for transparent financial reporting, ethical banking & loan advisory practices, and accountable institutional governance across all regional branches.",
         image: {
           src: "/images/awards/accreditation-certificate.svg",
           alt: "Framed official institutional accreditation certificate with gold seal",
@@ -350,7 +350,7 @@ export const aboutUsContentBn: AboutUsPageContent = {
     titlePrefix: "সততা ও নিষ্ঠার সাথে কমিউনিটির সেবায়",
     titleHighlight: "২০০৭ সাল থেকে",
     description:
-      "RMKS (রূপালী মানব কল্যাণ সোসাইটি) একটি বহুমুখী সামাজিক উন্নয়ন, আর্থিক অন্তর্ভুক্তি, শিক্ষা, স্বাস্থ্যসেবা এবং সমাজকল্যাণমূলক প্রতিষ্ঠান—যা সারাদেশে টেকসই ও স্বনির্ভর ভবিষ্যৎ গঠনে কাজ করে যাচ্ছে।",
+      "RMKS (রূপালী মানব কল্যাণ সোসাইটি) একটি বহুমুখী উন্নয়ন ও আর্থিক সহায়তা প্রতিষ্ঠান, যা সকল ব্যাংক সহায়তা সেবা এবং ক্ষুদ্র ও এসএমই থেকে শুরু করে বৃহৎ উদ্যোক্তা ও কর্পোরেট পর্যন্ত সব ধরনের ঋণ সহায়তার পাশাপাশি শিক্ষা, স্বাস্থ্যসেবা, আবাসন ও সমাজকল্যাণে কাজ করে যাচ্ছে।",
     anchors: [
       { label: "ভিশন ও মিশন", href: "#vision-mission" },
       { label: "মূল লক্ষ্যসমূহ", href: "#objectives" },
@@ -367,14 +367,14 @@ export const aboutUsContentBn: AboutUsPageContent = {
       year: "২০০৭",
       title: "১৯+ বছরের প্রাতিষ্ঠানিক সেবা",
       description:
-        "২০০৭ সালে তৃণমূল ক্ষুদ্রঋণ কার্যক্রম দিয়ে শুরু হয়ে বর্তমানে ৮টি মূল উন্নয়ন খাতে বিস্তৃত।",
+        "২০০৭ সালে কমিউনিটি আর্থিক সেবা দিয়ে শুরু হয়ে বর্তমানে সকল ব্যাংক সহায়তা, ক্ষুদ্র থেকে বৃহৎ সব ধরনের ঋণ সেবা এবং ৮টি মূল উন্নয়ন খাতে বিস্তৃত।",
     },
   },
   profile: {
     eyebrow: "কোম্পানি প্রোফাইল",
     title: "আমরা কারা",
-    lead: "২০০৭ সালে প্রতিষ্ঠিত রূপালী মানব কল্যাণ সোসাইটি (RMKS) সামাজিক দায়বদ্ধতা এবং প্রাতিষ্ঠানিক পেশাদারিত্বের সমন্বয়ে কাজ করে—যেখানে তৃণমূল আর্থিক ক্ষমতায়নের সাথে আধুনিক শিক্ষা, স্বাস্থ্যসেবা, আবাসন ও আইনি সুরক্ষা যুক্ত রয়েছে।",
-    body: "কমিউনিটির সমস্যাগুলোকে বিচ্ছিন্নভাবে না দেখে RMKS পরিবারগুলোকে একটি সমন্বিত ইকোসিস্টেমের সাথে যুক্ত করে: জীবিকা উন্নয়নে দায়িত্বশীল ক্ষুদ্রঋণ ও ব্যাংক ঋণ পরামর্শ, মানবসম্পদ গঠনে স্কুল, কলেজ ও মেডিকেল হাসপাতাল, তরুণদের কর্মসংস্থানে কারিগরি প্রশিক্ষণ এবং নারী ও শিশুদের সুরক্ষায় আইনি সহায়তা।",
+    lead: "২০০৭ সালে প্রতিষ্ঠিত রূপালী মানব কল্যাণ সোসাইটি (RMKS) সামাজিক দায়বদ্ধতা এবং প্রাতিষ্ঠানিক পেশাদারিত্বের সমন্বয়ে কাজ করে—যেখানে সকল ব্যাংক সহায়তা সেবা এবং ক্ষুদ্র থেকে বৃহৎ সব ধরনের ঋণ সমাধানের সাথে আধুনিক শিক্ষা, স্বাস্থ্যসেবা, আবাসন ও আইনি সুরক্ষা যুক্ত রয়েছে।",
+    body: "কমিউনিটির প্রয়োজনগুলোকে বিচ্ছিন্নভাবে না দেখে RMKS ব্যক্তি, উদ্যোক্তা ও ব্যবসায়ীদের একটি সমন্বিত ইকোসিস্টেমের সাথে যুক্ত করে: সকল ব্যাংক সহায়তা সেবা এবং ব্যক্তিগত, কৃষি, ক্ষুদ্র ও এসএমই থেকে শুরু করে আবাসন ও বৃহৎ বাণিজ্যিক ঋণসহ সব ধরনের ঋণ প্রসেসিং ও পরামর্শ, মানবসম্পদ গঠনে স্কুল, কলেজ ও মেডিকেল হাসপাতাল, তরুণদের কর্মসংস্থানে কারিগরি প্রশিক্ষণ এবং নারী ও শিশুদের সুরক্ষায় আইনি সহায়তা।",
     stats: [
       { value: "২০০৭", label: "প্রতিষ্ঠার বছর" },
       { value: "০৮", label: "মূল খাত" },
@@ -393,7 +393,7 @@ export const aboutUsContentBn: AboutUsPageContent = {
       eyebrow: "আমাদের মিশন",
       title: "স্বচ্ছ ও বহুমুখী কমিউনিটি ক্ষমতায়ন",
       description:
-        "জবাবদিহিমূলক ক্ষুদ্রঋণ, প্রাতিষ্ঠানিক শিক্ষা, ক্লিনিক্যাল স্বাস্থ্যসেবা, আবাসন উন্নয়ন এবং সুরক্ষামূলক সমাজকল্যাণ কর্মসূচির মাধ্যমে পরিমাপযোগ্য ও স্থায়ী অগ্রগতি নিশ্চিত করা।",
+        "স্বচ্ছ সকল ব্যাংক সহায়তা সেবা এবং ক্ষুদ্র থেকে বৃহৎ সব ধরনের সহজলভ্য ঋণ সমাধানের পাশাপাশি প্রাতিষ্ঠানিক শিক্ষা, ক্লিনিক্যাল স্বাস্থ্যসেবা, আবাসন উন্নয়ন ও সুরক্ষামূলক সমাজকল্যাণ কর্মসূচির মাধ্যমে পরিমাপযোগ্য ও স্থায়ী অগ্রগতি নিশ্চিত করা।",
     },
     objectivesEyebrow: "কৌশলগত অঙ্গীকার",
     objectivesTitle: "মূল লক্ষ্যসমূহ",
@@ -402,9 +402,9 @@ export const aboutUsContentBn: AboutUsPageContent = {
     objectives: [
       {
         number: "০১",
-        title: "আর্থিক অন্তর্ভুক্তি ও জীবিকা উন্নয়ন",
+        title: "সকল ব্যাংক সহায়তা ও বহুমুখী ঋণ সমাধান",
         description:
-          "ক্ষুদ্র উদ্যোক্তা ও পরিবারগুলোর জন্য নৈতিক ক্ষুদ্রঋণ, সঞ্চয় অভ্যাস এবং প্রাতিষ্ঠানিক ব্যাংক ঋণ পরামর্শ সেবা সম্প্রসারণ।",
+          "ব্যক্তিগত, কৃষি, ক্ষুদ্র ও এসএমই ঋণ থেকে শুরু করে বৃহৎ বাণিজ্যিক ও প্রকল্প অর্থায়ন পর্যন্ত সকল স্তরের ব্যাংকিং সহায়তা ও ঋণ প্রসেসিং সেবা প্রদান।",
       },
       {
         number: "০২",
@@ -439,9 +439,9 @@ export const aboutUsContentBn: AboutUsPageContent = {
     milestones: [
       {
         year: "২০০৭",
-        title: "প্রতিষ্ঠা ও ক্ষুদ্রঋণ কার্যক্রম",
+        title: "প্রতিষ্ঠা ও আর্থিক ক্ষমতায়ন",
         description:
-          "গ্রামীণ ও আধা-শহুরে পরিবারগুলোর সঞ্চয় ও দায়িত্বশীল ক্ষুদ্রঋণের মাধ্যমে সহায়তার লক্ষ্যে ২০০৭ সালে RMKS প্রতিষ্ঠিত হয়।",
+          "গ্রামীণ ও আধা-শহুরে পরিবার এবং উদীয়মান উদ্যোক্তাদের সঞ্চয় ও সহজলভ্য অর্থায়নের মাধ্যমে সহায়তার লক্ষ্যে ২০০৭ সালে RMKS প্রতিষ্ঠিত হয়।",
       },
       {
         year: "২০১২",
@@ -451,9 +451,9 @@ export const aboutUsContentBn: AboutUsPageContent = {
       },
       {
         year: "২০১৭",
-        title: "স্বাস্থ্যসেবা, আইনি সহায়তা ও ব্যাংকিং",
+        title: "সকল ব্যাংক সহায়তা, স্বাস্থ্যসেবা ও আইনি সহায়তা",
         description:
-          "কমিউনিটি মেডিকেল আউটরিচ, নারী ও শিশু আইনি সহায়তা ক্লিনিক এবং প্রাতিষ্ঠানিক ব্যাংক ঋণ প্রসেসিং পরামর্শ চালু।",
+          "ক্ষুদ্র থেকে বৃহৎ সকল ধরনের ঋণ পরামর্শ ও সকল ব্যাংক সহায়তা সেবার পাশাপাশি কমিউনিটি মেডিকেল আউটরিচ এবং নারী ও শিশু আইনি সহায়তা ক্লিনিক চালু।",
       },
       {
         year: "২০২২–২৬",
@@ -483,9 +483,9 @@ export const aboutUsContentBn: AboutUsPageContent = {
     directorates: [
       {
         code: "ডিরেক্টরেট ০১",
-        title: "অর্থ ও ক্ষুদ্রঋণ",
+        title: "ফাইন্যান্স ও সকল ব্যাংক সহায়তা",
         description:
-          "ক্ষুদ্রঋণ কার্যক্রম, সঞ্চয় সংগ্রহ এবং ব্যাংক ঋণ প্রসেসিং ডেস্ক।",
+          "সকল ব্যাংক সহায়তা ডেস্ক, ক্ষুদ্র থেকে বৃহৎ সব ধরনের ঋণ প্রসেসিং (ব্যক্তিগত, এসএমই, কৃষি ও কর্পোরেট) এবং সঞ্চয় কার্যক্রম।",
       },
       {
         code: "ডিরেক্টরেট ০২",
@@ -526,7 +526,7 @@ export const aboutUsContentBn: AboutUsPageContent = {
         title: "জাতীয় সমাজকল্যাণ ও কমিউনিটি ইমপ্যাক্ট পুরস্কার",
         issuer: "সামাজিক উন্নয়ন ও কল্যাণ পরিষদ",
         description:
-          "তৃণমূল ক্ষুদ্রঋণ, নারীর ক্ষমতায়ন এবং গ্রামীণ স্বাস্থ্যসেবায় ধারাবাহিক বহুমুখী অবদানের জন্য সম্মানিত।",
+          "সর্বজনীন আর্থিক ও ব্যাংকিং সহায়তা, নারীর ক্ষমতায়ন এবং গ্রামীণ স্বাস্থ্যসেবায় ধারাবাহিক বহুমুখী অবদানের জন্য সম্মানিত।",
         image: {
           src: "/images/awards/social-welfare-award.jpg",
           alt: "জাতীয় সমাজকল্যাণ ও কমিউনিটি ইমপ্যাক্ট পুরস্কার ট্রফি",
@@ -536,10 +536,10 @@ export const aboutUsContentBn: AboutUsPageContent = {
         id: "accreditation-certificate",
         kind: "Certificate",
         year: "২০২৩",
-        title: "প্রাতিষ্ঠানিক সুশাসন ও ক্ষুদ্রঋণ কমপ্লায়েন্স সনদ",
+        title: "প্রাতিষ্ঠানিক সুশাসন ও আর্থিক কমপ্লায়েন্স সনদ",
         issuer: "জাতীয় নিয়ন্ত্রক ও নিরীক্ষা কর্তৃপক্ষ",
         description:
-          "সকল আঞ্চলিক শাখায় স্বচ্ছ আর্থিক প্রতিবেদন, নৈতিক ঋণ কার্যক্রম এবং জবাবদিহিমূলক প্রাতিষ্ঠানিক সুশাসনের জন্য সনদপ্রাপ্ত।",
+          "সকল আঞ্চলিক শাখায় স্বচ্ছ আর্থিক প্রতিবেদন, নৈতিক ব্যাংকিং ও ঋণ পরামর্শ কার্যক্রম এবং জবাবদিহিমূলক প্রাতিষ্ঠানিক সুশাসনের জন্য সনদপ্রাপ্ত।",
         image: {
           src: "/images/awards/accreditation-certificate.svg",
           alt: "সোনালি সিলমোহরযুক্ত প্রাতিষ্ঠানিক স্বীকৃতি ও কমপ্লায়েন্স সনদপত্র",
