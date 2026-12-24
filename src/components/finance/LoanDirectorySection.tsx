@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Info } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FINANCE_LOAN_MAP } from "@/data/finance-loans-data";
 
@@ -21,6 +21,112 @@ interface LoanDirectoryCategory {
 }
 
 const LOAN_CATEGORIES: LoanDirectoryCategory[] = [
+  {
+    id: "corporate",
+    title: "Corporate & Business",
+    subtitle:
+      "Large-scale corporate, industrial, syndicated, and SME financing from BDT 50 Lakh to 100 Crore+.",
+    items: [
+      {
+        id: "corporate-loan",
+        title: "Corporate Loan",
+        desc: "Large commercial, industrial, project & syndicated financing (BDT 50L – 100Cr+).",
+        icon: (
+          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="5" y="9" width="14" height="21" rx="2" fill="#003C92" />
+            <rect x="19" y="5" width="12" height="25" rx="2" fill="#0D52BD" />
+            <rect x="8" y="13" width="3" height="3" rx="0.6" fill="#FFFFFF" />
+            <rect x="13" y="13" width="3" height="3" rx="0.6" fill="#FFFFFF" />
+            <rect x="8" y="18" width="3" height="3" rx="0.6" fill="#FFFFFF" />
+            <rect x="13" y="18" width="3" height="3" rx="0.6" fill="#FFFFFF" />
+            <rect x="22" y="9" width="3" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="26" y="9" width="2.5" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="22" y="14" width="3" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="26" y="14" width="2.5" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="22" y="19" width="3" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="26" y="19" width="2.5" height="3" rx="0.6" fill="#F0DB3F" />
+            <rect x="10" y="24" width="4" height="6" fill="#F0DB3F" />
+          </svg>
+        ),
+      },
+      {
+        id: "sme-business-loan",
+        title: "SME Business Loan",
+        desc: "Core financing for small and medium enterprises across sectors.",
+        icon: (
+          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 13L8 7H28L31 13H5Z" fill="#F0DB3F" />
+            <rect x="6" y="13" width="24" height="16" rx="2" fill="#003C92" />
+            <rect x="15" y="19" width="6" height="10" fill="#F0DB3F" />
+            <rect x="9" y="17" width="4" height="4" fill="#FFFFFF" />
+            <rect x="23" y="17" width="4" height="4" fill="#FFFFFF" />
+          </svg>
+        ),
+      },
+      {
+        id: "working-capital-loan",
+        title: "Working Capital Loan",
+        desc: "Short-term cash flow support for inventory, payroll, and operations.",
+        icon: (
+          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path
+              d="M18 6A12 12 0 0 1 29.5 15"
+              stroke="#003C92"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M30 18A12 12 0 0 1 18 30"
+              stroke="#F0DB3F"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M18 30A12 12 0 0 1 6.5 21"
+              stroke="#003C92"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M6 18A12 12 0 0 1 18 6"
+              stroke="#0D52BD"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <circle cx="18" cy="18" r="5" fill="#F0DB3F" />
+          </svg>
+        ),
+      },
+      {
+        id: "trade-shop-loan",
+        title: "Trade & Shop Loan",
+        desc: "Retail, wholesale, and commercial shop expansion funding.",
+        icon: (
+          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 13L8 7H28L31 13H5Z" fill="#0D52BD" />
+            <rect x="6" y="13" width="24" height="16" rx="2" fill="#003C92" />
+            <rect x="10" y="18" width="7" height="11" fill="#F0DB3F" />
+            <rect x="20" y="18" width="6" height="5" rx="1" fill="#FFFFFF" />
+          </svg>
+        ),
+      },
+      {
+        id: "women-entrepreneur-loan",
+        title: "Women Entrepreneur Loan",
+        desc: "Special credit lines with favorable terms for women-led businesses.",
+        icon: (
+          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="15" cy="11" r="4.5" fill="#003C92" />
+            <path d="M6 27C6 21.8 10 18.5 15 18.5C18.5 18.5 21.2 20 22.8 22" fill="#003C92" />
+            <path
+              d="M25 14L27 19L32 19.5L28 23L29.2 28L25 25.2L20.8 28L22 23L18 19.5L23 19L25 14Z"
+              fill="#F0DB3F"
+            />
+          </svg>
+        ),
+      },
+    ],
+  },
   {
     id: "personal",
     title: "Personal & Retail",
@@ -311,88 +417,6 @@ const LOAN_CATEGORIES: LoanDirectoryCategory[] = [
     ],
   },
   {
-    id: "sme",
-    title: "SME & Business",
-    subtitle:
-      "Growth capital and working liquidity for traders, manufacturers, and entrepreneurs.",
-    items: [
-      {
-        id: "sme-business-loan",
-        title: "SME Business Loan",
-        desc: "Core financing for small and medium enterprises across sectors.",
-        icon: (
-          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M5 13L8 7H28L31 13H5Z" fill="#F0DB3F" />
-            <rect x="6" y="13" width="24" height="16" rx="2" fill="#003C92" />
-            <rect x="15" y="19" width="6" height="10" fill="#F0DB3F" />
-            <rect x="9" y="17" width="4" height="4" fill="#FFFFFF" />
-            <rect x="23" y="17" width="4" height="4" fill="#FFFFFF" />
-          </svg>
-        ),
-      },
-      {
-        id: "working-capital-loan",
-        title: "Working Capital Loan",
-        desc: "Short-term cash flow support for inventory, payroll, and operations.",
-        icon: (
-          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path
-              d="M18 6A12 12 0 0 1 29.5 15"
-              stroke="#003C92"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M18 30A12 12 0 0 1 6.5 21"
-              stroke="#003C92"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <circle cx="18" cy="18" r="6.5" fill="#F0DB3F" />
-            <path
-              d="M18 14.5V21.5M19.8 16C19.8 15.4 19 15 18 15C17 15 16.3 15.4 16.3 16.1C16.3 17.4 19.8 17 19.8 18.5C19.8 19.2 19 19.7 18 19.7C17 19.7 16.2 19.2 16.2 18.6"
-              stroke="#08213E"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        ),
-      },
-      {
-        id: "trade-shop-loan",
-        title: "Trade & Shop Loan",
-        desc: "Tailored credit for retail shopkeepers, wholesalers, and traders.",
-        icon: (
-          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="6" y="12" width="24" height="18" rx="3" fill="#003C92" />
-            <path
-              d="M13 12V9C13 7.3 14.3 6 16 6H20C21.7 6 23 7.3 23 9V12"
-              stroke="#003C92"
-              strokeWidth="2.5"
-            />
-            <rect x="6" y="17" width="24" height="3" fill="#F0DB3F" />
-            <rect x="16" y="15.5" width="4" height="6" rx="1" fill="#08213E" />
-          </svg>
-        ),
-      },
-      {
-        id: "women-entrepreneur-loan",
-        title: "Women Entrepreneur Loan",
-        desc: "Special credit lines with favorable terms for women-led businesses.",
-        icon: (
-          <svg className="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="15" cy="11" r="4.5" fill="#003C92" />
-            <path d="M6 27C6 21.8 10 18.5 15 18.5C18.5 18.5 21.2 20 22.8 22" fill="#003C92" />
-            <path
-              d="M25 14L27 19L32 19.5L28 23L29.2 28L25 25.2L20.8 28L22 23L18 19.5L23 19L25 14Z"
-              fill="#F0DB3F"
-            />
-          </svg>
-        ),
-      },
-    ],
-  },
-  {
     id: "agri",
     title: "Agriculture & Rural",
     subtitle:
@@ -553,6 +577,33 @@ const BN_CATEGORIES: Record<
     items: Record<string, { title: string; desc: string }>;
   }
 > = {
+  corporate: {
+    title: "কর্পোরেট ও ব্যবসা",
+    subtitle:
+      "৫০ লক্ষ থেকে ১০০ কোটি+ টাকা পর্যন্ত বৃহৎ কর্পোরেট, শিল্প, সিন্ডিকেট ও এসএমই অর্থায়ন।",
+    items: {
+      "corporate-loan": {
+        title: "কর্পোরেট লোন (Corporate Loan)",
+        desc: "বৃহৎ শিল্প, বাণিজ্যিক, প্রকল্প ও সিন্ডিকেট ঋণ (৫০ লক্ষ – ১০০ কোটি+ টাকা)।",
+      },
+      "sme-business-loan": {
+        title: "এসএমই ও বিজনেস লোন",
+        desc: "ক্ষুদ্র ও মাঝারি উদ্যোগের সম্প্রসারণ ও সরঞ্জামের জন্য মূলধন।",
+      },
+      "working-capital-loan": {
+        title: "ওয়ার্কিং ক্যাপিটাল লোন",
+        desc: "দৈনন্দিন ব্যবসায়িক কার্যক্রম, মজুদ ও সরবরাহ শৃঙ্খলের জন্য তারল্য সহায়তা।",
+      },
+      "trade-shop-loan": {
+        title: "ট্রেড ও শপ লোন",
+        desc: "খুচরা দোকান, পাইকার এবং স্থানীয় ব্যবসায়ীদের জন্য ঋণ সহায়তা।",
+      },
+      "women-entrepreneur-loan": {
+        title: "নারী উদ্যোক্তা লোন",
+        desc: "সহজ শর্তে নারী নেতৃত্বাধীন ব্যবসার জন্য বিশেষায়িত অর্থায়ন।",
+      },
+    },
+  },
   personal: {
     title: "ব্যক্তিগত ও রিটেইল",
     subtitle:
@@ -634,29 +685,6 @@ const BN_CATEGORIES: Record<
       },
     },
   },
-  sme: {
-    title: "এসএমই ও ব্যবসা",
-    subtitle:
-      "বাণিজ্য, কারখানা, চলতি মূলধন এবং নারী নেতৃত্বাধীন ব্যবসার জন্য প্রবৃদ্ধি-মুখী ঋণ।",
-    items: {
-      "sme-business-loan": {
-        title: "এসএমই ও বিজনেস লোন",
-        desc: "ক্ষুদ্র ও মাঝারি উদ্যোগের সম্প্রসারণ ও সরঞ্জামের জন্য মূলধন।",
-      },
-      "working-capital-loan": {
-        title: "ওয়ার্কিং ক্যাপিটাল লোন",
-        desc: "দৈনন্দিন ব্যবসায়িক কার্যক্রম, মজুদ ও সরবরাহ শৃঙ্খলের জন্য তারল্য সহায়তা।",
-      },
-      "trade-shop-loan": {
-        title: "ট্রেড ও শপ লোন",
-        desc: "খুচরা দোকান, পাইকার এবং স্থানীয় ব্যবসায়ীদের জন্য ঋণ সহায়তা।",
-      },
-      "women-entrepreneur-loan": {
-        title: "নারী উদ্যোক্তা লোন",
-        desc: "সহজ শর্তে নারী নেতৃত্বাধীন ব্যবসার জন্য বিশেষায়িত অর্থায়ন।",
-      },
-    },
-  },
   agri: {
     title: "কৃষি ও গ্রামীণ",
     subtitle:
@@ -724,7 +752,7 @@ function toBanglaDigits(value: number | string): string {
 export function LoanDirectorySection() {
   const { language } = useLanguage();
   const isBn = language === "BN";
-  const [activeTabId, setActiveTabId] = useState<string>("personal");
+  const [activeTabId, setActiveTabId] = useState<string>("corporate");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeCategory =
@@ -791,6 +819,54 @@ export function LoanDirectorySection() {
           </p>
         </div>
 
+        {/* Priority Flagship Highlight: Corporate & Large-Scale Loans */}
+        <div className="rounded-2xl bg-light-primary text-white p-6 sm:p-8 border-2 border-gold/60 shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-gold text-navy font-label text-xs font-extrabold uppercase tracking-wider">
+                <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                {isBn ? "কর্পোরেট ও শিল্প অর্থায়ন" : "Corporate & Industrial Finance"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-white/15 border border-white/25 text-gold font-mono text-xs font-bold">
+                {isBn ? "৫০ লক্ষ – ১০০ কোটি+ টাকা" : "BDT 50 Lakh – 100 Crore+"}
+              </span>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 mt-0.5">
+                <Building2 className="w-6 h-6 text-gold" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-headline text-xl sm:text-2xl font-bold text-white leading-snug">
+                  {isBn
+                    ? "কর্পোরেট ও বৃহৎ পরিসরের ব্যাংক ঋণ সহায়তা"
+                    : "Corporate & Large-Scale Bank Loan Advisory"}
+                </h3>
+                <p className="font-body text-sm sm:text-base text-blue-100 mt-1.5 leading-relaxed">
+                  {isBn
+                    ? "বৃহৎ শিল্প কারখানা, প্রজেক্ট ফাইন্যান্স, সিন্ডিকেট লোন, ওয়ার্কিং ক্যাপিটাল (CC/OD) এবং আমদানি-রপ্তানি ট্রেড ফাইন্যান্স (LC/EDF)-এর জন্য ৫০ লক্ষ থেকে ১০০ কোটি+ টাকা পর্যন্ত পূর্ণাঙ্গ ব্যাংকিং সমন্বয় ও প্রজেক্ট প্রোফাইল প্রস্তুতি।"
+                    : "End-to-end banking coordination and Project Profile (PP) structuring for large factories, Term & Project Finance, Syndicated Multi-Bank Loans, Working Capital (CC/OD), and Trade Finance (LC/EDF) from BDT 50 Lakh to 100 Crore+."}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <Link
+              href="/finance/corporate-loan"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] bg-gold text-navy font-label text-sm font-extrabold shadow-md hover:bg-white transition-colors"
+            >
+              <span>{isBn ? "কর্পোরেট লোন বিস্তারিত দেখুন" : "Explore Corporate Loan"}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </Link>
+            <span className="text-xs text-blue-100/90 text-center lg:text-right font-body">
+              {isBn
+                ? "একক ব্যাংক ও মাল্টি-ব্যাংক সিন্ডিকেশন সহায়তা"
+                : "Single-bank & multi-bank syndication support"}
+            </span>
+          </div>
+        </div>
+
         {/* Pill Tab Strip */}
         <div
           id="directory-tabs"
@@ -825,7 +901,7 @@ export function LoanDirectorySection() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectCategory(category.id, index)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`cat-tab relative inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full border font-label text-sm sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
+                  className={`cat-tab relative inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[4px] border font-label text-sm sm:text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                     isSelected
                       ? "bg-light-primary text-light-on-primary border-light-primary shadow-sm after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:border-b-2 after:border-current after:opacity-70"
                       : "bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface"
