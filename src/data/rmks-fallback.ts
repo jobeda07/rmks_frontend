@@ -241,7 +241,7 @@ export const rmksFallbackData: HomePageData = {
     eyebrow: "About RMKS",
     title: "Building Financial Strength. Creating Career Opportunities.",
     description:
-      "Since 2007, Rupali Manab Kallyan Society (RMKS) has been working to expand financial opportunities and promote economic empowerment across Bangladesh. Through microfinance and financial services, we support individuals, families, and small entrepreneurs in accessing the financial resources they need to build better livelihoods.\n\nAlongside our financial initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting financial access with practical skills and economic opportunities, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
+      "Since 2007, Rupali Manab Kallyan Society (RMKS) has been expanding financial access and economic empowerment across Bangladesh. Through our All Bank Support Services and comprehensive loan advisory, we help individuals, families, SMEs, and large enterprises secure all types of financing—from small personal, agricultural, and housing loans to large-scale commercial and industrial bank loans.\n\nAlongside our banking and financing initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting accessible finance with practical skills, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
     image: {
       src: "/images/about_us.png",
       alt: "RMKS leadership and social development planning team",
