@@ -24,13 +24,13 @@
   --color-error: #ba1a1a;
 
   /* Typography */
-  --font-sans: var(--font-inter), var(--font-hind-siliguri), sans-serif;
-  --font-display: var(--font-inter), var(--font-hind-siliguri), sans-serif;
-  --font-headline: var(--font-inter), var(--font-hind-siliguri), sans-serif;
-  --font-body: var(--font-inter), var(--font-hind-siliguri), sans-serif;
-  --font-label: var(--font-inter), var(--font-hind-siliguri), sans-serif;
-  --font-bengali: var(--font-hind-siliguri), var(--font-inter), sans-serif;
-  --font-numeric: var(--font-inter), sans-serif;
+  --font-sans: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-display: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-headline: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-body: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-label: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-bengali: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-numeric: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
   --font-mono: var(--font-source-code-pro), monospace;
 
   /* Spacing & Layout */
@@ -74,6 +74,12 @@ body {
   [role="button"] {
     font-family: var(--font-label);
     font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 }
 
