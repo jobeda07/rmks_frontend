@@ -169,11 +169,11 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetailContent> = {
       },
     ],
     coverageEn: "Nationwide via RMKS Finance Advisory",
-    coverageBn: "RMKS ফিন্যান্স অ্যাডভাইজরি সেবার মাধ্যমে দেশব্যাপী",
+    coverageBn: "RMKS ফাইন্যান্স অ্যাডভাইজরি সেবার মাধ্যমে দেশব্যাপী",
     beneficiariesEn: "Individuals, SMEs, large enterprises, corporate borrowers & agribusinesses",
     beneficiariesBn: "ব্যক্তি, এসএমই উদ্যোক্তা, বৃহৎ শিল্প ও বাণিজ্যিক প্রতিষ্ঠান এবং কৃষি উদ্যোগ",
     deskEn: "Finance & Bank Loan Advisory Desk",
-    deskBn: "ফিন্যান্স ও ব্যাংক লোন পরামর্শ ডেস্ক",
+    deskBn: "ফাইন্যান্স ও ব্যাংক লোন পরামর্শ ডেস্ক",
   },
 
   "youth-development-training": {

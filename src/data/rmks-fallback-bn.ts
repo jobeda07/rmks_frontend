@@ -139,7 +139,7 @@ export const rmksFallbackDataBn: HomePageData = {
       },
     },
     {
-      label: "ফিন্যান্স",
+      label: "ফাইন্যান্স",
       href: "/finance",
       dropdownItems: [
         {
@@ -174,7 +174,7 @@ export const rmksFallbackDataBn: HomePageData = {
         },
         {
           label: "গাড়ি ও যানবাহন ঋণ",
-          description: "নতুন, রিকন্ডিশন্ড ও ব্যবহৃত গাড়ির অটো ফিন্যান্স",
+          description: "নতুন, রিকন্ডিশন্ড ও ব্যবহৃত গাড়ির অটো ফাইন্যান্স",
           href: "/finance/car-loan",
         },
         {

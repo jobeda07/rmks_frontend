@@ -106,7 +106,7 @@ export function Footer({ settings }: FooterProps) {
               </li>
               <li>
                 <Link href="/finance" className="hover:text-accent-gold transition-colors">
-                  {isBn ? "ফিন্যান্স" : "Finance"}
+                  {isBn ? "ফাইন্যান্স" : "Finance"}
                 </Link>
               </li>
               <li>

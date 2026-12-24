@@ -85,7 +85,7 @@ export function LoanDetailClientShell({
                 href="/finance"
                 className="hover:text-accent-gold transition-colors"
               >
-                {isBn ? "ফিন্যান্স ও লোন" : "Finance"}
+                {isBn ? "ফাইন্যান্স ও লোন" : "Finance"}
               </Link>
               <span aria-hidden="true">/</span>
               <span className="text-accent-gold font-semibold">

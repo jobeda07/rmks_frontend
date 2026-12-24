@@ -97,7 +97,7 @@ export const ceoProfileContentBn: CeoProfileContent = {
     name: "রবিউল আলম",
     role: "নির্বাহী পরিচালক ও সিইও, প্রধান নির্বাহী কর্মকর্তা",
     designations: [
-      "RMKS ফিন্যান্স অ্যান্ড ক্রেডিট",
+      "RMKS ফাইন্যান্স অ্যান্ড ক্রেডিট",
       "রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
     ],
     bioLead:
