@@ -34,23 +34,23 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     image: "/images/banner/banner_01.svg",
-    alt: "RMKS Banner 1 — Rupali Manab Kallyan Society",
-    href: "/our-project-and-service",
+    alt: "RMKS Banner 1 — Finance & All Bank Loan Support",
+    href: "/finance",
     en: {
-      eyebrow: "RMKS Microfinance & Community",
-      title: "Supporting Local",
-      accent: "Entrepreneurs & Families",
+      eyebrow: "RMKS Finance & All Bank Loan Support",
+      title: "Corporate, SME &",
+      accent: "Personal Bank Loans",
       subtitle:
-        "Accessible community microfinance, savings, and social welfare programs helping women and small business owners grow sustainable livelihoods across Bangladesh.",
-      btnText: "Explore Microfinance",
+        "End-to-end advisory and loan processing across all banks in Bangladesh — from personal and home loans to large-scale corporate, SME, and industrial financing.",
+      btnText: "Explore Finance",
     },
     bn: {
-      eyebrow: "আরএমকেএস ক্ষুদ্রঋণ ও সমাজকল্যাণ",
-      title: "স্থানীয় উদ্যোক্তা ও",
-      accent: "পরিবারের পাশে আরএমকেএস",
+      eyebrow: "আরএমকেএস ফাইন্যান্স ও অল ব্যাংক ঋণ সহায়তা",
+      title: "কর্পোরেট, এসএমই ও",
+      accent: "সকল ব্যাংক ঋণ সেবা",
       subtitle:
-        "বাংলাদেশ জুড়ে নারী ও ক্ষুদ্র ব্যবসায়ীদের টেকসই জীবিকা গড়ে তুলতে সহজলভ্য ক্ষুদ্রঋণ, সঞ্চয় ও সমাজকল্যাণ কার্যক্রম।",
-      btnText: "প্রকল্পসমূহ দেখুন",
+        "বাংলাদেশের সকল ব্যাংকের মাধ্যমে পার্সোনাল ও হোম লোন থেকে শুরু করে বৃহৎ কর্পোরেট, এসএমই এবং শিল্প অর্থায়নের পূর্ণাঙ্গ পরামর্শ ও প্রসেসিং সহায়তা।",
+      btnText: "ফাইন্যান্স সেবা দেখুন",
     },
   },
   {
