@@ -39,6 +39,187 @@ export interface FinanceLoanRecord {
 
 export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
   {
+    slug: "corporate-loan",
+    iconKey: "corporate-loan",
+    relatedSlugs: [
+      "sme-business-loan",
+      "working-capital-loan",
+      "commercial-vehicle-loan",
+    ],
+    en: {
+      title: "Corporate Loan",
+      category: "Corporate & Large-Scale Finance",
+      tagline:
+        "High-value commercial, industrial, project, and syndicated financing—from BDT 50 Lakh to BDT 100 Crore+—coordinated across Bangladesh's leading banks.",
+      summary:
+        "Dedicated advisory, Project Profile (PP) structuring, and multi-bank coordination for large enterprises, factories, exporters, and corporate groups.",
+      overviewParagraphs: [
+        "Large-scale businesses, manufacturing plants, infrastructure contractors, and corporate groups require substantial capital to fund factory expansion, heavy machinery imports, commercial real estate, and high-volume supply chains. Through RMKS (Rupali Manab Kallyan Society), corporate borrowers gain structured access to big-ticket bank financing—ranging from BDT 50 Lakh up to BDT 100 Crore and beyond through single-bank or syndicated multi-bank facilities.",
+        "Our Corporate Finance Advisory Desk works closely with company directors, CFOs, and finance teams to prepare bank-grade Project Profiles (PP), 3-to-5 year financial projections, cash-flow sensitivity models, and audited statement alignments. By packaging your corporate file to meet strict credit committee and Bangladesh Bank compliance standards, we significantly reduce back-and-forth delays during institutional appraisal.",
+        "Whether your enterprise needs a long-term Industrial Term Loan, Working Capital / Cash Credit (CC) & Overdraft (OD) limit, Import-Export Trade Finance (LC, LTR, EDF, UPAS), or Bank Guarantee facilities, RMKS coordinates end-to-end across multiple public, private, and Islamic commercial banks to secure competitive terms matched to your scale.",
+      ],
+      keyHighlights: {
+        amountRange: "BDT 50 Lakh – BDT 100 Crore+",
+        tenure: "1 – 12 Years (Facility Dependent)",
+        processingTime: "10 – 25 Working Days",
+        collateral: "Project Assets, Mortgage, LC / Corporate Guarantee",
+      },
+      features: [
+        "Large-ticket financing from BDT 50 Lakh up to BDT 100 Crore+ (including syndicated multi-bank arrangements for mega projects).",
+        "Full suite of corporate facilities: Term Loan, Project Finance, CC/OD Working Capital, LC/LTR/EDF Trade Finance, and Bank Guarantees.",
+        "Dedicated preparation of bankable Project Profiles (PP), feasibility reports, and cash-flow projections.",
+        "Direct coordination with Corporate Banking Divisions across leading commercial banks and NBFIs.",
+        "Tailored grace periods and structured repayment schedules aligned with project commissioning and revenue cycles.",
+      ],
+      eligibility: [
+        "Registered Private Limited, Public Limited, Partnership, or large-scale Proprietorship enterprise in Bangladesh.",
+        "Minimum 2–3 years of established commercial operations with verifiable turnover and audited financials.",
+        "Valid Trade License, RJSC Incorporation / MOA & AOA (for Limited companies), e-TIN, and BIN / VAT registration.",
+        "Clean CIB standing for the borrowing entity and all sponsor directors/shareholders.",
+        "Viable project economics, collateral/asset coverage, or confirmed export/supply contracts.",
+      ],
+      documents: [
+        "Certificate of Incorporation, Memorandum & Articles of Association (MOA/AOA), and Form XII (for Limited companies).",
+        "Board Resolution authorizing the loan facility and designated signatories.",
+        "Updated Trade License, e-TIN, VAT/BIN Certificate, and IRC/ERC (if involved in import/export).",
+        "Last 3 years Audited Financial Statements and latest 12–24 months company bank statements.",
+        "Comprehensive Project Profile (PP), machinery quotations / proforma invoices, and land/building valuation papers.",
+        "NID, TIN, and net-worth statements of all sponsor directors/partners and collateral title deeds (CS/SA/RS/BS, Mutation, DCR).",
+      ],
+      processSteps: [
+        {
+          step: "01",
+          title: "Corporate Requirement & Scale Assessment",
+          description:
+            "Review your capital expenditure, working capital, or trade finance target (BDT 50 Lakh to 100 Crore+) with our senior corporate advisors.",
+        },
+        {
+          step: "02",
+          title: "Project Profile & Financial Structuring",
+          description:
+            "RMKS prepares or refines your bankable Project Profile, cash-flow forecasts, ratio analysis, and complete legal/collateral dossier.",
+        },
+        {
+          step: "03",
+          title: "Multi-Bank Pitch & Credit Committee Appraisal",
+          description:
+            "Your file is presented to suitable Corporate Banking divisions (or syndicated bank panels) for CIB verification, valuation, and credit appraisal.",
+        },
+        {
+          step: "04",
+          title: "Sanction Execution & Facility Disbursement",
+          description:
+            "Upon sanction letter issuance, RMKS assists with charge creation (RJSC), mortgage documentation, and phased or lump-sum disbursement.",
+        },
+      ],
+      faqs: [
+        {
+          question: "How large a loan can be arranged under Corporate Loan support?",
+          answer:
+            "We support large facilities starting from BDT 50 Lakh up to BDT 100 Crore and above. For mega industrial or infrastructure requirements exceeding a single bank's exposure limit, we coordinate multi-bank syndication.",
+        },
+        {
+          question: "What types of corporate credit facilities are covered?",
+          answer:
+            "Term Loans, Industrial Project Finance, Syndicated Loans, Working Capital (CC/OD), Trade Finance (LC, LTR, EDF, UPAS), and Bank Guarantees / Performance Bonds.",
+        },
+        {
+          question: "Does RMKS help prepare the Project Profile (PP) and financial projections?",
+          answer:
+            "Yes. Our corporate advisory team assists in structuring bank-ready Project Profiles, cash-flow models, and compliance checklists before submission.",
+        },
+      ],
+      importantNote:
+        "Sanctioned limits, interest/profit rates, syndication structure, and collateral margins are subject to partner bank Credit Committee and Bangladesh Bank regulations.",
+    },
+    bn: {
+      title: "কর্পোরেট ঋণ (Corporate Loan)",
+      category: "কর্পোরেট ও বৃহৎ পরিসরের অর্থায়ন",
+      tagline:
+        "বৃহৎ শিল্প, বাণিজ্যিক, প্রকল্প ও সিন্ডিকেট অর্থায়ন—৫০ লক্ষ থেকে ১০০ কোটি+ টাকা পর্যন্ত—দেশের শীর্ষস্থানীয় ব্যাংকসমূহের সমন্বয়ে।",
+      summary:
+        "বৃহৎ শিল্পপ্রতিষ্ঠান, কারখানা, রপ্তানিকারক ও কর্পোরেট গ্রুপের জন্য বিশেষায়িত পরামর্শ, প্রজেক্ট প্রোফাইল (PP) তৈরি এবং মাল্টি-ব্যাংক সমন্বয় সেবা।",
+      overviewParagraphs: [
+        "বৃহৎ ব্যবসায়িক প্রতিষ্ঠান, উৎপাদনমুখী কারখানা, অবকাঠামো ঠিকাদার এবং কর্পোরেট গ্রুপের নতুন প্রকল্প স্থাপন, ভারী যন্ত্রপাতি আমদানি, বাণিজ্যিক সম্প্রসারণ ও বৃহৎ সরবরাহ চেইন পরিচালনার জন্য বড় অঙ্কের মূলধন প্রয়োজন হয়। RMKS (রূপালী মানব কল্যাণ সোসাইটি)-এর মাধ্যমে কর্পোরেট গ্রাহকরা ৫০ লক্ষ টাকা থেকে শুরু করে ১০০ কোটি টাকা ও তদূর্ধ্ব বৃহৎ অঙ্কের ব্যাংক ঋণ ও সিন্ডিকেট অর্থায়নের সুশৃঙ্খল সহায়তা পেয়ে থাকেন।",
+        "আমাদের কর্পোরেট ফাইন্যান্স অ্যাডভাইজরি ডেস্ক কোম্পানির পরিচালক, সিএফও ও ফাইন্যান্স টিমের সাথে সরাসরি কাজ করে ব্যাংক-মানসম্মত প্রজেক্ট প্রোফাইল (PP), ৩ থেকে ৫ বছরের আর্থিক প্রক্ষেপণ, ক্যাশ-ফ্লো মডেল এবং নিরীক্ষিত হিসাব বিবরণী গুছিয়ে দেয়। ব্যাংকের ক্রেডিট কমিটি ও বাংলাদেশ ব্যাংকের নীতিমালার সাথে সামঞ্জস্য রেখে ফাইল প্রস্তুত করায় অনুমোদন প্রক্রিয়া অনেক দ্রুত ও নির্ভুল হয়।",
+        "আপনার প্রতিষ্ঠানের দীর্ঘমেয়াদী ইন্ডাস্ট্রিয়াল টার্ম লোন, ওয়ার্কিং ক্যাপিটাল / সিসি (CC) ও ওডি (OD) লিমিট, আমদানি-রপ্তানি ট্রেড ফাইন্যান্স (LC, LTR, EDF, UPAS) কিংবা ব্যাংক গ্যারান্টি—যেকোনো বৃহৎ সুবিধার জন্য RMKS সরকারি, বেসরকারি ও ইসলামী ব্যাংকসমূহের কর্পোরেট বিভাগের সাথে পূর্ণাঙ্গ সমন্বয় করে থাকে।",
+      ],
+      keyHighlights: {
+        amountRange: "৫০ লক্ষ – ১০০ কোটি+ টাকা",
+        tenure: "১ – ১২ বছর (সুবিধাভেদে)",
+        processingTime: "১০ – ২৫ কার্যদিবস",
+        collateral: "প্রকল্প সম্পদ, মর্টগেজ, এলসি / কর্পোরেট গ্যারান্টি",
+      },
+      features: [
+        "৫০ লক্ষ থেকে ১০০ কোটি+ টাকা পর্যন্ত বৃহৎ অঙ্কের ঋণ (মেগা প্রকল্পের জন্য মাল্টি-ব্যাংক সিন্ডিকেট ঋণসহ)।",
+        "সকল কর্পোরেট সুবিধা: টার্ম লোন, প্রজেক্ট ফাইন্যান্স, সিসি/ওডি ওয়ার্কিং ক্যাপিটাল, এলসি/এলটিআর/ইডিএফ ট্রেড ফাইন্যান্স ও ব্যাংক গ্যারান্টি।",
+        "ব্যাংকযোগ্য প্রজেক্ট প্রোফাইল (PP), ফিজিবিলিটি রিপোর্ট ও ক্যাশ-ফ্লো প্রক্ষেপণ প্রস্তুতে বিশেষজ্ঞ সহায়তা।",
+        "শীর্ষস্থানীয় বাণিজ্যিক ব্যাংক ও এনবিএফআই-এর কর্পোরেট ব্যাংকিং ডিভিশনের সাথে সরাসরি সমন্বয়।",
+        "প্রকল্প বাস্তবায়ন ও আয় চক্রের সাথে সামঞ্জস্যপূর্ণ গ্রেস পিরিয়ড এবং কিস্তি পরিশোধ কাঠামো।",
+      ],
+      eligibility: [
+        "বাংলাদেশে নিবন্ধিত প্রাইভেট লিমিটেড, পাবলিক লিমিটেড, পার্টনারশিপ বা বৃহৎ একক মালিকানাধীন প্রতিষ্ঠান।",
+        "ন্যূনতম ২–৩ বছরের সচল বাণিজ্যিক কার্যক্রম, যাচাইযোগ্য টার্নওভার ও নিরীক্ষিত আর্থিক বিবরণী।",
+        "হালনাগাদ ট্রেড লাইসেন্স, RJSC নিবন্ধন / MOA ও AOA (লিমিটেড কোম্পানির জন্য), ই-টিন এবং ভ্যাট/বিআইএন সনদ।",
+        "ঋণগ্রহীতা প্রতিষ্ঠান এবং সকল পরিচালক/অংশীদারের পরিচ্ছন্ন সিআইবি (CIB) রেকর্ড।",
+        "বাস্তবসম্মত প্রকল্প সম্ভাবনা, পর্যাপ্ত জামানত/সম্পদ কাভারেজ অথবা নিশ্চিত রপ্তানি/সরবরাহ চুক্তি।",
+      ],
+      documents: [
+        "সার্টিফিকেট অব ইনকর্পোরেশন, মেমোরেন্ডাম ও আর্টিকেলস অব অ্যাসোসিয়েশন (MOA/AOA) এবং ফর্ম-১২ (লিমিটেড কোম্পানির ক্ষেত্রে)।",
+        "ঋণ সুবিধা গ্রহণ ও অনুমোদিত স্বাক্ষরকারী নির্ধারণের বোর্ড রেজোলিউশন।",
+        "হালনাগাদ ট্রেড লাইসেন্স, ই-টিন, ভ্যাট/বিআইএন সনদ এবং আমদানি-রপ্তানি সনদ (IRC/ERC, প্রযোজ্য ক্ষেত্রে)।",
+        "বিগত ৩ বছরের নিরীক্ষিত আর্থিক বিবরণী (Audited Financial Statements) এবং ১২–২৪ মাসের ব্যাংক স্টেটমেন্ট।",
+        "পূর্ণাঙ্গ প্রজেক্ট প্রোফাইল (PP), যন্ত্রপাতির প্রফর্মা ইনভয়েস/কোটেশন এবং জমি/ভবনের মূল্যায়ন নথি।",
+        "সকল পরিচালক/অংশীদারের এনআইডি, টিন, নেট-ওয়ার্থ স্টেটমেন্ট এবং জামানতের দলিলপত্র (সিএস/এসএ/আরএস/বিএস, নামজারি ও ডিসিআর)।",
+      ],
+      processSteps: [
+        {
+          step: "০১",
+          title: "কর্পোরেট চাহিদা ও পরিসর মূল্যায়ন",
+          description:
+            "আপনার মূলধনী ব্যয়, ওয়ার্কিং ক্যাপিটাল বা ট্রেড ফাইন্যান্সের লক্ষ্য (৫০ লক্ষ থেকে ১০০ কোটি+ টাকা) আমাদের সিনিয়র কর্পোরেট উপদেষ্টাদের সাথে পর্যালোচনা করুন।",
+        },
+        {
+          step: "০২",
+          title: "প্রজেক্ট প্রোফাইল ও আর্থিক কাঠামো তৈরি",
+          description:
+            "RMKS আপনার ব্যাংকযোগ্য প্রজেক্ট প্রোফাইল, ক্যাশ-ফ্লো প্রক্ষেপণ, রেশিও বিশ্লেষণ এবং পূর্ণাঙ্গ আইনি ও জামানত ফাইল প্রস্তুত করে।",
+        },
+        {
+          step: "০৩",
+          title: "মাল্টি-ব্যাংক উপস্থাপন ও ক্রেডিট মূল্যায়ন",
+          description:
+            "উপযুক্ত কর্পোরেট ব্যাংকিং ডিভিশনে (বা সিন্ডিকেট প্যানেলে) ফাইল জমা দিয়ে সিআইবি যাচাই, সম্পদ মূল্যায়ন ও ক্রেডিট অ্যাপ্রাইজাল সমন্বয় করা হয়।",
+        },
+        {
+          step: "০৪",
+          title: "মঞ্জুরিপত্র ও ঋণ বিতরণ",
+          description:
+            "ঋণ অনুমোদনের পর RJSC চার্জ ক্রিয়েশন, মর্টগেজ নিবন্ধন এবং ধাপে ধাপে বা এককালীন ঋণ বিতরণে RMKS পূর্ণ সহায়তা করে।",
+        },
+      ],
+      faqs: [
+        {
+          question: "কর্পোরেট ঋণের আওতায় সর্বোচ্চ কত বড় অঙ্কের ঋণ পাওয়া যায়?",
+          answer:
+            "আমরা ৫০ লক্ষ টাকা থেকে শুরু করে ১০০ কোটি টাকা এবং তারও বেশি অঙ্কের বৃহৎ ঋণ প্রক্রিয়ায় সহায়তা করি। কোনো একক ব্যাংকের সীমা অতিক্রম করলে মাল্টি-ব্যাংক সিন্ডিকেশনের মাধ্যমে সমন্বয় করা হয়।",
+        },
+        {
+          question: "কোন কোন কর্পোরেট ব্যাংকিং সুবিধা এর অন্তর্ভুক্ত?",
+          answer:
+            "টার্ম লোন, ইন্ডাস্ট্রিয়াল প্রজেক্ট ফাইন্যান্স, সিন্ডিকেট লোন, ওয়ার্কিং ক্যাপিটাল (CC/OD), ট্রেড ফাইন্যান্স (LC, LTR, EDF, UPAS) এবং ব্যাংক গ্যারান্টি।",
+        },
+        {
+          question: "RMKS কি প্রজেক্ট প্রোফাইল (PP) ও আর্থিক প্রক্ষেপণ তৈরিতে সহায়তা করে?",
+          answer:
+            "হ্যাঁ, আমাদের কর্পোরেট অ্যাডভাইজরি টিম ব্যাংকে জমা দেওয়ার আগে পূর্ণাঙ্গ প্রজেক্ট প্রোফাইল, ক্যাশ-ফ্লো মডেল ও কমপ্লায়েন্স নথি গুছিয়ে দেয়।",
+        },
+      ],
+      importantNote:
+        "চূড়ান্ত ঋণের সীমা, সুদ/মুনাফার হার, সিন্ডিকেশন কাঠামো ও জামানতের মার্জিন অংশীদার ব্যাংকের ক্রেডিট কমিটি এবং বাংলাদেশ ব্যাংকের নীতিমালা অনুযায়ী নির্ধারিত হয়।",
+    },
+  },
+  {
     slug: "personal-loan",
     iconKey: "personal-loan",
     relatedSlugs: ["salary-loan", "professional-loan", "medical-loan"],
