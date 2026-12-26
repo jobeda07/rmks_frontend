@@ -48,9 +48,9 @@ export const rmksFallbackData: HomePageData = {
             href: "/board-members",
           },
           {
-            label: "Departments",
-            description: "Core directorates and operational units",
-            href: "/departments",
+            label: "Branches",
+            description: "Regional offices, service hubs, and branch teams nationwide",
+            href: "/branches",
           },
           {
             label: "Career",
