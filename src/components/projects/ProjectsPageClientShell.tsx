@@ -122,7 +122,7 @@ const DEFAULT_META: ProjectMeta = {
   footerNoteBn: "প্রাতিষ্ঠানিক উদ্যোগ",
 };
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 12;
 
 const BANGLA_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 
@@ -134,6 +134,50 @@ function formatNumber(value: number, isBn: boolean): string {
 
 function getProjectMeta(slug: string): ProjectMeta {
   return PROJECT_META_BY_SLUG[slug] ?? DEFAULT_META;
+}
+
+interface ProjectSearchFieldProps {
+  value: string;
+  onChange: (value: string) => void;
+  isBn: boolean;
+}
+
+function ProjectSearchField({ value, onChange, isBn }: ProjectSearchFieldProps) {
+  return (
+    <div className="flex items-center gap-2 w-full">
+      <div className="relative flex-1 min-w-0">
+        <Search
+          className="w-4 h-4 text-[#444651] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={
+            isBn
+              ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন..."
+              : "Search projects or services..."
+          }
+          aria-label={
+            isBn
+              ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন"
+              : "Search projects or services"
+          }
+          className="w-full pl-10 pr-4 py-2.5 text-sm rounded border border-[#C4C6D3] bg-[#FAF8FF] text-[#191B24] placeholder:text-[#444651]/70 focus:outline-none focus:border-[#004FCF] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC] transition-colors"
+        />
+      </div>
+      {value.trim() !== "" && (
+        <button
+          type="button"
+          onClick={() => onChange("")}
+          className="shrink-0 px-3 py-2.5 rounded border border-[#C4C6D3] bg-[#F3F2FF] text-[#00174A] hover:bg-[#EDEDFA] font-label text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
+        >
+          {isBn ? "মুছুন" : "Clear"}
+        </button>
+      )}
+    </div>
+  );
 }
 
 function ProjectsDirectoryView({
@@ -356,6 +400,12 @@ function ProjectsDirectoryView({
                   </button>
                 </div>
 
+                <ProjectSearchField
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  isBn={isBn}
+                />
+
                 <div className="flex flex-col gap-1.5">
                   {sectorOptions.map((opt) => {
                     const isActive = activeSector === opt.key;
@@ -513,39 +563,13 @@ function ProjectsDirectoryView({
 
             {/* Right Detailed Project Rows */}
             <div className="lg:col-span-8 flex flex-col gap-6 min-w-0 order-1 lg:order-2">
-              {/* Search Bar */}
-              <div className="bg-white border border-[#C4C6D3] rounded-lg p-3 sm:p-4 flex items-center gap-3">
-                <div className="relative flex-1 min-w-0">
-                  <Search
-                    className="w-4 h-4 text-[#444651] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                    placeholder={
-                      isBn
-                        ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন..."
-                        : "Search projects or services..."
-                    }
-                    aria-label={
-                      isBn
-                        ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন"
-                        : "Search projects or services"
-                    }
-                    className="w-full pl-10 pr-4 py-2.5 text-sm rounded border border-[#C4C6D3] bg-[#FAF8FF] text-[#191B24] placeholder:text-[#444651]/70 focus:outline-none focus:border-[#004FCF] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC] transition-colors"
-                  />
-                </div>
-                {searchQuery.trim() !== "" && (
-                  <button
-                    type="button"
-                    onClick={() => handleSearchChange("")}
-                    className="shrink-0 px-3 py-2.5 rounded border border-[#C4C6D3] bg-[#F3F2FF] text-[#00174A] hover:bg-[#EDEDFA] font-label text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
-                  >
-                    {isBn ? "মুছুন" : "Clear"}
-                  </button>
-                )}
+              {/* Mobile Search Bar */}
+              <div className="lg:hidden bg-white border border-[#C4C6D3] rounded-lg p-3 sm:p-4 flex items-center gap-3">
+                <ProjectSearchField
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  isBn={isBn}
+                />
               </div>
 
               {visibleProjects.length === 0 ? (
