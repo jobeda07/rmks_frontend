@@ -102,6 +102,14 @@ const PROJECT_META_BY_SLUG: Record<string, ProjectMeta> = {
     footerNoteEn: "Family Parks & Hospitality",
     footerNoteBn: "পারিবারিক পার্ক ও রিসোর্ট সুবিধা",
   },
+  "covid-19-emergency-response": {
+    sector: "welfare",
+    status: "closed",
+    badgeEn: "COVID-19 Relief & Certificate",
+    badgeBn: "কোভিড-১৯ সেবা ও সনদ",
+    footerNoteEn: "2020–2022 • Completed & Certified",
+    footerNoteBn: "২০২০–২০২২ • সমাপ্ত ও সনদপ্রাপ্ত",
+  },
 };
 
 const DEFAULT_META: ProjectMeta = {
