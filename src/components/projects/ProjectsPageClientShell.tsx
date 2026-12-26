@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Clock,
   PhoneCall,
+  Search,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -512,6 +513,41 @@ function ProjectsDirectoryView({
 
             {/* Right Detailed Project Rows */}
             <div className="lg:col-span-8 flex flex-col gap-6 min-w-0 order-1 lg:order-2">
+              {/* Search Bar */}
+              <div className="bg-white border border-[#C4C6D3] rounded-lg p-3 sm:p-4 flex items-center gap-3">
+                <div className="relative flex-1 min-w-0">
+                  <Search
+                    className="w-4 h-4 text-[#444651] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => handleSearchChange(e.target.value)}
+                    placeholder={
+                      isBn
+                        ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন..."
+                        : "Search projects or services..."
+                    }
+                    aria-label={
+                      isBn
+                        ? "প্রকল্প বা সেবার নাম দিয়ে খুঁজুন"
+                        : "Search projects or services"
+                    }
+                    className="w-full pl-10 pr-4 py-2.5 text-sm rounded border border-[#C4C6D3] bg-[#FAF8FF] text-[#191B24] placeholder:text-[#444651]/70 focus:outline-none focus:border-[#004FCF] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC] transition-colors"
+                  />
+                </div>
+                {searchQuery.trim() !== "" && (
+                  <button
+                    type="button"
+                    onClick={() => handleSearchChange("")}
+                    className="shrink-0 px-3 py-2.5 rounded border border-[#C4C6D3] bg-[#F3F2FF] text-[#00174A] hover:bg-[#EDEDFA] font-label text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0362FC]"
+                  >
+                    {isBn ? "মুছুন" : "Clear"}
+                  </button>
+                )}
+              </div>
+
               {visibleProjects.length === 0 ? (
                 <div className="bg-white border border-[#C4C6D3] rounded-lg p-10 text-center flex flex-col items-center gap-3">
                   <p className="font-title text-lg font-bold text-[#00174A]">
