@@ -420,6 +420,19 @@ export const rmksFallbackDataBn: HomePageData = {
       },
       href: "#contact",
     },
+    {
+      id: 9,
+      slug: "covid-19-emergency-response",
+      title: "কোভিড-১৯ জরুরি স্বাস্থ্যসেবা ও ত্রাণ কার্যক্রম",
+      bengaliTitle: "COVID-19 Emergency Relief & Recognition",
+      description:
+        "মহামারী চলাকালীন জরুরি খাদ্য ও ত্রাণ বিতরণ, সুরক্ষা সামগ্রী ও স্বাস্থ্যসেবা প্রদান এবং মানবিক অবদানের স্বীকৃতিস্বরূপ সনদপ্রাপ্ত সমাপ্ত প্রকল্প।",
+      image: {
+        src: "/images/projects/covid_banner.png",
+        alt: "কোভিড-১৯ জরুরি ত্রাণ ও কমিউনিটি স্বাস্থ্যসেবা কার্যক্রম",
+      },
+      href: "#contact",
+    },
   ],
   whyRmks: [
     {
