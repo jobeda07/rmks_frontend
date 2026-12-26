@@ -134,7 +134,7 @@ export function Header({ settings, navigation }: HeaderProps) {
         pathname === "/ceo-profile" ||
         pathname === "/board-members" ||
         pathname.startsWith("/career") ||
-        pathname === "/departments"
+        pathname === "/branches"
       );
     }
     if (item.href === "/our-project-and-service") {
