@@ -420,6 +420,19 @@ export const rmksFallbackData: HomePageData = {
       },
       href: "#contact",
     },
+    {
+      id: 9,
+      slug: "covid-19-emergency-response",
+      title: "COVID-19 Emergency Relief & Healthcare Support",
+      bengaliTitle: "কোভিড-১৯ জরুরি সেবা ও ত্রাণ কার্যক্রম",
+      description:
+        "Completed pandemic response delivering emergency food relief, protective hygiene kits, and community health support, earning official recognition and certification.",
+      image: {
+        src: "/images/projects/covid_banner.png",
+        alt: "RMKS COVID-19 emergency relief and community healthcare support",
+      },
+      href: "#contact",
+    },
   ],
   whyRmks: [
     {
