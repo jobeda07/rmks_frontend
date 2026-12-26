@@ -151,6 +151,7 @@ function ProjectsDirectoryView({
 
   const [activeSector, setActiveSector] = useState<SectorKey>("all");
   const [activeStatus, setActiveStatus] = useState<StatusKey>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const sectorOptions = useMemo(() => {
@@ -212,6 +213,11 @@ function ProjectsDirectoryView({
     return { runningCount: running, upcomingCount: upcoming, closedCount: closed };
   }, [projects]);
 
+  const counterpartBySlug = useMemo(() => {
+    const counterpart = isBn ? enProjects : bnProjects;
+    return new Map(counterpart.map((p) => [p.slug, p]));
+  }, [isBn, enProjects, bnProjects]);
+
   const filteredProjects = useMemo(() => {
     const statusPriority = (slug: string, status: Exclude<StatusKey, "all">) => {
       if (slug === "bank-loan-support") return 0;
@@ -220,20 +226,42 @@ function ProjectsDirectoryView({
       return 3;
     };
 
+    const query = searchQuery.trim().toLowerCase();
+
     return projects
       .filter((project) => {
         const meta = getProjectMeta(project.slug);
         const sectorMatch = activeSector === "all" || meta.sector === activeSector;
         const statusMatch =
           activeStatus === "all" || meta.status === activeStatus;
-        return sectorMatch && statusMatch;
+
+        if (!sectorMatch || !statusMatch) return false;
+        if (!query) return true;
+
+        const counterpart = counterpartBySlug.get(project.slug);
+        const searchableFields = [
+          project.title,
+          project.bengaliTitle,
+          project.description,
+          project.slug,
+          meta.badgeEn,
+          meta.badgeBn,
+          meta.footerNoteEn,
+          meta.footerNoteBn,
+          counterpart?.title,
+          counterpart?.description,
+        ];
+
+        return searchableFields.some(
+          (field) => field && field.toLowerCase().includes(query)
+        );
       })
       .sort((a, b) => {
         const aPriority = statusPriority(a.slug, getProjectMeta(a.slug).status);
         const bPriority = statusPriority(b.slug, getProjectMeta(b.slug).status);
         return aPriority - bPriority;
       });
-  }, [projects, activeSector, activeStatus]);
+  }, [projects, activeSector, activeStatus, searchQuery, counterpartBySlug]);
 
   const totalItems = filteredProjects.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
@@ -252,9 +280,15 @@ function ProjectsDirectoryView({
     setCurrentPage(1);
   };
 
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
   const handleReset = () => {
     setActiveSector("all");
     setActiveStatus("all");
+    setSearchQuery("");
     setCurrentPage(1);
   };
 
