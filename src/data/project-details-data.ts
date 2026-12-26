@@ -604,7 +604,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetailContent> = {
         "কোভিড-১৯ মহামারীর সময় RMKS স্বেচ্ছাসেবক ও স্বাস্থ্যকর্মীদের জরুরি ত্রাণ ও স্বাস্থ্যসেবা কার্যক্রম।",
     },
     overviewEn: [
-      "During the COVID-19 pandemic, Rupali Manab Kalyan Society (RMKS) mobilized branch teams and community volunteers to stand beside vulnerable, low-income families affected by lockdowns and health risks.",
+      "During the COVID-19 pandemic, Rupali Manab Kallyan Society (RMKS) mobilized branch teams and community volunteers to stand beside vulnerable, low-income families affected by lockdowns and health risks.",
       "The organization distributed emergency food packages, face masks, hand sanitizers, and essential hygiene supplies while conducting public health awareness and primary medical support camps across service areas.",
       "In recognition of this dedicated frontline humanitarian service and community support, RMKS was formally awarded an official Certificate of Appreciation. The emergency campaign has been successfully completed.",
     ],

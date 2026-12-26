@@ -29,7 +29,23 @@ export interface AboutUsAwardItem {
   };
 }
 
+export interface AboutUsOverview {
+  badge: string;
+  title: string;
+  paragraphs: string[];
+  sinceLabel: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  stats: {
+    value: string;
+    label: string;
+  }[];
+}
+
 export interface AboutUsPageContent {
+  overview: AboutUsOverview;
   hero: {
     eyebrow: string;
     titlePrefix: string;
@@ -114,6 +130,26 @@ export interface AboutUsPageContent {
 }
 
 export const aboutUsContentEn: AboutUsPageContent = {
+  overview: {
+    badge: "Rupali Manab Kallyan Society",
+    title: "About RMKS (Rupali Manab Kallyan Society)",
+    paragraphs: [
+      "Founded in 2007, Rupali Manab Kallyan Society (RMKS) is a multi-sector development and financial support organization dedicated to serving communities across Bangladesh with integrity, transparency, and practical care.",
+      "Through our All-Bank Support Service Bangladesh desk, RMKS guides individuals, farmers, entrepreneurs, and families through formal banking and loan processes—helping first-time borrowers and small enterprises connect with over 15 partner banks and financial institutions without confusion.",
+      "Our vision is a self-reliant Bangladesh where every family and enterprise has dignified access to formal finance, quality education, healthcare, and legal security. Our mission is to deliver accountable, people-first services across eight core sectors.",
+      "Alongside banking and loan facilitation, RMKS operates schools, colleges, and academic programs; delivers affordable hospital care and community health outreach; provides free women and child legal aid clinics; and trains youth through vocational skills and JICA Japanese language pathways.",
+      "Guided by an elected Board of Directors, executive leadership, four functional directorates, and dedicated regional field teams, RMKS has served more than 50,000 families nationwide and continues to build lasting community trust.",
+    ],
+    sinceLabel: "Since 2007",
+    image: {
+      src: "/images/about_us.png",
+      alt: "RMKS leadership and institutional planning meeting",
+    },
+    stats: [
+      { value: "50,000+", label: "Families Served" },
+      { value: "15+", label: "Bank & NGO Partners" },
+    ],
+  },
   hero: {
     eyebrow: "About Rupali Manab Kallyan Society",
     titlePrefix: "Serving Communities With Integrity",
@@ -345,6 +381,26 @@ export const aboutUsContentEn: AboutUsPageContent = {
 };
 
 export const aboutUsContentBn: AboutUsPageContent = {
+  overview: {
+    badge: "রূপালী মানব কল্যাণ সোসাইটি",
+    title: "RMKS (রূপালী মানব কল্যাণ সোসাইটি) সম্পর্কে",
+    paragraphs: [
+      "২০০৭ সালে প্রতিষ্ঠিত রূপালী মানব কল্যাণ সোসাইটি (RMKS) একটি বহুমুখী উন্নয়ন ও আর্থিক সহায়তা প্রতিষ্ঠান, যা সততা, স্বচ্ছতা ও বাস্তবসম্মত সেবার মাধ্যমে সারা বাংলাদেশের মানুষের পাশে দাঁড়িয়েছে।",
+      "আমাদের 'অল-ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ' ডেস্কের মাধ্যমে RMKS ব্যক্তি, কৃষক, উদ্যোক্তা ও পরিবারগুলোকে আনুষ্ঠানিক ব্যাংকিং ও ঋণ প্রক্রিয়ায় দিকনির্দেশনা দেয়—যাতে প্রথমবারের মতো ঋণগ্রহীতা ও ক্ষুদ্র উদ্যোক্তারা ১৫টিরও বেশি অংশীদার ব্যাংক ও আর্থিক প্রতিষ্ঠানের সাথে সহজে যুক্ত হতে পারেন।",
+      "আমাদের ভিশন হলো একটি স্বনির্ভর বাংলাদেশ, যেখানে প্রতিটি পরিবার ও উদ্যোগ মর্যাদার সাথে আনুষ্ঠানিক অর্থায়ন, মানসম্মত শিক্ষা, স্বাস্থ্যসেবা এবং আইনি সুরক্ষা পাবে। আমাদের মিশন হলো আটটি মূল খাতে জবাবদিহিমূলক ও জনমুখী সেবা পৌঁছে দেওয়া।",
+      "ব্যাংকিং ও ঋণ সহায়তার পাশাপাশি RMKS স্কুল, কলেজ ও একাডেমিক প্রতিষ্ঠান পরিচালনা করে; সাশ্রয়ী হাসপাতাল সেবা ও কমিউনিটি স্বাস্থ্য ক্যাম্প আয়োজন করে; বিনামূল্যে নারী ও শিশু আইনি সহায়তা ক্লিনিক পরিচালনা করে; এবং কারিগরি দক্ষতা ও JICA জাপানি ভাষা প্রশিক্ষণের মাধ্যমে তরুণদের কর্মসংস্থানে সহায়তা করে।",
+      "নির্বাচিত পরিচালনা পর্ষদ, নির্বাহী নেতৃত্ব, চারটি কার্যকরী পরিদপ্তর এবং নিবেদিত আঞ্চলিক মাঠকর্মীদের মাধ্যমে RMKS সারা দেশে ৫০,০০০-এর বেশি পরিবারকে সেবা দিয়েছে এবং দীর্ঘস্থায়ী কমিউনিটি আস্থা গড়ে তুলেছে।",
+    ],
+    sinceLabel: "২০০৭ সাল থেকে",
+    image: {
+      src: "/images/about_us.png",
+      alt: "RMKS নেতৃত্ব ও প্রাতিষ্ঠানিক পরিকল্পনা সভা",
+    },
+    stats: [
+      { value: "৫০,০০০+", label: "উপকৃত পরিবার" },
+      { value: "১৫+", label: "ব্যাংক ও এনজিও অংশীদার" },
+    ],
+  },
   hero: {
     eyebrow: "রূপালী মানব কল্যাণ সোসাইটি সম্পর্কে",
     titlePrefix: "সততা ও নিষ্ঠার সাথে কমিউনিটির সেবায়",
