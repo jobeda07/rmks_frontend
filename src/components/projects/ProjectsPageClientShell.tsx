@@ -442,7 +442,7 @@ function ProjectsDirectoryView({
                           aria-hidden="true"
                         />
                         <span className="font-label text-xs font-bold">
-                          {isBn ? "সমাপ্ত" : "Closed"}
+                          {isBn ? "সমাপ্ত" : "Completed"}
                         </span>
                       </span>
                       <span className="font-mono text-sm font-semibold tabular-nums">
@@ -566,7 +566,7 @@ function ProjectsDirectoryView({
                                     className="w-3.5 h-3.5 text-[#444651]"
                                     aria-hidden="true"
                                   />
-                                  <span>{isBn ? "সমাপ্ত" : "Closed"}</span>
+                                  <span>{isBn ? "সমাপ্ত" : "Completed"}</span>
                                 </span>
                               ) : meta.status === "upcoming" ? (
                                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFEFD4] text-[#261A00] font-label text-xs font-bold">
