@@ -10,7 +10,8 @@ export const rmksFallbackData: HomePageData = {
     copyrightText: "© 2026 RMKS — Rupali Manab Kallyan Society. All rights reserved.",
     portalTagline: "All Bank Support Service Bangladesh",
     contact: {
-      address: "Head Office Address, Dhaka, Bangladesh",
+      address: "House No. 15, Flat No. 501, Road No. 128, Gulshan-1, Dhaka-1212",
+      corporateAddress: "Mun Tower, 3rd Floor, Banasree, Dhaka-1219",
       phone: "+880 1XXX-XXXXXX",
       email: "info@rmks.org.bd",
       website: "www.rmks.org.bd",

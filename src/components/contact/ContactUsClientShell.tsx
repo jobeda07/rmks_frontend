@@ -259,6 +259,25 @@ export function ContactUsClientShell({
                       </div>
                     </li>
 
+                    {settings.contact.corporateAddress && (
+                      <li className="flex items-start gap-3.5">
+                        <span className="w-10 h-10 rounded-full bg-primary-brand flex items-center justify-center shrink-0">
+                          <MapPin
+                            className="w-4 h-4 text-white"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <div className="flex flex-col gap-0.5 min-w-0">
+                          <span className="text-xs font-medium text-light-gold/80">
+                            {content.directContact.corporateAddressLabel}
+                          </span>
+                          <span className="text-sm font-medium text-white leading-snug">
+                            {settings.contact.corporateAddress}
+                          </span>
+                        </div>
+                      </li>
+                    )}
+
                     <li className="flex items-start gap-3.5">
                       <span className="w-10 h-10 rounded-full bg-primary-brand flex items-center justify-center shrink-0">
                         <Phone

@@ -180,7 +180,10 @@ export function Footer({ settings }: FooterProps) {
                       name="location_on"
                       className="w-4 h-4 text-accent-gold shrink-0 mt-0.5"
                     />
-                    <span>{settings.contact.address}</span>
+                    <span>
+                      {settings.contact.corporateAddress ||
+                        settings.contact.address}
+                    </span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Icon name="call" className="w-4 h-4 text-accent-gold shrink-0" />

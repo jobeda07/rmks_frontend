@@ -16,6 +16,7 @@ export interface ContactUsContent {
     eyebrow: string;
     title: string;
     addressLabel: string;
+    corporateAddressLabel: string;
     phoneLabel: string;
     emailLabel: string;
     hoursLabel: string;
@@ -65,7 +66,8 @@ export const contactUsContentEn: ContactUsContent = {
   directContact: {
     eyebrow: "Head Office",
     title: "Direct Contact Details",
-    addressLabel: "Office Address",
+    addressLabel: "Head Office Address",
+    corporateAddressLabel: "Corporate Office Address",
     phoneLabel: "Phone / Helpline",
     emailLabel: "Official Email",
     hoursLabel: "Office Hours",
@@ -149,7 +151,8 @@ export const contactUsContentBn: ContactUsContent = {
   directContact: {
     eyebrow: "প্রধান কার্যালয়",
     title: "সরাসরি যোগাযোগের তথ্য",
-    addressLabel: "কার্যালয়ের ঠিকানা",
+    addressLabel: "প্রধান কার্যালয়ের ঠিকানা",
+    corporateAddressLabel: "কর্পোরেট অফিসের ঠিকানা",
     phoneLabel: "ফোন / হেল্পলাইন",
     emailLabel: "অফিসিয়াল ইমেইল",
     hoursLabel: "অফিস সময়",

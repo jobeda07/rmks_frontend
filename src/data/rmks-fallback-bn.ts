@@ -10,7 +10,8 @@ export const rmksFallbackDataBn: HomePageData = {
     copyrightText: "© ২০২৬ RMKS — রূপালী মানব কল্যাণ সোসাইটি। সর্বস্বত্ব সংরক্ষিত।",
     portalTagline: "অল ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ",
     contact: {
-      address: "প্রধান কার্যালয়, ঢাকা, বাংলাদেশ",
+      address: "বাড়ি নং-১৫, ফ্ল্যাট নং-৫০১, রোড-১২৮, গুলশান-১, ঢাকা-১২১২",
+      corporateAddress: "মুন টাওয়ার, ৩য় তলা, বনশ্রী, ঢাকা-১২১৯",
       phone: "+৮৮০ ১XXX-XXXXXX",
       email: "info@rmks.org.bd",
       website: "www.rmks.org.bd",

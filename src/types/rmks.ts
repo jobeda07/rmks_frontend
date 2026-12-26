@@ -159,6 +159,7 @@ export interface NewsArticle {
 
 export interface ContactInfo {
   address: string;
+  corporateAddress?: string;
   phone: string;
   email: string;
   website: string;
