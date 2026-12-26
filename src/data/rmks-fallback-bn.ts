@@ -48,9 +48,9 @@ export const rmksFallbackDataBn: HomePageData = {
             href: "/board-members",
           },
           {
-            label: "বিভাগসমূহ",
-            description: "মূল ডিরেক্টরেট ও পরিচালন ইউনিটসমূহ",
-            href: "/departments",
+            label: "শাখাসমূহ",
+            description: "দেশব্যাপী আঞ্চলিক কার্যালয়, সেবা কেন্দ্র ও শাখা টিমসমূহ",
+            href: "/branches",
           },
           {
             label: "ক্যারিয়ার",
