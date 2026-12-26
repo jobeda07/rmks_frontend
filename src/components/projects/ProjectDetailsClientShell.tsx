@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/context/LanguageContext";
@@ -65,7 +65,7 @@ function ProjectDetailsView({
               {project.status === "closed" ? (
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#EDEDFA] text-[#444651] border border-[#C4C6D3] font-label text-xs font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#444651]" aria-hidden="true" />
-                  <span>{isBn ? "সমাপ্ত" : "Closed"}</span>
+                  <span>{isBn ? "সমাপ্ত" : "Completed"}</span>
                 </span>
               ) : project.status === "upcoming" ? (
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#FFEFD4] text-[#261A00] font-label text-xs font-bold">
@@ -142,93 +142,38 @@ function ProjectDetailsView({
             </div>
           </section>
 
-          {/* Minimal Overview + Summary Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <section className="lg:col-span-7 bg-white border border-[#D8DCE8] rounded-xl p-6 sm:p-7 flex flex-col gap-5">
-              <h2 className="font-display text-xl font-bold text-[#00174A]">
-                {isBn ? "প্রকল্প সম্পর্কে" : "About This Project"}
-              </h2>
+          {/* Full-width About This Project */}
+          <section className="w-full bg-white border border-[#D8DCE8] rounded-xl p-6 sm:p-8 flex flex-col gap-5">
+            <h2 className="font-display text-xl font-bold text-[#00174A]">
+              {isBn ? "প্রকল্প সম্পর্কে" : "About This Project"}
+            </h2>
 
-              <div className="flex flex-col gap-3.5 font-body text-sm sm:text-base text-[#444651] leading-relaxed">
-                {overview.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
+            <div className="flex flex-col gap-3.5 font-body text-sm sm:text-base text-[#444651] leading-relaxed">
+              {overview.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-[#ECEFF6] flex flex-col gap-3">
+              <h3 className="font-title text-base font-bold text-[#00174A]">
+                {isBn ? "মূল সুবিধাসমূহ" : "Key Highlights"}
+              </h3>
+              <ul className="flex flex-col gap-2.5">
+                {highlights.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm text-[#444651] leading-snug"
+                  >
+                    <CheckCircle2
+                      className="w-4 h-4 text-[#004FCF] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
-
-              <div className="pt-2 border-t border-[#ECEFF6] flex flex-col gap-3">
-                <h3 className="font-title text-base font-bold text-[#00174A]">
-                  {isBn ? "মূল সুবিধাসমূহ" : "Key Highlights"}
-                </h3>
-                <ul className="flex flex-col gap-2.5">
-                  {highlights.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-sm text-[#444651] leading-snug"
-                    >
-                      <CheckCircle2
-                        className="w-4 h-4 text-[#004FCF] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
-            <aside className="lg:col-span-5 bg-white border border-[#D8DCE8] rounded-xl p-6 flex flex-col gap-5">
-              <h2 className="font-display text-lg font-bold text-[#00174A]">
-                {isBn ? "সংক্ষিপ্ত তথ্য" : "Quick Information"}
-              </h2>
-
-              <dl className="flex flex-col gap-3.5 text-sm">
-                <div className="flex flex-col gap-0.5 pb-3 border-b border-[#ECEFF6]">
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#676B7A]">
-                    {isBn ? "অবস্থান / আওতা" : "Coverage"}
-                  </dt>
-                  <dd className="font-medium text-[#00174A]">
-                    {isBn ? project.coverageBn : project.coverageEn}
-                  </dd>
-                </div>
-
-                <div className="flex flex-col gap-0.5 pb-3 border-b border-[#ECEFF6]">
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#676B7A]">
-                    {isBn ? "কারা উপকৃত হন" : "Who It Serves"}
-                  </dt>
-                  <dd className="font-medium text-[#00174A]">
-                    {isBn ? project.beneficiariesBn : project.beneficiariesEn}
-                  </dd>
-                </div>
-
-                <div className="flex flex-col gap-0.5">
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-[#676B7A]">
-                    {isBn ? "দায়িত্বপ্রাপ্ত ডেস্ক" : "Support Desk"}
-                  </dt>
-                  <dd className="font-medium text-[#00174A]">
-                    {isBn ? project.deskBn : project.deskEn}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="flex flex-col gap-2.5 pt-2">
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#00174A] text-white hover:bg-[#002A77] transition-colors font-label text-sm font-bold"
-                >
-                  <span>{isBn ? "যোগাযোগ ও আবেদন করুন" : "Inquire About This Project"}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-
-                <Link
-                  href="/our-project-and-service"
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#C4C6D3] text-[#00174A] hover:bg-[#F3F5FA] transition-colors font-label text-xs font-bold"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isBn ? "অন্যান্য প্রকল্প দেখুন" : "View Other Projects"}</span>
-                </Link>
-              </div>
-            </aside>
-          </div>
+              </ul>
+            </div>
+          </section>
         </div>
       </main>
 
