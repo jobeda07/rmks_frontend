@@ -582,6 +582,79 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetailContent> = {
     deskEn: "Hospitality & Park Project Desk",
     deskBn: "হসপিটালিটি ও পার্ক প্রকল্প ডেস্ক",
   },
+
+  "covid-19-emergency-response": {
+    slug: "covid-19-emergency-response",
+    status: "closed",
+    categoryEn: "COVID-19 Relief & Certificate",
+    categoryBn: "কোভিড-১৯ সেবা ও সনদ",
+    titleEn: "COVID-19 Emergency Relief & Healthcare Support",
+    titleBn: "কোভিড-১৯ জরুরি স্বাস্থ্যসেবা ও ত্রাণ কার্যক্রম",
+    subtitleEn:
+      "Completed humanitarian response providing emergency food packs, protective hygiene kits, and community health awareness during the pandemic—formally recognized with an appreciation certificate.",
+    subtitleBn:
+      "কোভিড-১৯ মহামারীর কঠিন সময়ে জরুরি খাদ্য সহায়তা, স্বাস্থ্য সুরক্ষা সামগ্রী বিতরণ এবং সচেতনতামূলক সেবার জন্য আনুষ্ঠানিক স্বীকৃতি ও সনদপ্রাপ্ত সমাপ্ত মানবিক প্রকল্প।",
+    heroImage: {
+      src: "/images/projects/covid_banner.png",
+      altEn: "RMKS community healthcare and COVID-19 emergency relief camp",
+      altBn: "RMKS কমিউনিটি স্বাস্থ্যসেবা ও কোভিড-১৯ জরুরি ত্রাণ কার্যক্রম",
+      captionEn:
+        "RMKS volunteers and medical support staff delivering essential health & relief services during the COVID-19 response.",
+      captionBn:
+        "কোভিড-১৯ মহামারীর সময় RMKS স্বেচ্ছাসেবক ও স্বাস্থ্যকর্মীদের জরুরি ত্রাণ ও স্বাস্থ্যসেবা কার্যক্রম।",
+    },
+    overviewEn: [
+      "During the COVID-19 pandemic, Rupali Manab Kalyan Society (RMKS) mobilized branch teams and community volunteers to stand beside vulnerable, low-income families affected by lockdowns and health risks.",
+      "The organization distributed emergency food packages, face masks, hand sanitizers, and essential hygiene supplies while conducting public health awareness and primary medical support camps across service areas.",
+      "In recognition of this dedicated frontline humanitarian service and community support, RMKS was formally awarded an official Certificate of Appreciation. The emergency campaign has been successfully completed.",
+    ],
+    overviewBn: [
+      "কোভিড-১৯ মহামারীর সংকটময় সময়ে রূপালী মানব কল্যাণ সোসাইটি (RMKS) লকডাউন ও স্বাস্থ্যঝুঁকিতে পড়া অসহায় ও নিম্নআয়ের পরিবারের পাশে দাঁড়াতে শাখা পর্যায়ে জরুরি মানবিক কার্যক্রম পরিচালনা করে।",
+      "সংস্থার উদ্যোগে ক্ষতিগ্রস্ত পরিবারগুলোর মাঝে জরুরি খাদ্যসামগ্রী, মাস্ক, হ্যান্ড স্যানিটাইজার ও প্রয়োজনীয় সুরক্ষা কিট বিতরণের পাশাপাশি স্বাস্থ্য সচেতনতা এবং প্রাথমিক চিকিৎসাসেবা প্রদান করা হয়।",
+      "মহামারীকালে এই নিবেদিত মানবিক সেবা ও কমিউনিটি সহায়তার স্বীকৃতিস্বরূপ RMKS আনুষ্ঠানিক প্রশংসাপত্র ও সনদ অর্জন করে। প্রকল্পটি সফলভাবে সম্পন্ন হয়েছে।",
+    ],
+    highlightsEn: [
+      "Emergency food & essential ration distribution for lockdown-affected families",
+      "Free distribution of masks, hand sanitizers, and hygiene protection kits",
+      "Community health awareness campaigns & primary medical outreach",
+      "Awarded official Certificate of Appreciation for COVID-19 humanitarian service",
+    ],
+    highlightsBn: [
+      "লকডাউনে ক্ষতিগ্রস্ত অসহায় পরিবারের মাঝে জরুরি খাদ্য ও ত্রাণ সামগ্রী বিতরণ",
+      "বিনামূল্যে মাস্ক, হ্যান্ড স্যানিটাইজার ও স্বাস্থ্য সুরক্ষা কিট সরবরাহ",
+      "কমিউনিটি পর্যায়ে স্বাস্থ্য সচেতনতা প্রচারণা ও প্রাথমিক চিকিৎসাসেবা",
+      "কোভিড-১৯ মানবিক সেবার স্বীকৃতিস্বরূপ আনুষ্ঠানিক প্রশংসাপত্র ও সনদ অর্জন",
+    ],
+    workPhotos: [
+      {
+        src: "/images/projects/covid_img1.png",
+        altEn: "COVID-19 community medical outreach and relief distribution",
+        altBn: "কোভিড-১৯ কমিউনিটি স্বাস্থ্যসেবা ও ত্রাণ বিতরণ",
+        captionEn: "Emergency food & hygiene relief distribution",
+        captionBn: "জরুরি খাদ্য ও স্বাস্থ্য সুরক্ষা সামগ্রী বিতরণ",
+      },
+      {
+        src: "/images/projects/covid_img2.png",
+        altEn: "RMKS frontline volunteers supporting communities during COVID-19",
+        altBn: "কোভিড-১৯ চলাকালীন RMKS স্বেচ্ছাসেবকদের মানবিক সেবা কার্যক্রম",
+        captionEn: "Frontline community support & awareness drive",
+        captionBn: "মাঠ পর্যায়ে মানবিক সহায়তা ও সচেতনতা কার্যক্রম",
+      },
+      {
+        src: "/images/projects/covid_certificate.jpeg",
+        altEn: "Official certificate of appreciation for COVID-19 humanitarian service",
+        altBn: "কোভিড-১৯ মানবিক সেবার স্বীকৃতিস্বরূপ প্রাপ্ত সনদপত্র",
+        captionEn: "Official Recognition & Appreciation Certificate",
+        captionBn: "মানবিক সেবার স্বীকৃতিস্বরূপ প্রাপ্ত আনুষ্ঠানিক সনদ",
+      },
+    ],
+    coverageEn: "RMKS Service Areas (2020–2022 • Completed)",
+    coverageBn: "RMKS কর্মএলাকা (২০২০–২০২২ • সমাপ্ত)",
+    beneficiariesEn: "Low-income families, daily-wage earners & local communities",
+    beneficiariesBn: "নিম্নআয়ের পরিবার, দিনমজুর ও স্থানীয় অসহায় জনগোষ্ঠী",
+    deskEn: "Social Welfare & Archive Desk (Completed)",
+    deskBn: "সমাজকল্যাণ ও আর্কাইভ ডেস্ক (সমাপ্ত প্রকল্প)",
+  },
 };
 
 export const PROJECT_DETAIL_SLUGS = Object.keys(PROJECT_DETAILS_MAP);
