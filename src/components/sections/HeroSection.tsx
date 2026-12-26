@@ -184,12 +184,12 @@ export function HeroSection({}: HeroSectionProps) {
         );
       })}
 
-      {/* 100% Shadow Intensity Deep Navy Scrim */}
+      {/* Left-to-Right Deep Navy Scrim (completely clear on the right) */}
       <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to right, rgba(0, 42, 119, 1.00), rgba(0, 42, 119, 0.55), rgba(0, 42, 119, 0.10))",
+            "linear-gradient(to right, rgba(0, 42, 119, 1) 0%, rgba(0, 42, 119, 0.6) 40%, rgba(0, 42, 119, 0) 68%)",
         }}
         aria-hidden="true"
       />
