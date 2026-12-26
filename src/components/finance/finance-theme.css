@@ -1,7 +1,8 @@
 /* Scoped theme tokens & utilities for /finance matching rmks_banking_loan_support_services.html
-   while preserving the RMKS website's own font families (Roboto / Noto Sans Bengali / Source Code Pro). */
+   while preserving the RMKS website's own font families (Roboto / Noto Serif Bengali). */
 
 .finance-shell {
+  font-family: var(--font-body);
   --fin-navy: #08213e;
   --fin-on-navy: #ffffff;
   --fin-navy-muted: #b8cbe0;
@@ -87,7 +88,7 @@
 .finance-shell .gap-gutter-lg { gap: 24px; }
 .finance-shell .gap-gutter-xl { gap: 32px; }
 
-/* Website Typography Scale (preserving website's Roboto / Noto Sans Bengali fonts) */
+/* Website Typography Scale (preserving website's Roboto / Noto Serif Bengali fonts) */
 .finance-shell .font-title { font-family: var(--font-headline); }
 .finance-shell .text-display-lg-mobile { font-size: 32px; line-height: 38px; letter-spacing: -0.25px; font-weight: 700; }
 @media (min-width: 1024px) {

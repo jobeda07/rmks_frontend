@@ -31,7 +31,8 @@
   --font-label: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
   --font-bengali: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
   --font-numeric: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
-  --font-mono: var(--font-source-code-pro), monospace;
+  --font-title: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
+  --font-mono: var(--font-roboto), var(--font-noto-serif-bengali), sans-serif;
 
   /* Spacing & Layout */
   --spacing-section-sm: 3rem;
