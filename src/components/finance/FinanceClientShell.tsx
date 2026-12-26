@@ -541,6 +541,105 @@ const DOC_CHECKLIST_CATEGORIES: DocCategory[] = [
   },
 ];
 
+interface HeroCardItem {
+  src: string;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  objectPos: string;
+}
+
+function MobileHeroCarousel({
+  cards,
+  isBn,
+}: {
+  cards: HeroCardItem[];
+  isBn: boolean;
+}) {
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % cards.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [cards.length]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || track.offsetParent === null) return;
+    const card = track.children[activeSlide] as HTMLElement | undefined;
+    if (!card) return;
+    track.scrollTo({
+      left: Math.max(0, card.offsetLeft - 16),
+      behavior: "smooth",
+    });
+  }, [activeSlide]);
+
+  return (
+    <div className="bg-light-surface-container-lowest pt-4 pb-5 border-b-2 border-gold flex flex-col gap-3.5">
+      <div
+        ref={trackRef}
+        className="relative flex gap-3.5 overflow-x-auto snap-x snap-mandatory px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {cards.map((card) => (
+          <figure
+            key={card.eyebrow}
+            className="shrink-0 w-[82%] sm:w-[58%] snap-start rounded-xl overflow-hidden border border-light-outline-variant bg-white shadow-md flex flex-col"
+          >
+            <div className="h-44 overflow-hidden relative bg-navy-deep">
+              <img
+                src={card.src}
+                alt={card.alt}
+                className={`w-full h-full object-cover ${card.objectPos}`}
+              />
+            </div>
+            <figcaption className="p-3.5 border-t-2 border-gold bg-white flex flex-col gap-0.5">
+              <span
+                data-design-text-token="label-sm"
+                className="font-mono text-[11px] font-bold tracking-wider text-light-primary uppercase block"
+              >
+                {card.eyebrow}
+              </span>
+              <span
+                data-design-text-token="title-md"
+                className="font-title text-base font-bold text-navy leading-snug"
+              >
+                {card.title}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {/* Pagination Dots */}
+      <div
+        className="flex items-center justify-center gap-1.5"
+        role="tablist"
+        aria-label={isBn ? "হিরো স্লাইড ইন্ডিকেটর" : "Hero slide indicators"}
+      >
+        {cards.map((card, idx) => {
+          const isActive = idx === activeSlide;
+          return (
+            <button
+              key={card.eyebrow}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`${isBn ? "স্লাইড" : "Slide"} ${idx + 1}`}
+              onClick={() => setActiveSlide(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                isActive ? "w-6 bg-navy" : "w-1.5 bg-[#C4C6D3]"
+              }`}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function FinanceClientShell({
   enSettings,
   enNavigation,
@@ -553,6 +652,51 @@ export function FinanceClientShell({
   const navigation = isBn ? bnNavigation : enNavigation;
 
   const [activeDocTab, setActiveDocTab] = useState<string>("personal");
+
+  const heroPillars = [
+    isBn ? "সঠিক লোন নির্বাচন ও সমন্বয়" : "Right Loan Matching",
+    isBn ? "নথিপত্র ও ফাইল প্রস্তুতি" : "Document Preparation",
+    isBn ? "স্বচ্ছ ব্যাংক সমন্বয়" : "Transparent Bank Coordination",
+  ];
+
+  const heroCards: HeroCardItem[] = [
+    {
+      src: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/big-loan-corporate.jpg`,
+      alt: isBn
+        ? "বৃহৎ কর্পোরেট ও শিল্প অর্থায়ন নিয়ে ব্যাংকিং পরামর্শদাতা ও নির্বাহীদের পর্যালোচনা"
+        : "Corporate executives and banking advisors reviewing large industrial and syndicate loan files",
+      eyebrow: isBn ? "০১ · কর্পোরেট ও সিন্ডিকেট" : "01 · Corporate & Syndicate",
+      title: isBn ? "কর্পোরেট ও শিল্প অর্থায়ন" : "Corporate & Industrial Loans",
+      objectPos: "object-top",
+    },
+    {
+      src: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/projects/bank_loan_project.png`,
+      alt: isBn
+        ? "বাণিজ্যিক ও এসএমই ঋণের আবেদনপত্র নিয়ে ব্যাংকিং পরামর্শদাতার সাথে আলোচনা"
+        : "Banking advisor consulting with business applicants on commercial and SME loan files",
+      eyebrow: isBn ? "০২ · সকল ব্যাংক সমন্বয়" : "02 · All Bank Advisory",
+      title: isBn ? "বাণিজ্যিক ও এসএমই অর্থায়ন" : "Commercial & SME Financing",
+      objectPos: "object-top",
+    },
+    {
+      src: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/eco-housing-park.jpg`,
+      alt: isBn
+        ? "আধুনিক আবাসন ও বাণিজ্যিক রিয়েল এস্টেট প্রকল্প অর্থায়ন"
+        : "Modern residential and commercial real estate development financing",
+      eyebrow: isBn ? "০৩ · প্রপার্টি ও প্রজেক্ট" : "03 · Property & Project",
+      title: isBn ? "হোম ও রিয়েল এস্টেট লোন" : "Home & Real Estate Loans",
+      objectPos: "object-center",
+    },
+    {
+      src: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-1.png`,
+      alt: isBn
+        ? "আরএমকেএস-এর মাধ্যমে ক্ষুদ্রঋণ ও সঞ্চয় সহায়তা"
+        : "Microfinance loan and savings support through RMKS",
+      eyebrow: isBn ? "০৪ · মাইক্রোফাইন্যান্স" : "04 · Microfinance",
+      title: isBn ? "মাইক্রোফাইন্যান্স লোন" : "Microfinance Loans",
+      objectPos: "object-top",
+    },
+  ];
   const [isInquiryOpen, setIsInquiryOpen] = useState<boolean>(false);
   const [isInquirySubmitted, setIsInquirySubmitted] = useState<boolean>(false);
 
@@ -825,226 +969,194 @@ export function FinanceClientShell({
 
       <div className="finance-shell flex-1 flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
         <main className="flex-1">
-          {/* Hero Section: Staggered 4-Photo Bento Mosaic */}
-          <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
-            <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-section-lg">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
-                {/* Left 5 Columns: Crisp Editorial Column + Trust Strip */}
-                <div className="lg:col-span-5 flex flex-col items-start gap-5 sm:gap-gutter-lg">
-                  <div className="flex flex-col gap-gutter-sm">
+          {/* Hero Section: Mobile Auto-Carousel + Navy Card | Tablet & Desktop Navy Banner + 4-Card Showcase */}
+          <section className="relative bg-light-surface-container-lowest border-b border-light-outline-variant">
+            {/* Mobile View (< md): Top Auto-Sliding Carousel (3s) + Bottom Dark Navy Content */}
+            <div className="md:hidden flex flex-col">
+              <MobileHeroCarousel cards={heroCards} isBn={isBn} />
+
+              {/* Mobile Bottom Dark Navy Content */}
+              <div className="bg-navy px-4 py-7 flex flex-col gap-5">
+                <div className="flex flex-col gap-2.5">
+                  <h1
+                    data-design-text-token="display-lg"
+                    className="font-headline text-display-lg-mobile text-on-navy text-balance"
+                  >
+                    {isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                  </h1>
+                  <p
+                    data-design-text-token="body-lg"
+                    className="font-body text-sm leading-relaxed text-navy-muted text-pretty"
+                  >
+                    {isBn
+                      ? "কর্পোরেট, শিল্প, এসএমই, রিয়েল এস্টেট এবং ব্যক্তিগত ঋণের জন্য প্রজেক্ট প্রোফাইল তৈরি থেকে শুরু করে দেশের সকল ব্যাংকের সাথে সমন্বয়ের মাধ্যমে পূর্ণাঙ্গ ঋণ সহায়তা।"
+                      : "Strategic advisory and end-to-end bank coordination for corporate, industrial, SME, real estate, and personal loans — from project profiling to final sanction across all banks in Bangladesh."}
+                  </p>
+                </div>
+
+                <ul
+                  className="flex flex-col gap-2.5"
+                  aria-label={isBn ? "মূল সেবার স্তম্ভসমূহ" : "Core service pillars"}
+                >
+                  {heroPillars.map((pillar) => (
+                    <li key={pillar} className="flex items-center gap-2.5 text-on-navy">
+                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#D5A52E" />
+                        <path
+                          d="M8 12.5L10.8 15.2L16.5 9.5"
+                          stroke="#00174A"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span data-design-text-token="label-lg" className="font-label text-sm">
+                        {pillar}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-col gap-2.5 pt-1">
+                  <a
+                    href="#contact-desk"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent-gold text-navy font-semibold hover:bg-accent-gold/90 transition-colors"
+                  >
+                    <span data-design-text-token="label-lg" className="font-label text-sm font-bold">
+                      {isBn ? "ব্যাংকিং ডেস্কে যোগাযোগ করুন" : "Contact Banking Desk"}
+                    </span>
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href="tel:01704188000"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/5 text-on-navy border border-white/25 hover:bg-white/10 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
+                    <span data-design-text-token="label-lg" className="font-label text-sm font-semibold tabular-nums">
+                      {isBn ? "০১৭০৪১৮৮০০০" : "01704188000"}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Tablet & Desktop View (md+): Navy Executive Banner + Overlapping 4-Card Showcase */}
+            <div className="hidden md:block relative">
+              {/* Dark Navy Top Backdrop with Gold Divider Line */}
+              <div
+                className="absolute inset-x-0 top-0 h-[62%] lg:h-[74%] bg-navy border-b-2 border-gold pointer-events-none"
+                aria-hidden="true"
+              />
+
+              <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14 pb-10 lg:pb-14 flex flex-col gap-8 lg:gap-10">
+                {/* Top Row: Editorial Heading (Left) + Value Pillars & CTAs (Right) */}
+                <div className="grid grid-cols-12 gap-6 lg:gap-8 items-end">
+                  {/* Left 7 Columns */}
+                  <div className="col-span-7 flex flex-col gap-4">
                     <h1
                       data-design-text-token="display-lg"
-                      className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance"
+                      className="font-headline text-display-lg-mobile lg:text-display-lg text-on-navy text-balance"
                     >
                       {isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
                     </h1>
                     <p
                       data-design-text-token="body-lg"
-                      className="font-body text-body-lg text-light-on-surface-variant text-pretty"
+                      className="font-body text-body-lg text-navy-muted text-pretty max-w-xl"
                     >
                       {isBn
-                        ? "ব্যক্তিগত আবেদনকারী, চাকরিজীবী, উদ্যোক্তা, কৃষক এবং প্রবাসীদের জন্য ব্যাংক ঋণ ও আর্থিক সেবার স্পষ্ট নির্দেশনা — যোগ্যতা যাচাই থেকে শুরু করে কাগজপত্র প্রস্তুতি পর্যন্ত।"
-                        : "Clear guidance on bank loans and financial services for individuals, salaried employees, entrepreneurs, farmers, and expatriates — from eligibility checks to document preparation."}
+                        ? "কর্পোরেট, শিল্প, এসএমই, রিয়েল এস্টেট এবং ব্যক্তিগত ঋণের জন্য প্রজেক্ট প্রোফাইল তৈরি থেকে শুরু করে দেশের সকল ব্যাংকের সাথে সমন্বয়ের মাধ্যমে পূর্ণাঙ্গ ঋণ সহায়তা।"
+                        : "Strategic advisory and end-to-end bank coordination for corporate, industrial, SME, real estate, and personal loans — from project profiling to final sanction across all banks in Bangladesh."}
                     </p>
                   </div>
 
-                  {/* Compact Vertical Value Stack */}
-                  <ul
-                    className="flex flex-col gap-2.5 w-full"
-                    aria-label={isBn ? "মূল সেবার স্তম্ভসমূহ" : "Core service pillars"}
-                  >
-                    <li className="flex items-center gap-3 text-light-on-surface">
-                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" fill="#146C43" />
-                        <path
-                          d="M8 12.5L10.8 15.2L16.5 9.5"
-                          stroke="#FFFFFF"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                        {isBn ? "সঠিক লোন নির্বাচন ও সমন্বয়" : "Right Loan Matching"}
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-3 text-light-on-surface">
-                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" fill="#146C43" />
-                        <path
-                          d="M8 12.5L10.8 15.2L16.5 9.5"
-                          stroke="#FFFFFF"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                        {isBn ? "নথিপত্র ও ফাইল প্রস্তুতি" : "Document Preparation"}
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-3 text-light-on-surface">
-                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" fill="#146C43" />
-                        <path
-                          d="M8 12.5L10.8 15.2L16.5 9.5"
-                          stroke="#FFFFFF"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                        {isBn ? "স্বচ্ছ ব্যাংক সমন্বয়" : "Transparent Bank Coordination"}
-                      </span>
-                    </li>
-                  </ul>
-
-                  {/* Primary & Secondary Actions */}
-                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-gutter-sm pt-1 w-full sm:w-auto">
-                    <a
-                      href="#contact-desk"
-                      data-component-id="button-primary"
-                      data-component-type="button"
-                      data-component-variant="primary"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+                  {/* Right 5 Columns */}
+                  <div className="col-span-5 flex flex-col items-end gap-5">
+                    {/* Compact Vertical Value Stack */}
+                    <ul
+                      className="flex flex-col gap-2.5"
+                      aria-label={isBn ? "মূল সেবার স্তম্ভসমূহ" : "Core service pillars"}
                     >
-                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                        {isBn ? "ব্যাংকিং ডেস্কে যোগাযোগ করুন" : "Contact Banking Desk"}
-                      </span>
-                      <ArrowRight className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-                    </a>
+                      {heroPillars.map((pillar) => (
+                        <li key={pillar} className="flex items-center gap-3 text-on-navy">
+                          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" fill="#D5A52E" />
+                            <path
+                              d="M8 12.5L10.8 15.2L16.5 9.5"
+                              stroke="#00174A"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                            {pillar}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    <a
-                      href="tel:01704188000"
-                      data-component-id="button-with-icon"
-                      data-component-type="button"
-                      data-component-variant="with-icon"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
-                    >
-                      <Phone className="w-[18px] h-[18px] text-light-primary shrink-0" aria-hidden="true" />
-                      <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">
-                        {isBn ? "০১৭০৪১৮৮০০০" : "01704188000"}
-                      </span>
-                    </a>
-                  </div>
+                    {/* Primary & Secondary Actions */}
+                    <div className="flex flex-wrap items-center justify-end gap-3">
+                      <a
+                        href="#contact-desk"
+                        data-component-id="button-primary"
+                        data-component-type="button"
+                        data-component-variant="primary"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent-gold text-navy font-semibold hover:bg-accent-gold/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-state-change ease-state-change"
+                      >
+                        <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                          {isBn ? "ব্যাংকিং ডেস্কে যোগাযোগ করুন" : "Contact Banking Desk"}
+                        </span>
+                        <ArrowRight className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+                      </a>
 
-                  {/* Grounded Institutional Trust Strip */}
-                  <div className="w-full pt-4 border-t border-light-outline-variant grid grid-cols-3 gap-2 sm:gap-3">
-                    <div className="flex flex-col gap-0.5">
-                      <span data-design-text-token="headline-sm" className="font-headline text-base sm:text-headline-sm text-navy tabular-nums">
-                        {isBn ? "৭+" : "7+"}
-                      </span>
-                      <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-                        {isBn ? "লোনের ধরন" : "Loan Categories"}
-                      </span>
-                    </div>
-                    <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-2 sm:pl-3">
-                      <span data-design-text-token="headline-sm" className="font-headline text-base sm:text-headline-sm text-navy">
-                        {isBn ? "সকল ব্যাংক" : "All Banks"}
-                      </span>
-                      <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-                        {isBn ? "পরামর্শ ডেস্ক" : "Guidance Desk"}
-                      </span>
-                    </div>
-                    <div className="flex flex-col gap-0.5 border-l border-light-outline-variant pl-2 sm:pl-3">
-                      <span data-design-text-token="headline-sm" className="font-headline text-base sm:text-headline-sm text-navy">
-                        {isBn ? "শূন্য ফি" : "Zero Fees"}
-                      </span>
-                      <span data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-                        {isBn ? "অনুমোদনের জন্য" : "For Approval"}
-                      </span>
+                      <a
+                        href="tel:01704188000"
+                        data-component-id="button-with-icon"
+                        data-component-type="button"
+                        data-component-variant="with-icon"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/5 text-on-navy border border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change ease-state-change"
+                      >
+                        <Phone className="w-[18px] h-[18px] text-gold shrink-0" aria-hidden="true" />
+                        <span data-design-text-token="label-lg" className="font-label text-label-lg tabular-nums">
+                          {isBn ? "০১৭০৪১৮৮০০০" : "01704188000"}
+                        </span>
+                      </a>
                     </div>
                   </div>
                 </div>
 
-                {/* Right 7 Columns: Staggered 4-Photo Bento Mosaic */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                  {/* Sub-column 1 (Tall Top + Medium Bottom) */}
-                  <div className="flex flex-col gap-4">
-                    <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-56 sm:h-64 relative">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-1.png`}
-                        alt={
-                          isBn
-                            ? "আরএমকেএস-এর মাধ্যমে নারী ক্ষুদ্রঋণ ও সঞ্চয় পাসবুক সহায়তা"
-                            : "Women microfinance and savings passbook support through RMKS"
-                        }
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">
-                          {isBn ? "০১ · মাইক্রোফাইন্যান্স" : "01 · Microfinance"}
+                {/* Bottom Row: 4-Card Showcase Overlapping the Navy-to-Light Seam */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                  {heroCards.map((card) => (
+                    <figure
+                      key={card.eyebrow}
+                      className="rounded-xl overflow-hidden border border-light-outline-variant bg-white shadow-md flex flex-col"
+                    >
+                      <div className="h-48 overflow-hidden relative bg-navy-deep">
+                        <img
+                          src={card.src}
+                          alt={card.alt}
+                          className={`w-full h-full object-cover ${card.objectPos}`}
+                        />
+                      </div>
+                      <figcaption className="p-4 border-t-2 border-gold bg-white flex flex-col gap-1 flex-1">
+                        <span
+                          data-design-text-token="label-sm"
+                          className="font-mono text-[11px] font-bold tracking-wider text-light-primary uppercase block"
+                        >
+                          {card.eyebrow}
                         </span>
-                        <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">
-                          {isBn ? "নারী সঞ্চয় সহায়তা" : "Women Savings Support"}
-                        </span>
-                      </figcaption>
-                    </figure>
-
-                    <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/microfinance-sme-forum.jpg`}
-                        alt={
-                          isBn
-                            ? "এসএমই ব্যাংকিং সহায়তাপ্রাপ্ত ক্ষুদ্র বস্ত্র ও খুচরা উদ্যোক্তা"
-                            : "Small textile and retail entrepreneur supported by SME banking guidance"
-                        }
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">
-                          {isBn ? "০৩ · এসএমই ও রিটেইল" : "03 · SME & Retail"}
-                        </span>
-                        <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">
-                          {isBn ? "উদ্যোক্তা অর্থায়ন" : "Enterprise Financing"}
+                        <span
+                          data-design-text-token="title-md"
+                          className="font-title text-base font-bold text-navy leading-snug"
+                        >
+                          {card.title}
                         </span>
                       </figcaption>
                     </figure>
-                  </div>
-
-                  {/* Sub-column 2 (Staggered Downward: Medium Top + Tall Bottom) */}
-                  <div className="flex flex-col gap-4 lg:mt-8">
-                    <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-48 relative">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/finance/hero-slide-2.png`}
-                        alt={
-                          isBn
-                            ? "স্বচ্ছ দলীয় ঋণ বিতরণ সমন্বয় করছেন আরএমকেএস মাঠ কর্মকর্তা"
-                            : "RMKS field banking officer coordinating transparent group loan disbursement"
-                        }
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">
-                          {isBn ? "০২ · ফিল্ড ডেস্ক" : "02 · Field Desk"}
-                        </span>
-                        <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">
-                          {isBn ? "দলীয় ঋণ নির্দেশনা" : "Group Loan Guidance"}
-                        </span>
-                      </figcaption>
-                    </figure>
-
-                    <figure className="rounded-xl overflow-hidden border border-light-outline-variant shadow-md h-56 sm:h-64 relative">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/bank-loan-advisory.jpg`}
-                        alt={
-                          isBn
-                            ? "উদ্যোক্তা আবেদনকারীদের সাথে পরামর্শ করছেন অনুমোদিত ব্যাংক কর্মকর্তা"
-                            : "Authorized bank officer consulting with enterprise applicants"
-                        }
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <figcaption className="absolute bottom-2 left-2 right-2 bg-navy/90 text-on-navy px-3 py-2 rounded-lg">
-                        <span data-design-text-token="label-sm" className="font-mono text-label-sm text-gold uppercase block">
-                          {isBn ? "০৪ · ব্যাংক ডেস্ক" : "04 · Bank Desk"}
-                        </span>
-                        <span data-design-text-token="title-md" className="font-title text-title-md text-on-navy">
-                          {isBn ? "অনুমোদিত পরামর্শ সেবা" : "Authorized Consultation"}
-                        </span>
-                      </figcaption>
-                    </figure>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1074,7 +1186,7 @@ export function FinanceClientShell({
               </div>
 
               {/* Stepped Tonal Progression Stack */}
-              <div className="flex flex-col items-start w-full">
+              <div className="flex flex-col items-start w-full relative z-0">
                 {steps.map((step) => (
                   <article key={step.badge} className={step.wrapperClass}>
                     <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
