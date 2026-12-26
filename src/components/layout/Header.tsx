@@ -165,8 +165,8 @@ export function Header({ settings, navigation }: HeaderProps) {
 
   const orgTitle =
     language === "BN"
-      ? "অল ব্যাংক সাপোর্ট সার্ভিস"
-      : "All Bank Support Service";
+      ? "অল ব্যাংক সাপোর্ট সার্ভিস বাংলাদেশ"
+      : "All Bank Support Service Bangladesh";
   const orgTagline =
     language === "BN"
       ? "আরএমকেএস ফাইন্যান্স"
