@@ -49,10 +49,10 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
   const renderCard = (partner: PartnerItem, key: string, isDuplicate = false) => (
     <div
       key={key}
-      className="pr-8 sm:pr-10 shrink-0 flex items-center justify-center"
+      className="pr-4 sm:pr-5 shrink-0"
       aria-hidden={isDuplicate || undefined}
     >
-      <div className="group flex items-center justify-center h-16 sm:h-20">
+      <div className="group flex flex-col items-center justify-center w-[210px] sm:w-[240px] h-[96px] sm:h-[108px] px-6 py-4 rounded-xl border border-outline-variant/80 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-primary-brand/35 hover:bg-light-background/50">
         {partner.logoUrl ? (
           <Image
             src={partner.logoUrl}
@@ -60,10 +60,10 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             width={220}
             height={96}
             loading="lazy"
-            className="h-12 sm:h-14 lg:h-16 w-auto max-w-[220px] object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            className="h-11 sm:h-12 w-auto max-w-[170px] sm:max-w-[190px] object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
         ) : (
-          <span className="font-headline text-base font-semibold text-deep-brand text-center px-2">
+          <span className="font-headline text-sm sm:text-base font-semibold text-deep-brand text-center px-2">
             {partner.name}
           </span>
         )}
