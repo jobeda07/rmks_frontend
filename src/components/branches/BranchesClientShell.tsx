@@ -219,96 +219,86 @@ export function BranchesClientShell({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-deep-brand text-white px-5 py-2 text-xs font-semibold hover:bg-primary-brand transition-colors cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-2 rounded-lg bg-deep-brand text-white px-5 py-2 text-xs font-semibold hover:bg-primary-brand transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{content.filters.resetLabel}</span>
                 </button>
               </div>
             ) : (
-              paginatedBranches.map((branch) => (
-                <article
-                  key={branch.id}
-                  className="flex flex-col gap-4 pb-8 border-b border-outline-variant/80 last:border-b-0 last:pb-0"
-                >
-                  {/* Branch Header Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
-                        {branch.eyebrow}
-                      </span>
-                      <h2 className="font-headline text-xl sm:text-2xl font-bold text-heading-text leading-tight">
-                        {branch.name}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-body-text">
-                        {branch.address}
-                      </p>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {paginatedBranches.map((branch) => (
+                  <article
+                    key={branch.id}
+                    className="rounded-2xl bg-white border border-outline-variant p-4 sm:p-5 shadow-xs flex flex-col gap-4"
+                  >
+                    {/* Branch Card Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-primary-brand">
+                          {branch.eyebrow}
+                        </span>
+                        <h2 className="font-headline text-lg sm:text-xl font-bold text-heading-text leading-snug">
+                          {branch.name}
+                        </h2>
+                        <p className="text-xs text-body-text leading-relaxed">
+                          {branch.address}
+                        </p>
+                      </div>
+
+                      <a
+                        href={toTelHref(branch.phone)}
+                        className="inline-flex items-center gap-1.5 w-fit rounded-lg bg-deep-brand text-accent-gold px-3.5 py-1.5 text-xs font-semibold hover:bg-primary-brand hover:text-white transition-colors shrink-0 tabular-nums"
+                      >
+                        <Phone className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>{branch.phone}</span>
+                      </a>
                     </div>
 
-                    <a
-                      href={toTelHref(branch.phone)}
-                      className="inline-flex items-center gap-2 rounded-full bg-deep-brand text-white px-3.5 py-1.5 text-xs font-semibold hover:bg-primary-brand transition-colors shrink-0 w-fit tabular-nums"
-                    >
-                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{branch.phone}</span>
-                    </a>
-                  </div>
-
-                  {/* 3-Column Compact Staff Cards Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-                    {branch.staff.map((member, staffIndex) => (
-                      <div
-                        key={member.id}
-                        className="rounded-xl bg-white border border-outline-variant overflow-hidden shadow-xs hover:border-primary-brand/50 transition-colors flex flex-col"
-                      >
-                        <div className="relative h-40 sm:h-44 w-full overflow-hidden bg-surface-subtle">
-                          <Image
-                            src={member.imageSrc}
-                            alt={member.imageAlt}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover object-top"
-                          />
-                        </div>
-
-                        <div className="p-3.5 sm:p-4 flex flex-col flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold leading-none ${
-                                staffIndex === 0
-                                  ? "bg-deep-brand text-accent-gold"
-                                  : "bg-primary-container text-on-primary-container"
-                              }`}
-                            >
-                              {member.role}
-                            </span>
-                            <span className="text-[11px] font-normal text-body-text whitespace-nowrap">
-                              {member.experience}
-                            </span>
+                    {/* 3 Horizontal Officer Rows */}
+                    <div className="flex flex-col gap-2.5">
+                      {branch.staff.map((member) => (
+                        <div
+                          key={member.id}
+                          className="rounded-xl border border-outline-variant/90 bg-white overflow-hidden flex items-stretch hover:border-primary-brand/40 transition-colors"
+                        >
+                          <div className="relative w-24 sm:w-28 min-h-[96px] sm:min-h-[88px] bg-surface-subtle shrink-0">
+                            <Image
+                              src={member.imageSrc}
+                              alt={member.imageAlt}
+                              fill
+                              sizes="(max-width: 639px) 96px, 112px"
+                              className="object-cover object-top"
+                            />
                           </div>
 
-                          <h3 className="font-headline text-[15px] sm:text-base font-bold text-heading-text mt-2">
-                            {member.name}
-                          </h3>
+                          <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 px-3 sm:px-3.5 py-2.5 sm:py-3">
+                            <div className="flex flex-col justify-center gap-1 min-w-0">
+                              <span className="inline-flex items-center w-fit rounded-md bg-primary-container text-primary-brand px-2.5 py-0.5 text-[10px] font-semibold leading-none">
+                                {member.role}
+                              </span>
+                              <h3 className="font-headline text-sm font-bold text-heading-text leading-snug sm:truncate">
+                                {member.name}
+                              </h3>
+                            </div>
 
-                          <div className="border-t border-outline-variant my-2.5" />
-
-                          <a
-                            href={toTelHref(member.phone)}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-brand hover:underline w-fit tabular-nums"
-                          >
-                            <Phone
-                              className="w-3.5 h-3.5 shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{member.phone}</span>
-                          </a>
+                            <a
+                              href={toTelHref(member.phone)}
+                              className="inline-flex items-center gap-1.5 w-fit rounded-lg bg-accent-gold hover:bg-deep-brand text-deep-brand hover:text-accent-gold px-3.5 py-1.5 text-xs font-semibold transition-colors shrink-0 tabular-nums"
+                            >
+                              <Phone
+                                className="w-3 h-3 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{member.phone}</span>
+                            </a>
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </article>
-              ))
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
             )}
 
             {/* Pagination (Max 12 branches per page) */}
