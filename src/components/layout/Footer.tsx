@@ -105,6 +105,11 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/branches" className="hover:text-accent-gold transition-colors">
+                  {isBn ? "শাখাসমূহ" : "Branches"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/finance" className="hover:text-accent-gold transition-colors">
                   {isBn ? "ফাইন্যান্স" : "Finance"}
                 </Link>
