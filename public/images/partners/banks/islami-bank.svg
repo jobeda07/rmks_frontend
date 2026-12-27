@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <rect x="2" y="4" width="52" height="52" rx="11" fill="#006837"/>
+  <rect x="2" y="49" width="52" height="7" rx="3.5" fill="#8DC63F"/>
+  <text x="28" y="34" text-anchor="middle" font-family="Roboto, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">IBBL</text>
+  <text x="64" y="28" font-family="Roboto, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Islami Bank PLC</text>
+  <text x="64" y="46" font-family="Roboto, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#475569">Shariah-Based Bank</text>
+</svg>
