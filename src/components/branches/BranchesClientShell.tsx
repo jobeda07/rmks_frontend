@@ -104,15 +104,15 @@ export function BranchesClientShell({
       <Header settings={settings} navigation={navigation} />
 
       <main className="flex-1 w-full bg-light-background">
-        {/* Compact Hero + Sleek Search & Branch Filter Toolbar */}
+        {/* Top Header with Title on Left & Search / Branch Filter on Right */}
         <section className="bg-white border-b border-outline-variant">
-          <div className="max-w-5xl lg:max-w-6xl mx-auto px-6 lg:px-8 py-8 lg:py-10 flex flex-col gap-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div className="max-w-2xl flex flex-col gap-2">
+          <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 py-7 lg:py-9">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="flex flex-col gap-1.5 max-w-xl">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
                   {content.hero.eyebrow}
                 </span>
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-heading-text leading-[1.15]">
+                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-heading-text leading-tight">
                   {content.hero.title}
                 </h1>
                 <p className="text-xs sm:text-sm text-body-text leading-relaxed">
