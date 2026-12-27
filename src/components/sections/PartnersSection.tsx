@@ -83,7 +83,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
               {isBn ? "বিশ্বস্ত সহযোগিতা" : "Trusted Collaborations"}
             </span>
             <h2 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text text-balance">
-              {isBn ? "আমাদের ক্লায়েন্ট ও অংশীদার" : "Our Clients & Partners"}
+              {isBn ? "আমাদের অংশীদার" : "Our Partners"}
             </h2>
             <p className="text-base text-body-text text-pretty">
               {isBn
