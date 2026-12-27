@@ -15,9 +15,9 @@ interface RowConfig {
 }
 
 const ROW_CONFIGS: RowConfig[] = [
-  { direction: "left", durationSeconds: 30, delaySeconds: -3 },
-  { direction: "right", durationSeconds: 34, delaySeconds: -10 },
-  { direction: "left", durationSeconds: 32, delaySeconds: -6 },
+  { direction: "left", durationSeconds: 56, delaySeconds: -5 },
+  { direction: "right", durationSeconds: 62, delaySeconds: -14 },
+  { direction: "left", durationSeconds: 58, delaySeconds: -9 },
 ];
 
 function buildRows(partners: PartnerItem[], rowCount: number): PartnerItem[][] {
@@ -52,7 +52,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
       className="pr-4 sm:pr-5 shrink-0"
       aria-hidden={isDuplicate || undefined}
     >
-      <div className="group flex flex-col items-center justify-center w-[210px] sm:w-[240px] h-[96px] sm:h-[108px] px-6 py-4 rounded-xl border border-outline-variant/80 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-primary-brand/35 hover:bg-light-background/50">
+      <div className="group flex flex-col items-center justify-center w-[210px] sm:w-[240px] h-[96px] sm:h-[108px] px-4 py-3 rounded-xl border border-outline-variant/80 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-primary-brand/35 hover:bg-light-background/50">
         {partner.logoUrl ? (
           <Image
             src={partner.logoUrl}
@@ -60,7 +60,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             width={220}
             height={96}
             loading="lazy"
-            className="h-11 sm:h-12 w-auto max-w-[170px] sm:max-w-[190px] object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            className="h-14 sm:h-16 w-full max-w-[186px] sm:max-w-[212px] object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
         ) : (
           <span className="font-headline text-sm sm:text-base font-semibold text-deep-brand text-center px-2">
