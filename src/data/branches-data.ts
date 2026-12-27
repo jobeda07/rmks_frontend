@@ -56,14 +56,14 @@ function portrait(index: number): string {
 
 export const branchesContentEn: BranchesPageContent = {
   hero: {
-    eyebrow: "Branch Network",
-    title: "Our Branches",
+    eyebrow: "RMKS Network • All Branches",
+    title: "Our Branches & Officer Contacts",
     description:
-      "Connect with RMKS regional offices, corporate desks, and local branch teams across Bangladesh for banking support, microfinance, and community services.",
+      "Every branch and its 3 key officers shown side by side. Tap any green Call button to speak directly.",
   },
   filters: {
     searchLabel: "Search by branch name",
-    searchPlaceholder: "Search branch name...",
+    searchPlaceholder: "Search area or branch (e.g. Gulshan, Mirpur, Sylhet)...",
     branchFilterLabel: "Filter from branch list",
     allBranchesLabel: "All Branches",
     resetLabel: "Reset",
@@ -745,14 +745,14 @@ export const branchesContentEn: BranchesPageContent = {
 
 export const branchesContentBn: BranchesPageContent = {
   hero: {
-    eyebrow: "শাখা নেটওয়ার্ক",
-    title: "আমাদের শাখাসমূহ",
+    eyebrow: "আরএমকেএস নেটওয়ার্ক • সকল শাখা",
+    title: "আমাদের শাখা ও কর্মকর্তাদের যোগাযোগ",
     description:
-      "ব্যাংকিং সহায়তা, ক্ষুদ্রঋণ ও সামাজিক সেবার জন্য বাংলাদেশব্যাপী আরএমকেএস-এর আঞ্চলিক কার্যালয়, কর্পোরেট ডেস্ক এবং স্থানীয় শাখা টিমের সাথে যোগাযোগ করুন।",
+      "প্রতিটি শাখা ও এর ৩ জন প্রধান কর্মকর্তার তথ্য পাশাপাশি দেওয়া হয়েছে। সরাসরি কথা বলতে যেকোনো সবুজ কল বাটনে ট্যাপ করুন।",
   },
   filters: {
     searchLabel: "শাখার নাম দিয়ে খুঁজুন",
-    searchPlaceholder: "শাখার নাম লিখুন...",
+    searchPlaceholder: "এলাকা বা শাখার নাম লিখুন (যেমন: গুলশান, মিরপুর, সিলেট)...",
     branchFilterLabel: "শাখা তালিকা থেকে ফিল্টার করুন",
     allBranchesLabel: "সকল শাখা",
     resetLabel: "রিসেট",
