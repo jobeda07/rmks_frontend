@@ -74,11 +74,11 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
   return (
     <section
       id="partners"
-      className="bg-light-background py-20 border-b border-outline-variant"
+      className="bg-white py-20 border-b border-outline-variant"
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-10">
-          <div className="max-w-2xl flex flex-col gap-1.5">
+          <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
               {isBn ? "বিশ্বস্ত সহযোগিতা" : "Trusted Collaborations"}
             </span>
@@ -97,11 +97,11 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
         <div className="relative flex flex-col gap-4">
           {/* Left & Right Edge Fade Masks */}
           <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-10 sm:w-20 bg-gradient-to-r from-light-background via-light-background/75 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-10 sm:w-20 bg-gradient-to-r from-white via-white/80 to-transparent"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 sm:w-20 bg-gradient-to-l from-light-background via-light-background/75 to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 sm:w-20 bg-gradient-to-l from-white via-white/80 to-transparent"
             aria-hidden="true"
           />
 
