@@ -120,96 +120,96 @@ export function BranchesClientShell({
                 </p>
               </div>
 
-              <p
-                role="status"
-                aria-live="polite"
-                className="inline-flex items-center self-start lg:self-end rounded-full bg-light-background border border-outline-variant px-3.5 py-1.5 text-xs font-semibold text-deep-brand tabular-nums shrink-0"
-              >
-                {statusText}
-              </p>
-            </div>
+              <search className="w-full lg:w-auto flex flex-col items-stretch lg:items-end gap-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  {/* Search input pill */}
+                  <div className="relative sm:w-64 lg:w-72">
+                    <label htmlFor="branch-search-input" className="sr-only">
+                      {content.filters.searchLabel}
+                    </label>
+                    <Search
+                      className="w-4 h-4 text-body-text absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="branch-search-input"
+                      name="branchSearch"
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      placeholder={content.filters.searchPlaceholder}
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      enterKeyHint="search"
+                      className="w-full min-h-[42px] pl-10 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-outline-variant bg-light-background/70 text-heading-text placeholder:text-body-text focus:bg-white focus-visible:outline-2 focus-visible:outline-primary-brand focus-visible:outline-offset-1 focus:border-primary-brand transition-colors"
+                    />
+                  </div>
 
-            <search>
-              <div className="rounded-2xl border border-outline-variant bg-light-background/70 p-2 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-2">
-                {/* Search by branch name */}
-                <div className="relative flex-1">
-                  <label htmlFor="branch-search-input" className="sr-only">
-                    {content.filters.searchLabel}
-                  </label>
-                  <Search
-                    className="w-4 h-4 text-primary-brand absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="branch-search-input"
-                    name="branchSearch"
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                    placeholder={content.filters.searchPlaceholder}
-                    autoCorrect="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    enterKeyHint="search"
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2 text-sm rounded-xl border border-outline-variant bg-white text-heading-text placeholder:text-body-text/80 focus-visible:outline-2 focus-visible:outline-primary-brand focus-visible:outline-offset-1 focus:border-primary-brand"
-                  />
-                </div>
-
-                {/* Filter from branch list */}
-                <div className="relative md:w-72 lg:w-80">
-                  <label htmlFor="branch-list-filter" className="sr-only">
-                    {content.filters.branchFilterLabel}
-                  </label>
-                  <MapPin
-                    className="w-4 h-4 text-primary-brand absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <select
-                    id="branch-list-filter"
-                    name="branchFilter"
-                    value={selectedBranchId}
-                    onChange={(e) => handleBranchFilterChange(e.target.value)}
-                    className="w-full min-h-[44px] appearance-none pl-10 pr-9 py-2 text-sm rounded-xl border border-outline-variant bg-white text-heading-text font-medium focus-visible:outline-2 focus-visible:outline-primary-brand focus-visible:outline-offset-1 focus:border-primary-brand cursor-pointer"
-                  >
-                    <option value="ALL">
-                      {content.filters.allBranchesLabel} ({content.branches.length})
-                    </option>
-                    {content.branches.map((branch) => (
-                      <option key={branch.id} value={branch.id}>
-                        {branch.name}
+                  {/* Branch list filter pill */}
+                  <div className="relative sm:w-56">
+                    <label htmlFor="branch-list-filter" className="sr-only">
+                      {content.filters.branchFilterLabel}
+                    </label>
+                    <MapPin
+                      className="w-4 h-4 text-primary-brand absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <select
+                      id="branch-list-filter"
+                      name="branchFilter"
+                      value={selectedBranchId}
+                      onChange={(e) => handleBranchFilterChange(e.target.value)}
+                      className="w-full min-h-[42px] appearance-none pl-9 pr-9 py-2 text-xs sm:text-sm rounded-lg border border-outline-variant bg-light-background/70 text-heading-text font-medium focus:bg-white focus-visible:outline-2 focus-visible:outline-primary-brand focus-visible:outline-offset-1 focus:border-primary-brand cursor-pointer transition-colors"
+                    >
+                      <option value="ALL">
+                        {content.filters.allBranchesLabel} ({content.branches.length})
                       </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    className="w-4 h-4 text-body-text absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                    aria-hidden="true"
-                  />
+                      {content.branches.map((branch) => (
+                        <option key={branch.id} value={branch.id}>
+                          {branch.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      className="w-4 h-4 text-body-text absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={handleResetFilters}
+                      className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-deep-brand text-white text-xs font-semibold hover:bg-primary-brand transition-colors cursor-pointer shrink-0"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{content.filters.resetLabel}</span>
+                    </button>
+                  )}
                 </div>
 
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-deep-brand text-white text-xs font-semibold hover:bg-primary-brand transition-colors cursor-pointer shrink-0"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{content.filters.resetLabel}</span>
-                  </button>
-                )}
-              </div>
-            </search>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-[11px] font-medium text-body-text px-1"
+                >
+                  {statusText}
+                </p>
+              </search>
+            </div>
           </div>
         </section>
 
-        {/* Branch Directory Sections */}
+        {/* 2-Column Branch Cards Directory */}
         <section
           ref={directoryRef}
-          className="py-10 lg:py-12 scroll-mt-20"
+          className="py-8 lg:py-10 scroll-mt-20"
           aria-label={content.hero.title}
         >
-          <div className="max-w-5xl lg:max-w-6xl mx-auto px-6 lg:px-8 flex flex-col gap-9 lg:gap-10">
+          <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
             {paginatedBranches.length === 0 ? (
-              <div className="rounded-xl border border-outline-variant bg-white p-8 text-center flex flex-col items-center gap-3">
+              <div className="rounded-2xl border border-outline-variant bg-white p-10 text-center flex flex-col items-center gap-3">
                 <h2 className="font-headline text-lg font-bold text-heading-text">
                   {content.filters.noResultsTitle}
                 </h2>
