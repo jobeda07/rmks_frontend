@@ -15,8 +15,9 @@ interface RowConfig {
 }
 
 const ROW_CONFIGS: RowConfig[] = [
-  { direction: "left", durationSeconds: 28, delaySeconds: -3 },
-  { direction: "right", durationSeconds: 34, delaySeconds: -9 },
+  { direction: "left", durationSeconds: 30, delaySeconds: -3 },
+  { direction: "right", durationSeconds: 34, delaySeconds: -10 },
+  { direction: "left", durationSeconds: 32, delaySeconds: -6 },
 ];
 
 function buildRows(partners: PartnerItem[], rowCount: number): PartnerItem[][] {
@@ -92,7 +93,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
           </div>
         </div>
 
-        {/* Horizontal Left-Right Drift Showcase */}
+        {/* 3-Row Horizontal Left-Right Drift Showcase */}
         <div className="relative flex flex-col gap-4">
           {/* Left & Right Edge Fade Masks */}
           <div
