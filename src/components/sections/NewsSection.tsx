@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, ExternalLink, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { NewsArticle } from "@/types/rmks";
 
 interface NewsSectionProps {
@@ -146,7 +147,7 @@ const FALLBACK_NEWS_BN: NewsArticle[] = [
     publishedAt: "নভেম্বর ২০২৬",
     title: "কমিউনিটি মেডিকেল আউটরিচ ও স্বাস্থ্য পরীক্ষা",
     excerpt:
-      "RMKS মেডিকেল কলেজ ও হাসপাতালের বিশেষজ্ঞ চিকিৎসকবৃন্দ ১,২০০+ পরিবারের জন্য বিনামূল্যে প্রাথমিক স্বাস্থ্য পরীক্ষা ও মাতৃস্বাস্থ্য পরামর্শ সেবা দিয়েছেন।",
+      "আরএমকেএস মেডিকেল কলেজ ও হাসপাতালের বিশেষজ্ঞ চিকিৎসকবৃন্দ ১,২০০+ পরিবারের জন্য বিনামূল্যে প্রাথমিক স্বাস্থ্য পরীক্ষা ও মাতৃস্বাস্থ্য পরামর্শ সেবা দিয়েছেন।",
     image: {
       src: "/images/news/community-medical-camp.jpg",
       alt: "কমিউনিটি স্বাস্থ্য পরীক্ষা ক্যাম্প",
@@ -178,14 +179,22 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
           {/* Left Column on Desktop (Second on Mobile): Field Updates & Outreach */}
           <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-col gap-1">
-              <span className="text-xs font-bold tracking-wider uppercase text-primary-brand">
+              <span
+                className={`font-label text-xs font-bold text-body-text ${
+                  isBn ? "" : "tracking-wider uppercase"
+                }`}
+              >
                 {isBn ? "সাম্প্রতিক কার্যক্রম" : "RECENT ACTIVITIES"}
               </span>
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className="font-headline text-3xl sm:text-4xl font-bold text-deep-brand">
-                  {isBn
-                    ? "মাঠ পর্যায়ের আপডেট ও কার্যক্রম"
-                    : "Field Updates & Outreach"}
+                <h2 className="font-headline text-3xl sm:text-4xl font-bold">
+                  <SplitTitle
+                    text={
+                      isBn
+                        ? "মাঠ পর্যায়ের আপডেট ও কার্যক্রম"
+                        : "Field Updates & Outreach"
+                    }
+                  />
                 </h2>
                 <Link
                   href="/news"
@@ -213,7 +222,11 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
                   </div>
 
                   <div className="p-5 sm:p-6 flex-1 flex flex-col">
-                    <span className="text-[11px] font-bold tracking-wider uppercase text-primary-brand">
+                    <span
+                      className={`font-label text-[11px] font-bold text-primary-brand ${
+                        isBn ? "" : "tracking-wider uppercase"
+                      }`}
+                    >
                       {article.publishedAt} &bull; {article.category}
                     </span>
 
@@ -244,12 +257,16 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
           {/* Right Column on Desktop (First on Mobile): Notice Board & Disclosures */}
           <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col gap-5">
             <div className="flex flex-col gap-1">
-              <span className="text-xs font-bold tracking-wider uppercase text-primary-brand">
+              <span
+                className={`font-label text-xs font-bold text-body-text ${
+                  isBn ? "" : "tracking-wider uppercase"
+                }`}
+              >
                 {isBn ? "বিজ্ঞপ্তি ও নথি" : "OFFICIAL UPDATES"}
               </span>
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className="font-headline text-3xl sm:text-4xl font-bold text-deep-brand">
-                  {isBn ? "নোটিশ বোর্ড" : "Notice Board"}
+                <h2 className="font-headline text-3xl sm:text-4xl font-bold">
+                  <SplitTitle text={isBn ? "নোটিশ বোর্ড" : "Notice Board"} />
                 </h2>
                 <Link
                   href="/notices"
@@ -291,7 +308,11 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
                         className="group flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-primary-brand rounded-lg"
                       >
                         <div className="flex flex-col gap-1 min-w-0">
-                          <span className="text-[11px] font-bold tracking-wider uppercase text-primary-brand">
+                          <span
+                            className={`font-label text-[11px] font-bold text-primary-brand ${
+                              isBn ? "" : "tracking-wider uppercase"
+                            }`}
+                          >
                             {notice.date} &bull; {notice.type}
                           </span>
                           <span className="font-headline text-sm sm:text-[15px] font-bold text-heading-text group-hover:text-primary-brand transition-colors leading-snug">

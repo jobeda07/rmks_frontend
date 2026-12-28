@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
+import { SplitTitle } from "@/components/ui/SplitTitle";
+import { useLanguage } from "@/context/LanguageContext";
 import type { AboutData } from "@/types/rmks";
 
 interface AboutSectionProps {
@@ -8,6 +12,13 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ data }: AboutSectionProps) {
+  const { language } = useLanguage();
+  const isBn = language === "BN";
+
+  const branchesLabel =
+    data.secondaryCtaLabel ?? (isBn ? "আমাদের শাখাসমূহ" : "Our Branches");
+  const branchesHref = data.secondaryCtaHref ?? "/branches";
+
   return (
     <section id="about" className="bg-white py-20 border-b border-outline-variant">
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
@@ -27,12 +38,14 @@ export function AboutSection({ data }: AboutSectionProps) {
 
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div className="flex flex-col gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
-                {data.eyebrow}
-              </span>
-              <h2 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text text-balance">
-                {data.title}
-              </h2>
+              <div className="flex flex-col gap-2">
+                <h2 className="font-headline text-3xl sm:text-4xl font-bold text-balance">
+                  <SplitTitle text={data.eyebrow} />
+                </h2>
+                <p className="text-base font-normal text-body-text text-pretty">
+                  {data.title}
+                </p>
+              </div>
               <div className="flex flex-col gap-3 max-w-prose">
                 {data.description.split("\n\n").map((paragraph, idx) => (
                   <p
@@ -45,13 +58,20 @@ export function AboutSection({ data }: AboutSectionProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={data.ctaHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-brand text-white text-sm font-semibold transition-colors duration-150 hover:bg-deep-brand"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-deep-brand text-white text-sm font-semibold transition-colors duration-150 hover:bg-accent-gold hover:text-deep-brand"
               >
                 <span>{data.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href={branchesHref}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-deep-brand bg-light-background text-deep-brand text-sm font-semibold transition-colors duration-150 hover:bg-accent-gold hover:border-accent-gold hover:text-deep-brand"
+              >
+                <MapPin className="w-4 h-4" aria-hidden="true" />
+                <span>{branchesLabel}</span>
               </Link>
             </div>
           </div>

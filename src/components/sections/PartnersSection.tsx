@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import type { PartnerItem } from "@/types/rmks";
 
@@ -78,12 +79,9 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-10">
-          <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
-              {isBn ? "বিশ্বস্ত সহযোগিতা" : "Trusted Collaborations"}
-            </span>
-            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text text-balance">
-              {isBn ? "আমাদের অংশীদার" : "Our Partners"}
+          <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-2">
+            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-balance">
+              <SplitTitle text={isBn ? "আমাদের অংশীদার" : "Our Partners"} />
             </h2>
             <p className="text-base text-body-text text-pretty">
               {isBn

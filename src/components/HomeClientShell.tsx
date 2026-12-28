@@ -6,7 +6,8 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ServiceQuickTabsSection } from "@/components/sections/ServiceQuickTabsSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
+// import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { OurServicesSection } from "@/components/sections/OurServicesSection";
 import { SuccessStoriesSection } from "@/components/sections/SuccessStoriesSection";
 import { ImpactSection } from "@/components/sections/ImpactSection";
 import { NewsSection } from "@/components/sections/NewsSection";
@@ -31,7 +32,8 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
         <ServiceQuickTabsSection />
         <AboutSection data={data.about} />
         <PartnersSection partners={data.partners} />
-        <ProjectsSection projects={data.projects} />
+        {/* <ProjectsSection projects={data.projects} /> */}
+        <OurServicesSection />
         <SuccessStoriesSection />
         <NewsSection articles={data.news} />
         <ImpactSection metrics={data.impact} />
