@@ -69,6 +69,67 @@ export const rmksFallbackDataBn: HomePageData = {
       },
     },
     {
+      label: "ফাইন্যান্স",
+      href: "/finance",
+      dropdownItems: [
+        {
+          label: "কর্পোরেট ঋণ (Corporate Loan)",
+          description: "বৃহৎ শিল্প, বাণিজ্যিক, সিন্ডিকেট ও প্রকল্প অর্থায়ন",
+          href: "/finance/corporate-loan",
+        },
+        {
+          label: "ব্যক্তিগত ঋণ (Personal Loan)",
+          description: "পারিবারিক ও জরুরি প্রয়োজনে জামানতবিহীন ঋণ",
+          href: "/finance/personal-loan",
+        },
+        {
+          label: "এসএমই ও ব্যবসা ঋণ",
+          description: "ট্রেডিং, কারখানা ও ব্যবসা সম্প্রসারণের মূলধন",
+          href: "/finance/sme-business-loan",
+        },
+        {
+          label: "গৃহ ও সম্পত্তি ঋণ",
+          description: "ফ্ল্যাট ক্রয়, বাড়ি নির্মাণ ও সংস্কার অর্থায়ন",
+          href: "/finance/home-loan",
+        },
+        {
+          label: "কৃষি ও খামার ঋণ",
+          description: "ফসল, ডেইরি, পোল্ট্রি ও মৎস্য চাষের স্বল্প সুদের ঋণ",
+          href: "/finance/agriculture-loan",
+        },
+        {
+          label: "শিক্ষা ঋণ (Education Loan)",
+          description: "দেশ ও বিদেশে উচ্চশিক্ষার টিউশন ফি সহায়তা",
+          href: "/finance/education-loan",
+        },
+        {
+          label: "নারী উদ্যোক্তা ঋণ",
+          description: "নারী পরিচালিত ব্যবসার জন্য বিশেষ স্বল্প সুদের ঋণ",
+          href: "/finance/women-entrepreneur-loan",
+        },
+        {
+          label: "গাড়ি ও যানবাহন ঋণ",
+          description: "নতুন, রিকন্ডিশন্ড ও ব্যবহৃত গাড়ির অটো ফাইন্যান্স",
+          href: "/finance/car-loan",
+        },
+        {
+          label: "প্রবাসী ও অভিবাসন ঋণ",
+          description: "বৈধ ভিসা ও বিএমইটি ছাড়পত্রে নিরাপদ অভিবাসন ঋণ",
+          href: "/finance/probashi-migration-loan",
+        },
+        {
+          label: "চিকিৎসা ও স্বাস্থ্য ঋণ",
+          description: "জরুরি চিকিৎসা ও হাসপাতালের বিলের অগ্রাধিকার ঋণ",
+          href: "/finance/medical-loan",
+        },
+        {
+          label: "চলতি মূলধন ঋণ (CC/OD)",
+          description: "ব্যবসার দৈনন্দিন লেনদেনে রিভলভিং মূলধন সুবিধা",
+          href: "/finance/working-capital-loan",
+        },
+      ],
+    },
+    {
       label: "আমাদের প্রকল্প",
       href: "/our-project-and-service",
       megaMenu: {
@@ -139,67 +200,6 @@ export const rmksFallbackDataBn: HomePageData = {
         },
       },
     },
-    {
-      label: "ফাইন্যান্স",
-      href: "/finance",
-      dropdownItems: [
-        {
-          label: "কর্পোরেট ঋণ (Corporate Loan)",
-          description: "বৃহৎ শিল্প, বাণিজ্যিক, সিন্ডিকেট ও প্রকল্প অর্থায়ন",
-          href: "/finance/corporate-loan",
-        },
-        {
-          label: "ব্যক্তিগত ঋণ (Personal Loan)",
-          description: "পারিবারিক ও জরুরি প্রয়োজনে জামানতবিহীন ঋণ",
-          href: "/finance/personal-loan",
-        },
-        {
-          label: "এসএমই ও ব্যবসা ঋণ",
-          description: "ট্রেডিং, কারখানা ও ব্যবসা সম্প্রসারণের মূলধন",
-          href: "/finance/sme-business-loan",
-        },
-        {
-          label: "গৃহ ও সম্পত্তি ঋণ",
-          description: "ফ্ল্যাট ক্রয়, বাড়ি নির্মাণ ও সংস্কার অর্থায়ন",
-          href: "/finance/home-loan",
-        },
-        {
-          label: "কৃষি ও খামার ঋণ",
-          description: "ফসল, ডেইরি, পোল্ট্রি ও মৎস্য চাষের স্বল্প সুদের ঋণ",
-          href: "/finance/agriculture-loan",
-        },
-        {
-          label: "শিক্ষা ঋণ (Education Loan)",
-          description: "দেশ ও বিদেশে উচ্চশিক্ষার টিউশন ফি সহায়তা",
-          href: "/finance/education-loan",
-        },
-        {
-          label: "নারী উদ্যোক্তা ঋণ",
-          description: "নারী পরিচালিত ব্যবসার জন্য বিশেষ স্বল্প সুদের ঋণ",
-          href: "/finance/women-entrepreneur-loan",
-        },
-        {
-          label: "গাড়ি ও যানবাহন ঋণ",
-          description: "নতুন, রিকন্ডিশন্ড ও ব্যবহৃত গাড়ির অটো ফাইন্যান্স",
-          href: "/finance/car-loan",
-        },
-        {
-          label: "প্রবাসী ও অভিবাসন ঋণ",
-          description: "বৈধ ভিসা ও বিএমইটি ছাড়পত্রে নিরাপদ অভিবাসন ঋণ",
-          href: "/finance/probashi-migration-loan",
-        },
-        {
-          label: "চিকিৎসা ও স্বাস্থ্য ঋণ",
-          description: "জরুরি চিকিৎসা ও হাসপাতালের বিলের অগ্রাধিকার ঋণ",
-          href: "/finance/medical-loan",
-        },
-        {
-          label: "চলতি মূলধন ঋণ (CC/OD)",
-          description: "ব্যবসার দৈনন্দিন লেনদেনে রিভলভিং মূলধন সুবিধা",
-          href: "/finance/working-capital-loan",
-        },
-      ],
-    },
     { label: "JICA জাপানিজ", href: "/jica-japanese" },
     {
       label: "সংবাদ ও ইভেন্ট",
@@ -244,13 +244,13 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   },
   about: {
-    eyebrow: "RMKS সম্পর্কে",
+    eyebrow: "আরএমকেএস সম্পর্কে",
     title: "আর্থিক সক্ষমতা গড়ে তোলা। ক্যারিয়ারের সুযোগ সৃষ্টি করা।",
     description:
-      "২০০৭ সাল থেকে রূপালী মানব কল্যাণ সোসাইটি (RMKS) সারাদেশে আর্থিক সুযোগ সম্প্রসারণ ও অর্থনৈতিক ক্ষমতায়ন এগিয়ে নিতে কাজ করে যাচ্ছে। আমাদের অল ব্যাংক সাপোর্ট সার্ভিস ও পূর্ণাঙ্গ ঋণ পরামর্শ সেবার মাধ্যমে আমরা ব্যক্তি, পরিবার, এসএমই এবং বৃহৎ শিল্প ও বাণিজ্যিক প্রতিষ্ঠানকে ছোট ব্যক্তিগত, কৃষি ও আবাসন ঋণ থেকে শুরু করে বড় পরিসরের বাণিজ্যিক ও শিল্প ব্যাংক ঋণসহ সব ধরনের অর্থায়ন পেতে সহায়তা করি।\n\nব্যাংকিং ও অর্থায়ন কার্যক্রমের পাশাপাশি RMKS দক্ষতাভিত্তিক প্রশিক্ষণ, ক্যারিয়ার উন্নয়ন এবং কর্মসংস্থানের সুযোগ সৃষ্টির মাধ্যমে যুব উন্নয়নে প্রতিশ্রুতিবদ্ধ। সহজলভ্য অর্থায়নের সাথে ব্যবহারিক দক্ষতার সমন্বয় ঘটিয়ে আমরা স্বনির্ভর মানুষ গড়ে তুলতে এবং একটি আরও শক্তিশালী ও সমৃদ্ধ বাংলাদেশ গঠনে অবদান রাখতে কাজ করছি।",
+      "২০০৭ সাল থেকে রূপালী মানব কল্যাণ সোসাইটি (আরএমকেএস) সারাদেশে আর্থিক অন্তর্ভুক্তি ও অর্থনৈতিক ক্ষমতায়ন এগিয়ে নিতে কাজ করে যাচ্ছে। আমরা পূর্ণাঙ্গ ব্যাংক ঋণ সহায়তা ও পরামর্শ সেবা প্রদান করি, যা ব্যক্তি, ব্যবসা ও প্রতিষ্ঠানগুলোকে উপযুক্ত অর্থায়ন পেতে সহায়তা করে।\n\nআর্থিক সেবার পাশাপাশি আমরা দক্ষতাভিত্তিক প্রশিক্ষণ, ক্যারিয়ার নির্দেশনা এবং কর্মসংস্থানের সুযোগ সৃষ্টির মাধ্যমে যুব উন্নয়নে গুরুত্ব দিই—যাতে একটি আরও দক্ষ, স্বনির্ভর ও সমৃদ্ধ বাংলাদেশ গড়ে ওঠে।",
     image: {
       src: "/images/about_us.png",
-      alt: "RMKS নেতৃত্ব ও সামাজিক উন্নয়ন পরিকল্পনা দল",
+      alt: "আরএমকেএস নেতৃত্ব ও সামাজিক উন্নয়ন পরিকল্পনা দল",
     },
     mission: {
       title: "আমাদের লক্ষ্য",
@@ -262,8 +262,10 @@ export const rmksFallbackDataBn: HomePageData = {
       description:
         "একটি সহনশীল ও ন্যায়সংগত সমাজ, যেখানে প্রতিটি মানুষের জন্য অর্থনৈতিক সুযোগ, স্বাস্থ্যসেবা এবং আজীবন শিক্ষার মর্যাদাপূর্ণ প্রবেশাধিকার নিশ্চিত থাকবে।",
     },
-    ctaLabel: "আরও জানুন",
+    ctaLabel: "সম্পূর্ণ গল্প পড়ুন",
     ctaHref: "/about-us",
+    secondaryCtaLabel: "আমাদের শাখাসমূহ",
+    secondaryCtaHref: "/branches",
   },
   focusAreas: [
     {

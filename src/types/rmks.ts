@@ -94,6 +94,8 @@ export interface AboutData {
   };
   ctaLabel: string;
   ctaHref: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
 }
 
 export interface FocusArea {

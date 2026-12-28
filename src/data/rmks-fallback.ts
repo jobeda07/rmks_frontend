@@ -69,6 +69,67 @@ export const rmksFallbackData: HomePageData = {
       },
     },
     {
+      label: "Finance",
+      href: "/finance",
+      dropdownItems: [
+        {
+          label: "Corporate Loan",
+          description: "Large commercial, industrial, syndicated & project financing",
+          href: "/finance/corporate-loan",
+        },
+        {
+          label: "Personal Loan",
+          description: "Unsecured financing for personal & family needs",
+          href: "/finance/personal-loan",
+        },
+        {
+          label: "SME Business Loan",
+          description: "Growth capital for trading, workshops & SMEs",
+          href: "/finance/sme-business-loan",
+        },
+        {
+          label: "Home & Property Loan",
+          description: "Long-term apartment, construction & home finance",
+          href: "/finance/home-loan",
+        },
+        {
+          label: "Agriculture & Dairy Loan",
+          description: "Seasonal crops, dairy, poultry & fisheries credit",
+          href: "/finance/agriculture-loan",
+        },
+        {
+          label: "Education Loan",
+          description: "Tuition & academic support at home or abroad",
+          href: "/finance/education-loan",
+        },
+        {
+          label: "Women Entrepreneur Loan",
+          description: "Preferential low-rate credit for women-led businesses",
+          href: "/finance/women-entrepreneur-loan",
+        },
+        {
+          label: "Vehicle & Car Loan",
+          description: "Auto finance for new, reconditioned & used cars",
+          href: "/finance/car-loan",
+        },
+        {
+          label: "Probashi / Migration Loan",
+          description: "Safe overseas employment financing with BMET clearance",
+          href: "/finance/probashi-migration-loan",
+        },
+        {
+          label: "Medical & Healthcare Loan",
+          description: "Priority financing for hospital & surgical expenses",
+          href: "/finance/medical-loan",
+        },
+        {
+          label: "Working Capital Loan",
+          description: "Revolving CC & OD liquidity for daily operations",
+          href: "/finance/working-capital-loan",
+        },
+      ],
+    },
+    {
       label: "Our Projects",
       href: "/our-project-and-service",
       megaMenu: {
@@ -139,67 +200,6 @@ export const rmksFallbackData: HomePageData = {
         },
       },
     },
-    {
-      label: "Finance",
-      href: "/finance",
-      dropdownItems: [
-        {
-          label: "Corporate Loan",
-          description: "Large commercial, industrial, syndicated & project financing",
-          href: "/finance/corporate-loan",
-        },
-        {
-          label: "Personal Loan",
-          description: "Unsecured financing for personal & family needs",
-          href: "/finance/personal-loan",
-        },
-        {
-          label: "SME Business Loan",
-          description: "Growth capital for trading, workshops & SMEs",
-          href: "/finance/sme-business-loan",
-        },
-        {
-          label: "Home & Property Loan",
-          description: "Long-term apartment, construction & home finance",
-          href: "/finance/home-loan",
-        },
-        {
-          label: "Agriculture & Dairy Loan",
-          description: "Seasonal crops, dairy, poultry & fisheries credit",
-          href: "/finance/agriculture-loan",
-        },
-        {
-          label: "Education Loan",
-          description: "Tuition & academic support at home or abroad",
-          href: "/finance/education-loan",
-        },
-        {
-          label: "Women Entrepreneur Loan",
-          description: "Preferential low-rate credit for women-led businesses",
-          href: "/finance/women-entrepreneur-loan",
-        },
-        {
-          label: "Vehicle & Car Loan",
-          description: "Auto finance for new, reconditioned & used cars",
-          href: "/finance/car-loan",
-        },
-        {
-          label: "Probashi / Migration Loan",
-          description: "Safe overseas employment financing with BMET clearance",
-          href: "/finance/probashi-migration-loan",
-        },
-        {
-          label: "Medical & Healthcare Loan",
-          description: "Priority financing for hospital & surgical expenses",
-          href: "/finance/medical-loan",
-        },
-        {
-          label: "Working Capital Loan",
-          description: "Revolving CC & OD liquidity for daily operations",
-          href: "/finance/working-capital-loan",
-        },
-      ],
-    },
     { label: "JICA Japanese", href: "/jica-japanese" },
     {
       label: "News & Events",
@@ -247,7 +247,7 @@ export const rmksFallbackData: HomePageData = {
     eyebrow: "About RMKS",
     title: "Building Financial Strength. Creating Career Opportunities.",
     description:
-      "Since 2007, Rupali Manab Kallyan Society (RMKS) has been expanding financial access and economic empowerment across Bangladesh. Through our All Bank Support Services and comprehensive loan advisory, we help individuals, families, SMEs, and large enterprises secure all types of financing—from small personal, agricultural, and housing loans to large-scale commercial and industrial bank loans.\n\nAlongside our banking and financing initiatives, RMKS is committed to youth development through skill-based training, career development, and employment opportunities. By connecting accessible finance with practical skills, we strive to build self-reliant individuals and contribute to a stronger, more prosperous Bangladesh.",
+      "Since 2007, Rupali Manab Kallyan Society (RMKS) has been promoting financial inclusion and economic empowerment across Bangladesh. We provide comprehensive bank loan support and advisory services, helping individuals, businesses, and enterprises access suitable financing.\n\nAlongside our financial services, we focus on youth development through skill-based training, career guidance, and employment opportunities—building a more skilled, self-reliant, and prosperous Bangladesh.",
     image: {
       src: "/images/about_us.png",
       alt: "RMKS leadership and social development planning team",
@@ -262,8 +262,10 @@ export const rmksFallbackData: HomePageData = {
       description:
         "A resilient, equitable society where every community has dignified access to economic opportunity, healthcare, and lifelong learning.",
     },
-    ctaLabel: "Learn More",
+    ctaLabel: "Read Full Story",
     ctaHref: "/about-us",
+    secondaryCtaLabel: "Our Branches",
+    secondaryCtaHref: "/branches",
   },
   focusAreas: [
     {
