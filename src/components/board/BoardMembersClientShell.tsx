@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   boardMembersContentBn,
@@ -42,8 +43,8 @@ function BoardMembersView({
               <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                 {content.hero.eyebrow}
               </span>
-              <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-heading-text tracking-tight">
-                {content.hero.title}
+              <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+                <SplitTitle text={content.hero.title} />
               </h1>
               <p className="text-sm sm:text-base text-body-text leading-relaxed">
                 {content.hero.description}

@@ -6,6 +6,7 @@ import { ChevronDown, MapPin, Phone, RotateCcw, Search } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Pagination } from "@/components/ui/Pagination";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   branchesContentBn,
@@ -112,8 +113,8 @@ export function BranchesClientShell({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-primary-brand">
                   {content.hero.eyebrow}
                 </span>
-                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-heading-text leading-tight">
-                  {content.hero.title}
+                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+                  <SplitTitle text={content.hero.title} />
                 </h1>
                 <p className="text-xs sm:text-sm text-body-text leading-relaxed">
                   {content.hero.description}

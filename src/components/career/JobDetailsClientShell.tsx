@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import { careerContentBn, careerContentEn } from "@/data/career-data";
 import { submitContactMessage } from "@/services/rmks-api";
@@ -243,8 +244,8 @@ export function JobDetailsClientShell({
               </span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-heading-text text-balance leading-[1.16] max-w-4xl">
-              {job.title}
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-balance leading-[1.16] max-w-4xl">
+              <SplitTitle text={job.title} />
             </h1>
 
             <p className="text-base text-body-text leading-relaxed max-w-3xl">

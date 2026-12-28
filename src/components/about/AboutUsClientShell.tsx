@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Award, X, ZoomIn } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   aboutUsContentBn,
@@ -49,8 +50,8 @@ export function AboutUsClientShell({
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary-brand/10 text-primary-brand text-[11px] font-bold uppercase tracking-wider">
                 {content.overview.badge}
               </span>
-              <h1 className="mt-3 font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-heading-text tracking-tight text-balance">
-                {content.overview.title}
+              <h1 className="mt-3 font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-balance">
+                <SplitTitle text={content.overview.title} />
               </h1>
             </div>
 

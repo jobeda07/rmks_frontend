@@ -119,9 +119,9 @@ export function CareerClientShell({
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-heading-text text-balance leading-[1.16]">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-deep-brand text-balance leading-[1.16]">
                   {content.hero.titlePrefix}{" "}
-                  <span className="text-primary-brand">
+                  <span className="text-accent-gold">
                     {content.hero.titleHighlight}
                   </span>
                 </h1>
