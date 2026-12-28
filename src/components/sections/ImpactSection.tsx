@@ -1,27 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { BadgeCheck, GraduationCap, Share2, Users } from "lucide-react";
+import { Award, Landmark, Layers, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { ImpactMetric } from "@/types/rmks";
 
 interface ImpactSectionProps {
   metrics: ImpactMetric[];
 }
 
-const METRIC_ICONS = [Share2, Users, GraduationCap, BadgeCheck];
+const METRIC_ICONS = [Layers, Users, Landmark, Award];
 
 const CARD_EYEBROWS_EN = [
   "INITIATIVES",
   "COMMUNITY",
-  "CAPACITY BUILDING",
+  "FINANCE",
   "TRACK RECORD",
 ];
 
 const CARD_EYEBROWS_BN = [
   "উদ্যোগসমূহ",
   "কমিউনিটি",
-  "দক্ষতা উন্নয়ন",
+  "অর্থায়ন ও ঋণ",
   "অভিজ্ঞতা",
 ];
 
@@ -35,38 +36,22 @@ export function ImpactSection({ metrics }: ImpactSectionProps) {
       className="bg-white py-14 sm:py-18 lg:py-20 border-t border-outline-variant/50"
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Title, Description & Community Photo */}
-          <div className="lg:col-span-5 flex flex-col">
-            <span className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-primary-brand">
-              {isBn ? "পরিমাপযোগ্য প্রভাব" : "MEASURABLE REACH"}
-            </span>
-
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-deep-brand tracking-tight leading-[1.15] mt-2.5">
-              {isBn ? (
-                <>
-                  সারা বাংলাদেশে
-                  <br />
-                  আমাদের প্রভাব
-                </>
-              ) : (
-                <>
-                  Our Impact
-                  <br />
-                  Across Bangladesh
-                </>
-              )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Title, Description & Impact Illustration */}
+          <div className="lg:col-span-6 flex flex-col">
+            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-balance">
+              <SplitTitle text={isBn ? "আমাদের প্রভাব" : "Our Impact"} />
             </h2>
 
-            <p className="font-body text-sm sm:text-[15px] text-body-text leading-relaxed mt-3.5 max-w-md">
+            <p className="font-body text-sm sm:text-[15px] text-body-text leading-relaxed mt-3 max-w-lg">
               {isBn
                 ? "আমাদের বহুমুখী উন্নয়ন, শিক্ষা, স্বাস্থ্যসেবা এবং আর্থিক অন্তর্ভুক্তি কর্মসূচির মাধ্যমে যাচাইকৃত কমিউনিটি অর্জন।"
                 : "Verified community reach across our multi-sector development, education, healthcare, and financial inclusion programs."}
             </p>
 
-            <div className="relative mt-6 w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,42,119,0.10)] border border-outline-variant/60">
+            <div className="relative mt-6 w-full aspect-[720/326] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,42,119,0.10)] border border-outline-variant/60">
               <Image
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/news/community-medical-camp.jpg`}
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/our_impact.svg`}
                 alt={
                   isBn
                     ? "বাংলাদেশে আরএমকেএস কমিউনিটি উন্নয়ন ও সহায়তা কার্যক্রম"
@@ -80,7 +65,7 @@ export function ImpactSection({ metrics }: ImpactSectionProps) {
           </div>
 
           {/* Right Column: 2x2 Impact Metric Cards */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {metrics.slice(0, 4).map((metric, idx) => {
                 const Icon = METRIC_ICONS[idx % METRIC_ICONS.length];
