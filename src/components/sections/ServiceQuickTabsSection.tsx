@@ -2,7 +2,9 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 
 interface ServiceCardItem {
   id: string;
@@ -429,6 +431,18 @@ export function ServiceQuickTabsSection() {
   const isBn = language === "BN";
   const items = isBn ? SERVICES_BN : SERVICES_EN;
 
+  const discoverMoreCta = (
+    <Link
+      href="/our-project-and-service"
+      className="group inline-flex items-center gap-2.5 font-label text-[13px] font-bold tracking-wide text-deep-brand transition-colors duration-200 hover:text-primary-brand"
+    >
+      <span>{isBn ? "আরও জানুন" : "Discover More"}</span>
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-deep-brand border border-deep-brand text-white shadow-[0_6px_16px_rgba(0,42,119,0.18)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-deep-brand">
+        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+      </span>
+    </Link>
+  );
+
   return (
     <section
       id="quick-services"
@@ -439,23 +453,17 @@ export function ServiceQuickTabsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Desktop Left Column */}
           <div className="hidden lg:flex lg:col-span-4 flex-col items-start pt-10 xl:pt-12">
-            <span className="font-label text-xs font-bold uppercase tracking-[0.18em] text-accent-gold">
-              {isBn ? "সেবাসমূহ" : "SERVICES"}
-            </span>
-            <h2 className="font-display text-3xl xl:text-[34px] leading-tight font-bold text-deep-brand mt-2">
-              {isBn ? "আর্থিক সমাধান ও সেবাসমূহ" : "Financial Solutions & Services"}
+            <h2 className="font-headline text-3xl xl:text-[34px] leading-tight font-bold text-balance">
+              <SplitTitle
+                text={isBn ? "আর্থিক সমাধান ও সেবাসমূহ" : "Financial Solutions & Services"}
+              />
             </h2>
             <p className="font-body text-sm text-body-text mt-3 leading-relaxed">
               {isBn
                 ? "আরএমকেএস বাংলাদেশ জুড়ে ব্যক্তি, উদ্যোক্তা ও জনগোষ্ঠীর ক্ষমতায়নে সহজলভ্য আর্থিক সেবা, ক্ষুদ্রঋণ, ব্যাংকিং সহায়তা এবং উন্নয়নমূলক সুযোগ প্রদান করে আসছে।"
                 : "RMKS provides accessible financial services, microfinance, banking support and development opportunities to empower individuals, entrepreneurs and communities across Bangladesh."}
             </p>
-            <Link
-              href="/our-project-and-service"
-              className="mt-6 inline-flex items-center justify-center px-7 py-3 rounded-full bg-accent-gold text-on-accent-gold font-label text-sm font-bold shadow-[0_6px_18px_rgba(213,165,46,0.32)] hover:bg-light-gold transition-all duration-150"
-            >
-              {isBn ? "আরও জানুন" : "Discover More"}
-            </Link>
+            <div className="mt-6">{discoverMoreCta}</div>
           </div>
 
           {/* Right Column (Desktop) / Full Width Overlapping Grid (Mobile) */}
@@ -479,12 +487,7 @@ export function ServiceQuickTabsSection() {
 
             {/* Mobile Centered CTA Button */}
             <div className="mt-7 flex justify-center lg:hidden">
-              <Link
-                href="/our-project-and-service"
-                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-accent-gold text-on-accent-gold font-label text-sm font-bold shadow-[0_6px_18px_rgba(213,165,46,0.32)] hover:bg-light-gold transition-all duration-150"
-              >
-                {isBn ? "আরও জানুন" : "Discover More"}
-              </Link>
+              {discoverMoreCta}
             </div>
           </div>
         </div>
