@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem, ProjectItem, SiteSettings } from "@/types/rmks";
 
@@ -257,8 +258,8 @@ function ProjectsDirectoryView({
               <span className="font-label text-xs font-bold uppercase tracking-wider text-[#004FCF]">
                 {isBn ? "RMKS কার্যক্রম তালিকা" : "RMKS DIRECTORY"}
               </span>
-              <h1 className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#00174A] tracking-tight text-balance">
-                {isBn ? "আমাদের প্রকল্প ও সেবাসমূহ" : "Our Project and Service"}
+              <h1 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-balance">
+                <SplitTitle text={isBn ? "আমাদের প্রকল্প ও সেবাসমূহ" : "Our Project and Service"} />
               </h1>
             </div>
 

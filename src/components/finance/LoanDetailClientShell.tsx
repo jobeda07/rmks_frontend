@@ -20,6 +20,7 @@ import {
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LoanEmiCalculatorSection } from "@/components/finance/LoanEmiCalculatorSection";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   FINANCE_LOANS_DATA,
@@ -112,7 +113,11 @@ export function LoanDetailClientShell({
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-tight mt-4 text-white">
-                  {detail.title}
+                  <SplitTitle
+                    text={detail.title}
+                    firstClassName="text-white"
+                    secondClassName="text-accent-gold"
+                  />
                 </h1>
 
                 <p className="font-body text-base sm:text-lg text-blue-50/95 leading-relaxed mt-3.5 max-w-2xl">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import { PROJECT_DETAILS_MAP } from "@/data/project-details-data";
 import type { NavItem, SiteSettings } from "@/types/rmks";
@@ -80,8 +81,8 @@ function ProjectDetailsView({
               )}
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#00174A] leading-tight">
-              {title}
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+              <SplitTitle text={title} />
             </h1>
 
             <p className="font-body text-base sm:text-lg text-[#444651] max-w-3xl leading-relaxed">

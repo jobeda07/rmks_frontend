@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   faqContentBn,
@@ -49,9 +50,9 @@ export function FaqClientShell({
           <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1
               id="faq-hero-heading"
-              className="font-headline text-3xl sm:text-4xl lg:text-[42px] font-bold text-heading-text tracking-tight"
+              className="font-headline text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight"
             >
-              {content.heroTitle}
+              <SplitTitle text={content.heroTitle} />
             </h1>
             <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-body-text leading-relaxed">
               {content.heroSubtitle}

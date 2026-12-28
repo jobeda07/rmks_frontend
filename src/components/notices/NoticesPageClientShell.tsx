@@ -5,6 +5,7 @@ import { FileText, Search } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Pagination } from "@/components/ui/Pagination";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   newsPageContentBn,
@@ -70,8 +71,8 @@ export function NoticesPageClientShell({
                 <span className="text-xs font-bold uppercase tracking-wider text-primary-brand">
                   {content.noticesSection.eyebrow}
                 </span>
-                <h1 className="font-headline text-3xl sm:text-4xl font-bold text-heading-text">
-                  {content.noticesSection.title}
+                <h1 className="font-headline text-3xl sm:text-4xl font-bold">
+                  <SplitTitle text={content.noticesSection.title} />
                 </h1>
                 <p className="text-sm sm:text-base text-body-text leading-relaxed">
                   {content.noticesSection.subtitle}

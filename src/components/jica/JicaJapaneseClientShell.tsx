@@ -359,18 +359,18 @@ export function JicaJapaneseClientShell({
 
               {/* Right: Headline, Quote & Primary Actions */}
               <div className="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
-                <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-[#00174A] leading-tight tracking-tight text-balance">
+                <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-balance">
                   {isBn ? (
                     <>
-                      জাপানি ভাষা শিখুন।
+                      <span className="text-deep-brand">জাপানি ভাষা শিখুন।</span>
                       <br />
-                      জাপানে নিরাপদে কাজ করুন।
+                      <span className="text-accent-gold">জাপানে নিরাপদে কাজ করুন।</span>
                     </>
                   ) : (
                     <>
-                      Learn Japanese.
+                      <span className="text-deep-brand">Learn Japanese.</span>
                       <br />
-                      Work Safely in Japan.
+                      <span className="text-accent-gold">Work Safely in Japan.</span>
                     </>
                   )}
                 </h1>

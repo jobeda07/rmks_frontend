@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LoanDirectorySection } from "@/components/finance/LoanDirectorySection";
 import { LoanEmiCalculatorSection } from "@/components/finance/LoanEmiCalculatorSection";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem, SiteSettings } from "@/types/rmks";
 import "./finance-theme.css";
@@ -982,7 +983,11 @@ export function FinanceClientShell({
                     data-design-text-token="display-lg"
                     className="font-headline text-display-lg-mobile text-on-navy text-balance"
                   >
-                    {isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                    <SplitTitle
+                      text={isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                      firstClassName="text-white"
+                      secondClassName="text-accent-gold"
+                    />
                   </h1>
                   <p
                     data-design-text-token="body-lg"
@@ -1058,7 +1063,11 @@ export function FinanceClientShell({
                       data-design-text-token="display-lg"
                       className="font-headline text-display-lg-mobile lg:text-display-lg text-on-navy text-balance"
                     >
-                      {isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                      <SplitTitle
+                        text={isBn ? "ব্যাংকিং ও লোন সহায়তা সেবা" : "Banking & Loan Support Services"}
+                        firstClassName="text-white"
+                        secondClassName="text-accent-gold"
+                      />
                     </h1>
                     <p
                       data-design-text-token="body-lg"
