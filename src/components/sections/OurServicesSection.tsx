@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, TrendingUp } from "lucide-react";
+import { TrendingUp } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { ArrowCtaLink } from "@/components/ui/ArrowCtaLink";
 
 export function OurServicesSection() {
   const { language } = useLanguage();
@@ -103,15 +103,11 @@ export function OurServicesSection() {
             </div>
 
             {/* CTA */}
-            <Link
+            <ArrowCtaLink
               href="/finance"
-              className="group inline-flex items-center gap-3 mt-7 text-xs font-bold uppercase tracking-wider text-[#0D6EFD] hover:text-[#0052CC] transition-colors"
-            >
-              <span>{isBn ? "আরও জানুন" : "LEARN MORE"}</span>
-              <span className="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-[#0D6EFD] transition-transform duration-200 group-hover:translate-x-1 group-hover:border-[#0D6EFD]/30">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+              label={isBn ? "আরও জানুন" : "Learn More"}
+              className="mt-7"
+            />
           </div>
 
           {/* Right Column: Circular Image + Decorative Arc + Floating Stat Card */}
