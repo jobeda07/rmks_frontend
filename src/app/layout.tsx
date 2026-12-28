@@ -28,6 +28,13 @@ export const metadata: Metadata = {
   title: "RMKS — Rupali Manab Kallyan Society | Empowering Communities",
   description:
     "RMKS (Rupali Manab Kallyan Society) is committed to creating opportunities and contributing to social and economic development through financial inclusion, education, healthcare, housing, and legal empowerment.",
+  icons: {
+    icon: [
+      { url: "/images/icon/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/images/icon/favicon.png",
+    apple: "/images/icon/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
