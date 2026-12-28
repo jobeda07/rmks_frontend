@@ -521,9 +521,9 @@ export const rmksFallbackData: HomePageData = {
     },
     {
       id: 3,
-      value: "40+",
-      label: "Training Programs",
-      description: "Skill, IT & JICA language courses",
+      value: "৳50 Cr+",
+      label: "Loans Disbursed",
+      description: "Microfinance, SME & bank loan facilitation",
     },
     {
       id: 4,

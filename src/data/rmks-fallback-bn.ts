@@ -521,9 +521,9 @@ export const rmksFallbackDataBn: HomePageData = {
     },
     {
       id: 3,
-      value: "৪০+",
-      label: "প্রশিক্ষণ কর্মসূচি",
-      description: "দক্ষতা, আইটি ও JICA ভাষা কোর্স",
+      value: "৳৫০ কোটি+",
+      label: "ঋণ ও অর্থায়ন বিতরণ",
+      description: "ক্ষুদ্রঋণ, এসএমই ও ব্যাংক ঋণ সহায়তা",
     },
     {
       id: 4,
