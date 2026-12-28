@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { Radio } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import {
   ASIA_JAPAN_DOTS_PATH,
   BANGLADESH_DOTS_PATH,
@@ -200,16 +201,17 @@ export function GlobalNetwork() {
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
           <div className="max-w-2xl flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary-brand">
-              {isBn ? "জাতীয় ও আন্তর্জাতিক সংযোগ" : "National & International Reach"}
-            </span>
             <h2
               id="global-network-heading"
-              className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-heading-text text-balance"
+              className="font-headline text-3xl sm:text-4xl font-bold text-balance"
             >
-              {isBn
-                ? "বাংলাদেশ বিভাগীয় ও আন্তর্জাতিক নেটওয়ার্ক"
-                : "Bangladesh Divisions & International Network"}
+              <SplitTitle
+                text={
+                  isBn
+                    ? "বাংলাদেশ ও আন্তর্জাতিক নেটওয়ার্ক"
+                    : "Bangladesh & International Network"
+                }
+              />
             </h2>
             <p className="text-sm sm:text-base text-body-text text-pretty">
               {isBn
