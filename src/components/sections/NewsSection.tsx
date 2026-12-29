@@ -172,7 +172,7 @@ export function NewsSection({ articles = [] }: NewsSectionProps) {
   return (
     <section
       id="news"
-      className="bg-light-background py-16 sm:py-20 border-b border-outline-variant"
+      className="bg-white py-16 sm:py-20 border-b border-outline-variant"
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
