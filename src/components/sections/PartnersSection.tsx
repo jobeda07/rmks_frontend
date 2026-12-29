@@ -81,7 +81,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
         <div className="mb-10">
           <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-2">
             <h2 className="font-headline text-3xl sm:text-4xl font-bold text-balance">
-              <SplitTitle text={isBn ? "আমাদের অংশীদার" : "Our Partners"} />
+              <SplitTitle text={isBn ? "আমাদের পার্টনার" : "Our Partners"} />
             </h2>
             <p className="text-base text-body-text text-pretty">
               {isBn
