@@ -12,7 +12,7 @@ export function OurServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#F8FAFC] py-20 lg:py-24 border-b border-outline-variant overflow-hidden"
+      className="bg-white pt-16 pb-8 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
@@ -154,7 +154,7 @@ export function OurServicesSection() {
                   </span>
                 </div>
                 <p className="font-headline text-lg sm:text-xl font-bold text-[#0A2558] tabular-nums leading-snug">
-                  {isBn ? "৳৫০ লক্ষ – ৳৫০ কোটি+" : "৳50 Lakh – ৳50 Cr+"}
+                  {isBn ? "৳৫০ লক্ষ – ৳৫০০০ কোটি+" : "৳50 Lakh – ৳5000 Cr+"}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
                   {isBn
