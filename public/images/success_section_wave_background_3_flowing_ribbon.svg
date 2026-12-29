@@ -1,0 +1,19 @@
+<svg width="1440" height="680" viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0362FC" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#0362FC" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#D5A52E" stop-opacity="0.14"/>
+    </linearGradient>
+    <clipPath id="mainWaveClip">
+      <path d="M0 78 C 280 8, 520 12, 780 54 C 1020 92, 1240 24, 1440 48 L 1440 610 C 1220 668, 980 582, 720 626 C 460 670, 220 604, 0 644 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Main Sweeping Deep Blue Wave Body -->
+  <path d="M0 78 C 280 8, 520 12, 780 54 C 1020 92, 1240 24, 1440 48 L 1440 610 C 1220 668, 980 582, 720 626 C 460 670, 220 604, 0 644 Z" fill="#002A77"/>
+  <!-- Internal Flowing Ribbon Accent Clipped Inside Wave -->
+  <g clip-path="url(#mainWaveClip)">
+    <path d="M-40 420 C 260 280, 560 500, 900 320 C 1160 185, 1320 260, 1480 170 L 1480 390 C 1280 490, 1020 340, 740 480 C 440 630, 180 460, -40 540 Z" fill="url(#ribbonGrad)"/>
+    <path d="M-40 210 C 320 120, 620 290, 960 170 C 1200 85, 1340 130, 1480 90" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2" fill="none"/>
+  </g>
+</svg>

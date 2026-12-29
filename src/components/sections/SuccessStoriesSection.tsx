@@ -278,9 +278,17 @@ export function SuccessStoriesSection() {
   return (
     <section
       id="success-stories"
-      className="bg-deep-brand py-14 sm:py-18 border-b border-white/10"
+      className="relative overflow-hidden bg-white pt-20 pb-20 sm:py-28"
     >
-      <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Image
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/success_section_wave_background_3_flowing_ribbon.svg`}
+        alt=""
+        fill
+        unoptimized
+        aria-hidden="true"
+        className="object-fill pointer-events-none select-none"
+      />
+      <div className="relative z-10 max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-8">
           <span
