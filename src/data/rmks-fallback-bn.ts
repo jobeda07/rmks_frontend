@@ -302,6 +302,12 @@ export const rmksFallbackDataBn: HomePageData = {
     },
   ],
   partners: [
+    { id: 33, name: "ব্যাংক আলফালাহ লিমিটেড", logoUrl: "/images/partners/banks/bank-alfalah.svg" },
+    { id: 34, name: "স্ট্যান্ডার্ড চার্টার্ড ব্যাংক", logoUrl: "/images/partners/banks/standard-chartered.svg" },
+    { id: 35, name: "এইচএসবিসি (HSBC)", logoUrl: "/images/partners/banks/hsbc.svg" },
+    { id: 36, name: "কমার্শিয়াল ব্যাংক অব সিলন পিএলসি", logoUrl: "/images/partners/banks/commercial-bank-ceylon.svg" },
+    { id: 37, name: "সিটিব্যাংক", logoUrl: "/images/partners/banks/citibank.svg" },
+    { id: 38, name: "উরি ব্যাংক (Woori Bank)", logoUrl: "/images/partners/banks/woori-bank.svg" },
     { id: 1, name: "সোনালী ব্যাংক পিএলসি", logoUrl: "/images/partners/banks/sonali-bank.svg" },
     { id: 2, name: "জনতা ব্যাংক পিএলসি", logoUrl: "/images/partners/banks/janata-bank.svg" },
     { id: 3, name: "অগ্রণী ব্যাংক পিএলসি", logoUrl: "/images/partners/banks/agrani-bank.svg" },

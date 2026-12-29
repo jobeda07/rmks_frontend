@@ -302,6 +302,12 @@ export const rmksFallbackData: HomePageData = {
     },
   ],
   partners: [
+    { id: 33, name: "Bank Alfalah Limited", logoUrl: "/images/partners/banks/bank-alfalah.svg" },
+    { id: 34, name: "Standard Chartered Bank", logoUrl: "/images/partners/banks/standard-chartered.svg" },
+    { id: 35, name: "HSBC (The Hongkong and Shanghai Banking Corporation)", logoUrl: "/images/partners/banks/hsbc.svg" },
+    { id: 36, name: "Commercial Bank of Ceylon PLC", logoUrl: "/images/partners/banks/commercial-bank-ceylon.svg" },
+    { id: 37, name: "Citibank", logoUrl: "/images/partners/banks/citibank.svg" },
+    { id: 38, name: "Woori Bank", logoUrl: "/images/partners/banks/woori-bank.svg" },
     { id: 1, name: "Sonali Bank PLC", logoUrl: "/images/partners/banks/sonali-bank.svg" },
     { id: 2, name: "Janata Bank PLC", logoUrl: "/images/partners/banks/janata-bank.svg" },
     { id: 3, name: "Agrani Bank PLC", logoUrl: "/images/partners/banks/agrani-bank.svg" },
