@@ -36,8 +36,8 @@ export function AboutSection({ data }: AboutSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
+          <div className="lg:col-span-7 flex flex-col gap-6 lg:items-end lg:text-right">
+            <div className="flex flex-col gap-3 lg:items-end">
               <div className="flex flex-col gap-2">
                 <h2 className="font-headline text-3xl sm:text-4xl font-bold text-balance">
                   <SplitTitle text={data.eyebrow} />
@@ -50,7 +50,7 @@ export function AboutSection({ data }: AboutSectionProps) {
                 {data.description.split("\n\n").map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="text-base leading-relaxed text-body-text text-pretty"
+                    className="text-sm sm:text-[15px] leading-relaxed text-body-text text-pretty"
                   >
                     {paragraph}
                   </p>
@@ -58,7 +58,7 @@ export function AboutSection({ data }: AboutSectionProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center lg:justify-end gap-3 pt-2">
               <Link
                 href={data.ctaHref}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-deep-brand text-white text-sm font-semibold transition-colors duration-150 hover:bg-accent-gold hover:text-deep-brand"
