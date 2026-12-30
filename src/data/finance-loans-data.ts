@@ -61,7 +61,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50 Lakh – BDT 100 Crore+",
         tenure: "1 – 12 Years (Facility Dependent)",
-        processingTime: "10 – 25 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Project Assets, Mortgage, LC / Corporate Guarantee",
       },
       features: [
@@ -147,7 +147,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০ লক্ষ – ১০০ কোটি+ টাকা",
         tenure: "১ – ১২ বছর (সুবিধাভেদে)",
-        processingTime: "১০ – ২৫ কার্যদিবস",
+        processingTime: "৪৫ – ৬৫ কার্যদিবস",
         collateral: "প্রকল্প সম্পদ, মর্টগেজ, এলসি / কর্পোরেট গ্যারান্টি",
       },
       features: [
@@ -238,7 +238,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50,000 – BDT 20,00,000",
         tenure: "12 – 60 Months",
-        processingTime: "5 – 10 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Unsecured (Guarantor may apply)",
       },
       features: [
@@ -324,7 +324,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০,০০০ – ২০,০০,০০০ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৫ – ১০ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "জামানতবিহীন (গ্যারান্টার প্রযোজ্য হতে পারে)",
       },
       features: [
@@ -415,7 +415,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 2,00,000 – BDT 1,00,00,000+",
         tenure: "12 – 60 Months",
-        processingTime: "7 – 15 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Collateral-free up to bank limit / Mortgage for higher limits",
       },
       features: [
@@ -501,7 +501,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "২,০০,০০০ – ১,০০,০০,০০০+ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৭ – ১৫ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "সীমা সাপেক্ষে জামানতবিহীন / বড় ঋণে সম্পত্তি বন্ধক",
       },
       features: [
@@ -592,7 +592,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 5,00,000 – BDT 2,00,00,000",
         tenure: "5 – 25 Years",
-        processingTime: "15 – 25 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Registered Mortgage of Financed Property",
       },
       features: [
@@ -678,7 +678,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫,০০,০০০ – ২,০০,০০,০০০ টাকা",
         tenure: "৫ – ২৫ বছর",
-        processingTime: "১৫ – ২৫ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "অর্থায়নকৃত সম্পত্তির রেজিস্টার্ড মর্টগেজ",
       },
       features: [
@@ -769,7 +769,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 25,000 – BDT 25,00,000",
         tenure: "6 – 36 Months (Seasonal / Installment)",
-        processingTime: "5 – 12 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Crop / Livestock Hypothecation or Land Docs",
       },
       features: [
@@ -853,7 +853,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "২৫,০০০ – ২৫,০০,০০০ টাকা",
         tenure: "৬ – ৩৬ মাস (মৌসুমি / কিস্তি)",
-        processingTime: "৫ – ১২ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "ফসল/খামার হাইপোথিকেশন বা জমির কাগজ",
       },
       features: [
@@ -941,7 +941,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 1,00,000 – BDT 50,00,000",
         tenure: "12 – 72 Months",
-        processingTime: "7 – 14 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Guardian Guarantee / Collateral for Higher Limits",
       },
       features: [
@@ -1025,7 +1025,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "১,০০,০০০ – ৫০,০০,০০০ টাকা",
         tenure: "১২ – ৭২ মাস",
-        processingTime: "৭ – ১৪ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "অভিভাবকের গ্যারান্টি / বড় ঋণে জামানত",
       },
       features: [
@@ -1114,7 +1114,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50,000 – BDT 50,00,000",
         tenure: "12 – 60 Months",
-        processingTime: "5 – 12 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Collateral-free up to eligible SME limit",
       },
       features: [
@@ -1198,7 +1198,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০,০০০ – ৫০,০০,০০০ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৫ – ১২ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "নির্ধারিত সীমা পর্যন্ত জামানতবিহীন",
       },
       features: [
@@ -1287,7 +1287,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 1,50,000 – BDT 60,00,000",
         tenure: "12 – 72 Months",
-        processingTime: "5 – 10 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Hypothecation of Financed Vehicle",
       },
       features: [
@@ -1371,7 +1371,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "১,৫০,০০০ – ৬০,০০,০০০ টাকা",
         tenure: "১২ – ৭২ মাস",
-        processingTime: "৫ – ১০ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "ক্রয়কৃত গাড়ির হাইপোথিকেশন",
       },
       features: [
@@ -1460,7 +1460,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50,000 – BDT 5,00,000",
         tenure: "12 – 36 Months",
-        processingTime: "5 – 10 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Guarantor / Collateral-free up to bank cap",
       },
       features: [
@@ -1544,7 +1544,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০,০০০ – ৫,০০,০০০ টাকা",
         tenure: "১২ – ৩৬ মাস",
-        processingTime: "৫ – ১০ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "গ্যারান্টার / নির্ধারিত সীমায় জামানতবিহীন",
       },
       features: [
@@ -1633,7 +1633,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50,000 – BDT 15,00,000",
         tenure: "12 – 60 Months",
-        processingTime: "3 – 7 Working Days (Priority)",
+        processingTime: "45 – 65 Working Days (Priority)",
         collateral: "Unsecured (Guarantor may apply)",
       },
       features: [
@@ -1685,7 +1685,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
         {
           question: "How quickly can a Medical Loan be processed?",
           answer:
-            "With complete income and hospital documents, partner banks typically process priority medical files within 3–7 working days.",
+            "With complete income and hospital documents, partner banks typically process priority medical files within 45–65 working days.",
         },
         {
           question: "Can I apply for a family member's treatment?",
@@ -1711,7 +1711,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০,০০০ – ১৫,০০,০০০ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৩ – ৭ কর্মদিবস (অগ্রাধিকার)",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস (অগ্রাধিকার)",
         collateral: "জামানতবিহীন",
       },
       features: [
@@ -1762,7 +1762,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
         {
           question: "চিকিৎসা ঋণ পেতে কত সময় লাগে?",
           answer:
-            "সকল কাগজপত্র সঠিক থাকলে সাধারণত ৩ থেকে ৭ কর্মদিবসের মধ্যে প্রসেসিং সম্পন্ন হয়।",
+            "সকল কাগজপত্র সঠিক থাকলে সাধারণত ৪৫ থেকে ৬৫ কর্মদিবসের মধ্যে প্রসেসিং সম্পন্ন হয়।",
         },
         {
           question: "পরিবারের সদস্যের চিকিৎসার জন্য কি আবেদন করা যাবে?",
@@ -1793,7 +1793,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 3,00,000 – BDT 2,00,00,000+",
         tenure: "12 Months (Annually Renewable)",
-        processingTime: "10 – 18 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Stock Hypothecation / Property Mortgage",
       },
       features: [
@@ -1869,7 +1869,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৩,০০,০০০ – ২,০০,০০,০০০+ টাকা",
         tenure: "১২ মাস (বাৎসরিক নবায়নযোগ্য)",
-        processingTime: "১০ – ১৮ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "পণ্য মজুত হাইপোথিকেশন / সম্পত্তি বন্ধক",
       },
       features: [
@@ -1948,7 +1948,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 50,000 – BDT 20,00,000",
         tenure: "12 – 60 Months",
-        processingTime: "4 – 7 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Unsecured (Payroll-backed)",
       },
       features: [
@@ -2012,7 +2012,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "৫০,০০০ – ২০,০০,০০০ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৪ – ৭ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "জামানতবিহীন",
       },
       features: [
@@ -2081,7 +2081,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "BDT 1,00,000 – BDT 25,00,000",
         tenure: "12 – 60 Months",
-        processingTime: "5 – 10 Working Days",
+        processingTime: "45 – 65 Working Days",
         collateral: "Unsecured for Eligible Professionals",
       },
       features: [
@@ -2145,7 +2145,7 @@ export const FINANCE_LOANS_DATA: FinanceLoanRecord[] = [
       keyHighlights: {
         amountRange: "১,০০,০০০ – ২৫,০০,০০০ টাকা",
         tenure: "১২ – ৬০ মাস",
-        processingTime: "৫ – ১০ কর্মদিবস",
+        processingTime: "৪৫ – ৬৫ কর্মদিবস",
         collateral: "জামানতবিহীন (যোগ্য পেশাজীবীদের জন্য)",
       },
       features: [
