@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ceoProfileContentBn,
@@ -60,8 +59,8 @@ export function CeoProfileClientShell({
                 </span>
 
                 <div className="flex flex-col gap-1.5">
-                  <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance leading-[1.12]">
-                    <SplitTitle text={content.hero.name} />
+                  <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-deep-brand text-balance leading-[1.12]">
+                    {content.hero.name}
                   </h1>
                   <p className="font-headline text-lg sm:text-xl font-semibold text-primary-brand">
                     {content.hero.role}
@@ -118,12 +117,19 @@ export function CeoProfileClientShell({
               ))}
             </div>
 
+            <p className="font-headline text-lg sm:text-xl font-semibold text-primary-brand">
+              {content.message.slogan}
+            </p>
+
             <div className="pt-2 flex flex-col gap-0.5">
               <span className="font-headline text-base font-bold text-heading-text">
                 {content.message.signatureName}
               </span>
               <span className="text-sm text-body-text">
                 {content.message.signatureRole}
+              </span>
+              <span className="text-sm text-body-text">
+                {content.message.signatureOrg}
               </span>
             </div>
           </div>

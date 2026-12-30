@@ -24,9 +24,11 @@ export interface CeoProfileContent {
   };
   message: {
     title: string;
+    slogan: string;
     paragraphs: string[];
     signatureName: string;
     signatureRole: string;
+    signatureOrg: string;
   };
   priorities: {
     eyebrow: string;
@@ -39,7 +41,7 @@ export const ceoProfileContentEn: CeoProfileContent = {
   hero: {
     eyebrow: "Executive Leadership",
     name: "Robiul Alam",
-    role: "Executive Director & CEO, Chief Executive Officer",
+    role: "Executive Director & CEO",
     designations: [
       "RMKS Finance & Credit",
       "Rupali Manab Kallyan Society (RMKS)",
@@ -60,13 +62,13 @@ export const ceoProfileContentEn: CeoProfileContent = {
   },
   message: {
     title: "Message from the Chief Executive Officer",
+    slogan: "Our Commitment to Serving Humanity.",
     paragraphs: [
-      "“When we founded Rupali Manab Kallyan Society (RMKS) in 2007, our goal was simple: to stand beside communities with practical tools for self-reliance—whether through fair microfinance, accessible schooling and healthcare, or legal protection for women and children.”",
-      "“Today, alongside our national development programs, we are proud to partner with JICA through our Creative Learning Centre and Japan Language Center, empowering young people with the language skills and discipline needed to succeed globally.”",
+      "“Human welfare is our primary goal, and humanitarian values are our greatest strength. We are committed to building an aware, self-reliant, and compassionate society through education, healthcare, employment opportunities, entrepreneurship development, and socio-economic progress. Our journey towards the well-being of humanity will continue, Insha’Allah.”",
     ],
     signatureName: "Robiul Alam",
-    signatureRole:
-      "Executive Director & CEO, Rupali Manab Kallyan Society (RMKS)",
+    signatureRole: "Executive Director & CEO",
+    signatureOrg: "Rupali Manab Kallyan Society (RMKS)",
   },
   priorities: {
     eyebrow: "Strategic Focus",
@@ -95,7 +97,7 @@ export const ceoProfileContentBn: CeoProfileContent = {
   hero: {
     eyebrow: "নির্বাহী নেতৃত্ব",
     name: "রবিউল আলম",
-    role: "নির্বাহী পরিচালক ও সিইও, প্রধান নির্বাহী কর্মকর্তা",
+    role: "নির্বাহী পরিচালক ও সিইও",
     designations: [
       "RMKS ফাইন্যান্স অ্যান্ড ক্রেডিট",
       "রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
@@ -116,13 +118,13 @@ export const ceoProfileContentBn: CeoProfileContent = {
   },
   message: {
     title: "প্রধান নির্বাহী কর্মকর্তার বাণী",
+    slogan: "মানবসেবায় আমাদের অঙ্গীকার",
     paragraphs: [
-      "“২০০৭ সালে যখন আমরা রূপালী মানব কল্যাণ সোসাইটি (RMKS) প্রতিষ্ঠা করি, তখন আমাদের লক্ষ্য ছিল সহজ ও স্পষ্ট: নৈতিক ক্ষুদ্রঋণ, সহজলভ্য শিক্ষা ও স্বাস্থ্যসেবা এবং নারী ও শিশুদের আইনি সুরক্ষার মাধ্যমে কমিউনিটির পাশে দাঁড়ানো।”",
-      "“আজ আমাদের জাতীয় উন্নয়ন কর্মসূচির পাশাপাশি ক্রিয়েটিভ লার্নিং সেন্টার ও জাপান ল্যাঙ্গুয়েজ সেন্টারের মাধ্যমে JICA-এর সাথে অংশীদারিত্ব করতে পেরে আমরা গর্বিত—যা তরুণদের আন্তর্জাতিক পর্যায়ে সফল হওয়ার ভাষাগত দক্ষতা ও শৃঙ্খলা গড়ে তুলছে।”",
+      "“মানবসেবাই আমাদের মূল লক্ষ্য, মানবিক মূল্যবোধই আমাদের শক্তি। শিক্ষা, স্বাস্থ্য, কর্মসংস্থান, উদ্যোক্তা উন্নয়ন ও আর্থসামাজিক অগ্রগতির মাধ্যমে একটি সচেতন, স্বাবলম্বী ও মানবিক সমাজ গড়ে তুলতে আমরা প্রতিশ্রুতিবদ্ধ। মানুষের কল্যাণে আমাদের পথচলা অব্যাহত থাকবে, ইনশাআল্লাহ।”",
     ],
-    signatureName: "রবিউল আলম",
-    signatureRole:
-      "নির্বাহী পরিচালক ও সিইও, রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
+    signatureName: "জনাব রবিউল আলম",
+    signatureRole: "নির্বাহী পরিচালক ও CEO",
+    signatureOrg: "রূপালী মানব কল্যাণ সোসাইটি (RMKS)",
   },
   priorities: {
     eyebrow: "কৌশলগত অগ্রাধিকার",
