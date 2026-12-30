@@ -8,6 +8,7 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 // import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { OurServicesSection } from "@/components/sections/OurServicesSection";
+import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { SuccessStoriesSection } from "@/components/sections/SuccessStoriesSection";
 import { ImpactSection } from "@/components/sections/ImpactSection";
 import { NewsSection } from "@/components/sections/NewsSection";
@@ -34,6 +35,7 @@ export function HomeClientShell({ enData, bnData }: HomeClientShellProps) {
         <PartnersSection partners={data.partners} />
         {/* <ProjectsSection projects={data.projects} /> */}
         <OurServicesSection />
+        <WhyChooseUsSection />
         <SuccessStoriesSection />
         <NewsSection articles={data.news} />
         <ImpactSection metrics={data.impact} />
