@@ -15,78 +15,31 @@ export function OurServicesSection() {
       className="bg-white pt-16 pb-8 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="max-w-5xl lg:max-w-6xl 2xl:max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-16">
-          <h2 className="font-headline text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-deep-brand text-balance">
-            {isBn ? (
-              <>
-                আমাদের <span className="text-accent-gold">সেবাসমূহ</span>
-              </>
-            ) : (
-              <>
-                Our <span className="text-accent-gold">Services</span>
-              </>
-            )}
-          </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed text-pretty max-w-xl mx-auto">
-            {isBn
-              ? "বাংলাদেশের ক্রমবর্ধমান ব্যবসা, শিল্প এবং বৃহৎ পরিসরের ব্যাংক অর্থায়নের জন্য নির্মিত।"
-              : "Built for Bangladesh's growing enterprises, industries, and large-scale bank financing."}
-          </p>
-        </div>
-
         {/* Two-Column Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Text & CTA */}
+          {/* Left Column: Eyebrow, Title, Copy & CTA */}
           <div className="lg:col-span-6 flex flex-col items-start">
-            {/* Brand Badge */}
-            <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A2558] via-[#10387A] to-[#0D6EFD] flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(10,37,88,0.22)] ring-1 ring-[#E5B842]/40">
-                <svg
-                  className="w-6 h-6"
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  {/* Shield / Institutional Frame */}
-                  <path
-                    d="M14 2.5L23.5 6.2V13.4C23.5 19.1 19.4 23.6 14 25.5C8.6 23.6 4.5 19.1 4.5 13.4V6.2L14 2.5Z"
-                    fill="#FFFFFF"
-                    fillOpacity="0.1"
-                    stroke="#F5C451"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                  {/* Ascending Financial Bars */}
-                  <rect x="8.5" y="15.2" width="2.4" height="4.8" rx="1" fill="#FFFFFF" />
-                  <rect x="12.8" y="12.6" width="2.4" height="7.4" rx="1" fill="#FFFFFF" />
-                  <rect x="17.1" y="9.8" width="2.4" height="10.2" rx="1" fill="#F5C451" />
-                  {/* Growth Trend Line */}
-                  <path
-                    d="M8.5 12.2L13.2 9.4L16.2 10.6L19.6 7.4"
-                    stroke="#F5C451"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-headline text-lg sm:text-xl font-bold text-[#0A2558] leading-tight">
-                  {isBn ? "আরএমকেএস ফাইন্যান্স" : "RMKS Finance"}
-                </span>
-                <span className="text-xs font-medium text-slate-500 mt-0.5">
-                  {isBn ? "সকল ব্যাংক সহায়তা সেবা" : "All Bank Support Service"}
-                </span>
-              </div>
-            </div>
-
             {/* Eyebrow */}
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#0052CC] mb-4">
+            <span className="inline-block text-sm font-semibold text-body-text mb-3">
               {isBn
                 ? "কর্পোরেট ও বৃহৎ ব্যাংক লোন"
-                : "CORPORATE & BIG BANK LOANS"}
+                : "Corporate & Big Bank Loans"}
             </span>
+
+            {/* Main Heading */}
+            <h2 className="font-headline text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-tight text-deep-brand leading-[1.2] text-balance mb-6">
+              {isBn ? (
+                <>
+                  আমাদের সেবায় আপনার জীবন হবে{" "}
+                  <span className="text-accent-gold">সহজ ও স্বাচ্ছন্দ্যময়</span>
+                </>
+              ) : (
+                <>
+                  We Make Your Life Comfortable{" "}
+                  <span className="text-accent-gold">With Our Services</span>
+                </>
+              )}
+            </h2>
 
             {/* Copy */}
             <div className="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
@@ -144,7 +97,7 @@ export function OurServicesSection() {
               </div>
 
               {/* Floating Stat Card (Bottom-Left) */}
-              <div className="absolute -bottom-3 -left-3 sm:bottom-2 sm:-left-10 z-20 rounded-2xl bg-white px-5 py-4 shadow-[0_14px_35px_rgba(15,23,42,0.12)] border border-slate-100 min-w-[215px] sm:min-w-[240px]">
+              <div className="animate-loan-card-float absolute -bottom-3 -left-3 sm:bottom-2 sm:-left-10 z-20 rounded-2xl bg-white px-5 py-4 shadow-[0_14px_35px_rgba(15,23,42,0.12)] border border-slate-100 min-w-[215px] sm:min-w-[240px] transition-shadow duration-300 hover:shadow-[0_18px_42px_rgba(0,42,119,0.18)]">
                 <div className="flex items-center gap-2.5 mb-2">
                   <span className="w-7 h-7 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0">
                     <TrendingUp className="w-3.5 h-3.5 text-[#0A2558]" />
