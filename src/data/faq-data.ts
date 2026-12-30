@@ -52,7 +52,7 @@ export const faqContentEn: FaqPageContent = {
       category: "loans",
       question: "How long does loan approval and savings withdrawal take?",
       answer:
-        "Loan applications are typically reviewed and disbursed within 3 to 5 working days after document verification. Voluntary savings withdrawals are processed within 24 to 48 hours at your local branch.",
+        "Loan applications are typically reviewed and disbursed within 45 to 65 working days after document verification. Voluntary savings withdrawals are processed within 24 to 48 hours at your local branch.",
     },
     {
       id: "jica-eligibility",
@@ -118,7 +118,7 @@ export const faqContentBn: FaqPageContent = {
       category: "loans",
       question: "ঋণ অনুমোদন ও সঞ্চয় উত্তোলনে কত সময় লাগে?",
       answer:
-        "কাগজপত্র যাচাইয়ের পর সাধারণত ৩ থেকে ৫ কর্মদিবসের মধ্যে ঋণ অনুমোদন ও বিতরণ করা হয়। ঐচ্ছিক সঞ্চয় উত্তোলন আপনার স্থানীয় শাখায় ২৪ থেকে ৪৮ ঘণ্টার মধ্যে সম্পন্ন হয়।",
+        "কাগজপত্র যাচাইয়ের পর সাধারণত ৪৫ থেকে ৬৫ কর্মদিবসের মধ্যে ঋণ অনুমোদন ও বিতরণ করা হয়। ঐচ্ছিক সঞ্চয় উত্তোলন আপনার স্থানীয় শাখায় ২৪ থেকে ৪৮ ঘণ্টার মধ্যে সম্পন্ন হয়।",
     },
     {
       id: "jica-eligibility",
