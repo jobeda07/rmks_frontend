@@ -292,3 +292,80 @@ dialog::backdrop {
     transition-behavior: allow-discrete;
   }
 }
+
+/* Smooth gentle float animations for Why Choose Us collage */
+@keyframes why-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes why-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, 8px, 0);
+  }
+}
+
+@keyframes why-float-badge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3px, -6px, 0);
+  }
+}
+
+@keyframes loan-card-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4px, -8px, 0);
+  }
+}
+
+@keyframes why-seal-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-why-float-slow {
+    animation: why-float-slow 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-why-float-alt {
+    animation: why-float-alt 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-why-float-badge {
+    animation: why-float-badge 5.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-loan-card-float {
+    animation: loan-card-float 2.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-why-seal-spin {
+    animation: why-seal-spin 24s linear infinite;
+    will-change: transform;
+  }
+}
