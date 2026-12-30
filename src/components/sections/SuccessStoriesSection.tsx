@@ -30,7 +30,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Member Since 2021",
     quote: "From one sewing machine to empowering six village women.",
     description:
-      "Starting with a ৳25,000 RMKS microfinance loan in 2021, Nasima built a thriving tailoring workshop in Rajshahi that now provides steady income for six women in her community.",
+      "Starting with a ৳25,000 RMKS microfinance loan in 2021, Nasima built a thriving tailoring workshop in Rajshahi that now provides steady income for six women in her community. With ongoing business mentorship and flexible working capital, she expanded her production capacity and now supplies custom garments to regional markets.",
     badge: "৳25,000 → ৳2,50,000",
     image: {
       src: "/images/news/youth-digital-skills.jpg",
@@ -46,7 +46,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Member Since 2020",
     quote: "Expanding my agro-input business across three local markets.",
     description:
-      "With timely SME working capital and business advisory from RMKS, Rafiqul scaled his agricultural supply store in Rangpur and achieved 140% growth in annual sales.",
+      "With timely SME working capital and business advisory from RMKS, Rafiqul scaled his agricultural supply store in Rangpur and achieved 140% growth in annual sales. By stocking quality seeds and fertilizers ahead of peak seasons, he now serves farmers reliably across three neighboring upazilas.",
     badge: "Sales +140% Growth",
     image: {
       src: "/images/news/bank-loan-advisory.jpg",
@@ -62,7 +62,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Member Since 2022",
     quote: "Weekly savings built financial security for my family.",
     description:
-      "Through disciplined weekly savings and low-interest microfinance with RMKS, Salma secured her household finances in Dhaka and funded her daughter's college education.",
+      "Through disciplined weekly savings and low-interest microfinance with RMKS, Salma secured her household finances in Dhaka and funded her daughter's college education. Her steady savings habit also enabled her to launch a small home-based boutique, creating a dependable second income stream for the family.",
     badge: "৳2,000/mo Regular Savings",
     image: {
       src: "/images/news/microfinance-sme-forum.jpg",
@@ -78,7 +78,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Trainee Since 2023",
     quote: "Japanese language training opened my career path in Tokyo.",
     description:
-      "After completing JLPT-oriented Japanese language classes and 5S workplace training at RMKS Creative Learning Center in Gazipur, Tariqul earned a technical placement in Japan.",
+      "After completing JLPT-oriented Japanese language classes and 5S workplace training at RMKS Creative Learning Center in Gazipur, Tariqul earned a technical placement in Japan. The structured cultural orientation and hands-on interview preparation gave him the confidence to excel in a modern Tokyo manufacturing facility.",
     badge: "Placed in Tokyo, Japan",
     image: {
       src: "/images/news/jica-japanese-language.jpg",
@@ -94,7 +94,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Member Since 2019",
     quote: "A single livestock loan tripled our family's farm income.",
     description:
-      "Beginning with one RMKS livestock loan and veterinary guidance in Cumilla, Farhana now manages four dairy cows and supplies fresh milk daily to the local cooperative.",
+      "Beginning with one RMKS livestock loan and veterinary guidance in Cumilla, Farhana now manages four dairy cows and supplies fresh milk daily to the local cooperative. Her farm's steady growth tripled the family's monthly income within four years and inspired neighboring women to start dairy ventures.",
     badge: "Income ×3 in 4 Years",
     image: {
       src: "/images/news/maternal-child-nutrition.jpg",
@@ -110,7 +110,7 @@ const STORIES_EN: StoryMember[] = [
     memberSince: "RMKS Member Since 2018",
     quote: "Connecting twelve rural artisans to national craft markets.",
     description:
-      "RMKS SME financing and market-linkage workshops helped Rahima's women-led handicraft collective in Bogura deliver products directly to buyers in Dhaka and Chattogram.",
+      "RMKS SME financing and market-linkage workshops helped Rahima's women-led handicraft collective in Bogura deliver products directly to buyers in Dhaka and Chattogram. Today, twelve rural artisans earn fair wages year-round crafting eco-friendly jute and woven goods for urban retail and seasonal fairs.",
     badge: "12 Women Employed",
     image: {
       src: "/images/news/women-legal-aid-clinic.jpg",
@@ -129,7 +129,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০২১ সাল থেকে আরএমকেএস সদস্য",
     quote: "একটি সেলাই মেশিন থেকে ৬ জন নারীর কর্মসংস্থান।",
     description:
-      "২০২১ সালে আরএমকেএস থেকে ২৫,০০০ টাকার ক্ষুদ্রঋণ নিয়ে নাসিমা রাজশাহীতে নিজের দর্জি কর্মশালা গড়ে তোলেন, যেখানে এখন গ্রামের ৬ জন নারী নিয়মিত আয় করছেন।",
+      "২০২১ সালে আরএমকেএস থেকে ২৫,০০০ টাকার ক্ষুদ্রঋণ নিয়ে নাসিমা রাজশাহীতে নিজের দর্জি কর্মশালা গড়ে তোলেন, যেখানে এখন গ্রামের ৬ জন নারী নিয়মিত আয় করছেন। নিয়মিত ব্যবসায়িক পরামর্শ ও সহজ শর্তে চলতি মূলধন সহায়তার মাধ্যমে তিনি উৎপাদন ক্ষমতা বাড়িয়েছেন এবং এখন আঞ্চলিক বাজারেও তৈরি পোশাক সরবরাহ করছেন।",
     badge: "৳২৫,০০০ → ৳২,৫০,০০০",
     image: {
       src: "/images/news/youth-digital-skills.jpg",
@@ -145,7 +145,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০২০ সাল থেকে আরএমকেএস সদস্য",
     quote: "তিনটি স্থানীয় বাজারে কৃষি উপকরণের ব্যবসা সম্প্রসারণ।",
     description:
-      "আরএমকেএস-এর সময়োপযোগী এসএমই মূলধন ও ব্যবসায়িক পরামর্শের সহায়তায় রফিকুল রংপুরে তাঁর কৃষি উপকরণের ব্যবসা বড় করেছেন এবং বিক্রয় ১৪০% বৃদ্ধি করেছেন।",
+      "আরএমকেএস-এর সময়োপযোগী এসএমই মূলধন ও ব্যবসায়িক পরামর্শের সহায়তায় রফিকুল রংপুরে তাঁর কৃষি উপকরণের ব্যবসা বড় করেছেন এবং বার্ষিক বিক্রয় ১৪০% বৃদ্ধি করেছেন। মৌসুমের আগেই মানসম্মত বীজ ও সার মজুত করার সক্ষমতা অর্জন করায় তিনি এখন আশপাশের তিনটি উপজেলার কৃষকদের নিয়মিত সেবা দিচ্ছেন।",
     badge: "বিক্রয় +১৪০% বৃদ্ধি",
     image: {
       src: "/images/news/bank-loan-advisory.jpg",
@@ -161,7 +161,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০২২ সাল থেকে আরএমকেএস সদস্য",
     quote: "নিয়মিত সঞ্চয় আমাদের পরিবারকে দিয়েছে আর্থিক নিরাপত্তা।",
     description:
-      "আরএমকেএস-এর সাপ্তাহিক সঞ্চয় ও স্বল্প সুদের ক্ষুদ্রঋণের মাধ্যমে ঢাকায় সালমা তাঁর পরিবারের আর্থিক স্থিতিশীলতা নিশ্চিত করেছেন এবং মেয়ের কলেজ পড়াশোনা চালিয়ে নিচ্ছেন।",
+      "আরএমকেএস-এর নিয়মিত সাপ্তাহিক সঞ্চয় ও স্বল্প সুদের ক্ষুদ্রঋণের মাধ্যমে ঢাকায় সালমা তাঁর পরিবারের আর্থিক স্থিতিশীলতা নিশ্চিত করেছেন এবং মেয়ের কলেজ পড়াশোনা চালিয়ে নিচ্ছেন। পাশাপাশি নিয়মিত সঞ্চয়ের অভ্যাসের ফলে তিনি ঘরে বসেই একটি ছোট বুটিক উদ্যোগ শুরু করে পরিবারের জন্য আয়ের নতুন উৎস তৈরি করেছেন।",
     badge: "৳২,০০০/মাস নিয়মিত সঞ্চয়",
     image: {
       src: "/images/news/microfinance-sme-forum.jpg",
@@ -177,7 +177,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০২৩ সাল থেকে আরএমকেএস প্রশিক্ষণার্থী",
     quote: "জাপানি ভাষা প্রশিক্ষণ খুলে দিয়েছে টোকিওতে ক্যারিয়ারের পথ।",
     description:
-      "গাজীপুরে আরএমকেএস ক্রিয়েটিভ লার্নিং সেন্টার থেকে জাপানি ভাষা ও ৫এস কর্মক্ষেত্র প্রশিক্ষণ সম্পন্ন করে তারিকুল এখন জাপানে কারিগরি কর্মসংস্থানে যুক্ত হয়েছেন।",
+      "গাজীপুরে আরএমকেএস ক্রিয়েটিভ লার্নিং সেন্টার থেকে জেএলপিটি-ভিত্তিক জাপানি ভাষা ও ৫এস কর্মক্ষেত্র প্রশিক্ষণ সম্পন্ন করে তারিকুল এখন জাপানে কারিগরি কর্মসংস্থানে যুক্ত হয়েছেন। সুশৃঙ্খল ভাষা শিক্ষা ও সাক্ষাৎকার প্রস্তুতির মাধ্যমে তিনি টোকিওর একটি আধুনিক উৎপাদন প্রতিষ্ঠানে দক্ষতার সাথে কাজ করার আত্মবিশ্বাস অর্জন করেছেন।",
     badge: "টোকিও, জাপানে কর্মসংস্থান",
     image: {
       src: "/images/news/jica-japanese-language.jpg",
@@ -193,7 +193,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০১৯ সাল থেকে আরএমকেএস সদস্য",
     quote: "একটি প্রাণিসম্পদ ঋণে চার বছরে আয় বেড়েছে তিন গুণ।",
     description:
-      "কুমিল্লায় আরএমকেএস-এর প্রথম প্রাণিসম্পদ ঋণ ও পশুচিকিৎসা পরামর্শ নিয়ে শুরু করে ফারহানা এখন ৪টি দুগ্ধবতী গাভী লালন-পালন করছেন এবং স্থানীয় সমবায়ে দুধ সরবরাহ করছেন।",
+      "কুমিল্লায় আরএমকেএস-এর প্রথম প্রাণিসম্পদ ঋণ ও পশুচিকিৎসা পরামর্শ নিয়ে শুরু করে ফারহানা এখন ৪টি দুগ্ধবতী গাভী লালন-পালন করছেন এবং স্থানীয় সমবায়ে নিয়মিত দুধ সরবরাহ করছেন। খামারের ধারাবাহিক উন্নতিতে চার বছরে তাঁর পরিবারের মাসিক আয় তিন গুণ হয়েছে এবং এলাকার অন্য নারীরাও খামার গড়তে অনুপ্রাণিত হচ্ছেন।",
     badge: "৪ বছরে আয় ৩ গুণ",
     image: {
       src: "/images/news/maternal-child-nutrition.jpg",
@@ -209,7 +209,7 @@ const STORIES_BN: StoryMember[] = [
     memberSince: "২০১৮ সাল থেকে আরএমকেএস সদস্য",
     quote: "১২ জন গ্রামীণ নারী কারিগরের পণ্য এখন জাতীয় বাজারে।",
     description:
-      "আরএমকেএস-এর এসএমই অর্থায়ন ও বাজার সংযোগ কর্মশালার সহায়তায় বগুড়ার এই নারী হস্তশিল্প সমবায় এখন ঢাকা ও চট্টগ্রামের ক্রেতাদের কাছে সরাসরি পণ্য সরবরাহ করছে।",
+      "আরএমকেএস-এর এসএমই অর্থায়ন ও বাজার সংযোগ কর্মশালার সহায়তায় বগুড়ার এই নারী হস্তশিল্প সমবায় এখন ঢাকা ও চট্টগ্রামের ক্রেতাদের কাছে সরাসরি পণ্য সরবরাহ করছে। বর্তমানে ১২ জন গ্রামীণ নারী কারিগর পরিবেশবান্ধব পাট ও বুননশিল্পের পণ্য তৈরি করে সারা বছর ন্যায্য মজুরি ও স্থায়ী কর্মসংস্থান পাচ্ছেন।",
     badge: "১২ জন নারীর কর্মসংস্থান",
     image: {
       src: "/images/news/women-legal-aid-clinic.jpg",
@@ -248,7 +248,7 @@ export function SuccessStoriesSection() {
       <div className="flex-1 bg-white p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5">
         <div>
           <div
-            className={`inline-flex items-center gap-2 text-primary-brand text-xs sm:text-sm font-bold ${
+            className={`inline-flex items-center gap-2 text-accent-gold text-xs sm:text-sm font-bold ${
               isBn ? "" : "tracking-wider uppercase"
             }`}
           >
@@ -258,7 +258,7 @@ export function SuccessStoriesSection() {
             </span>
           </div>
 
-          <p className="mt-4 text-sm sm:text-base text-deep-brand/85 leading-relaxed">
+          <p className="mt-4 text-sm sm:text-[15px] text-body-text leading-relaxed text-justify">
             {story.description}
           </p>
         </div>
